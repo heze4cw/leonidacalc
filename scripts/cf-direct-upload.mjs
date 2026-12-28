@@ -7,8 +7,8 @@
  *          _redirects / _headers as named file parts.
  *
  * Credentials are read ONLY from environment variables and never written to disk:
- *   CLOUDFLARE_EMAIL / CF_EMAIL
- *   CLOUDFLARE_API_KEY / CF_KEY
+ *   CLOUDFLARE_API_TOKEN                  (preferred: fine-grained Bearer token)
+ *   CLOUDFLARE_EMAIL / CF_EMAIL + CLOUDFLARE_API_KEY / CF_KEY (legacy Global API Key)
  *   CLOUDFLARE_ACCOUNT_ID / CF_ACCOUNT
  * Optional:
  *   CF_PAGES_PROJECT (default: leonidacalc)
@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { createBLAKE3 } = require('hash-wasm');
 
+const TOKEN = process.env.CLOUDFLARE_API_TOKEN || '';
 const EMAIL = process.env.CLOUDFLARE_EMAIL || process.env.CF_EMAIL || '';
 const KEY = process.env.CLOUDFLARE_API_KEY || process.env.CF_KEY || '';
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT || '';
@@ -29,13 +30,15 @@ const DIST = path.resolve(process.env.CF_DIST_DIR || 'dist');
 const BRANCH = process.env.CF_BRANCH || 'main';
 const API = 'https://api.cloudflare.com/client/v4';
 
-if (!KEY || !ACCOUNT || !fs.existsSync(DIST)) {
+const hasBearer = Boolean(TOKEN);
+const hasGlobalKey = Boolean(KEY && EMAIL);
+if (!ACCOUNT || !(hasBearer || hasGlobalKey) || !fs.existsSync(DIST)) {
   console.error('Missing credentials/account or dist directory.');
   process.exit(1);
 }
-const headers = EMAIL
-  ? { 'X-Auth-Email': EMAIL, 'X-Auth-Key': KEY }
-  : { Authorization: `Bearer ${KEY}` };
+const headers = hasBearer
+  ? { Authorization: `Bearer ${TOKEN}` }
+  : { 'X-Auth-Email': EMAIL, 'X-Auth-Key': KEY };
 
 function listFiles(dir, base = dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
