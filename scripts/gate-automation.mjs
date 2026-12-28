@@ -62,7 +62,8 @@ ok('AUTO-03', /"build":\s*"[^"]*augment-machine-readability\.mjs/.test(JSON.stri
 // 4. Deployment order: gates -> build -> deploy -> online health check -> commit/push -> IndexNow.
 const idx = (needle) => wf.indexOf(needle);
 ok('AUTO-04', idx('npm run build') < idx('node scripts/cf-direct-upload.mjs'), 'build must precede deploy');
-ok('AUTO-04', idx('node scripts/cf-direct-upload.mjs') < idx('node scripts/health-check.mjs'), 'deploy must precede online health-check');
+ok('AUTO-04', idx('node scripts/cf-direct-upload.mjs') < idx('node scripts/cf-purge-cache.mjs'), 'cache purge must follow deploy');
+ok('AUTO-04', idx('node scripts/cf-purge-cache.mjs') < idx('node scripts/health-check.mjs'), 'cache purge must precede online health-check');
 ok('AUTO-04', idx('node scripts/health-check.mjs') < idx('git push origin HEAD:main'), 'online verification must gate git push');
 ok('AUTO-04', idx('git push origin HEAD:main') < idx('api.indexnow.org/indexnow'), 'IndexNow must follow successful deploy + verification');
 
