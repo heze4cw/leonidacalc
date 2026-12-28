@@ -17,6 +17,12 @@ on:
     # Routine low-frequency patrol (every 6 hours)
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      force_publish:
+        description: 'Force full build + Cloudflare Pages deploy + online health check (manual republish)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -59,9 +65,14 @@ jobs:
 
       - name: 4/7 Detect substantive src/data/ changes
         id: diff
+        env:
+          FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.force_publish }}
         run: |
           CHANGES="$(git status --porcelain src/data/ || true)"
-          if [ -z "$CHANGES" ]; then
+          if [ "$FORCE_PUBLISH" = "true" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Manual force publish requested; running full build + deploy verification."
+          elif [ -z "$CHANGES" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No substantive official data change; gracefully skipping build and deploy."
           else
