@@ -1,5 +1,15 @@
 name: Official Watcher & Auto-Publish
 
+# Anti-regression contract (see scripts/gate-automation.mjs):
+#  - Deploy ONLY through scripts/cf-direct-upload.mjs (two-phase BLAKE3 upload).
+#    wrangler single-form upload previously dropped asset hashes and caused site-wide 500.
+#  - Missing Cloudflare credentials FAIL the job instead of silently skipping deploy.
+#  - Watchers are idempotent: checked_at never creates a fake src/data/ diff.
+#  - Off-topic Rockstar/Steam items are blocked by GTA6_CONTEXT + sensitive-word gates.
+#  - Build + all hard gates -> deploy -> online health-check -> commit/push -> IndexNow.
+#  - Cloudflare Pages project "leonidacalc" is Direct Upload (source: api), NOT Git-bound,
+#    so this workflow is the sole publisher to production.
+
 on:
   schedule:
     # Prime release window watch (Tue & Thu, 13:00-19:59 UTC, every 30 min)
@@ -38,16 +48,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: 1/5 Official source watcher (Rockstar Newswire + Steam API)
+      - name: 1/7 Official source watcher (GTA VI topic + sensitive-word gates)
         run: node scripts/official-watcher.mjs
 
-      - name: 1b/5 PC release status signal watcher (evidence-gated)
+      - name: 2/7 PC release status watcher (evidence-gated, idempotent)
         run: node scripts/watch-pc-status.mjs
 
-      - name: 2/5 Validate evidence & deterministic sync
+      - name: 3/7 Validate evidence & deterministic sync
         run: node scripts/validate-and-sync.mjs
 
-      - name: 3/5 Detect substantive src/data/ changes
+      - name: 4/7 Detect substantive src/data/ changes
         id: diff
         run: |
           CHANGES="$(git status --porcelain src/data/ || true)"
@@ -59,16 +69,57 @@ jobs:
             echo "$CHANGES"
           fi
 
-      - name: 4/5 Build & Anti-Thin Content SEO hard gate
+      - name: 5/7 Build & ALL hard gates (block deploy on any failure)
         if: steps.diff.outputs.changed == 'true'
         run: |
           npm run build
           node scripts/verify-tool-examples.mjs
           node scripts/check-seo.mjs
           node scripts/validate-data.mjs
+          node scripts/verify-final.mjs
+          node scripts/gate-automation.mjs
 
-      - name: 5/5 Auto commit & push to main (triggers Cloudflare Pages)
+      - name: 6/7 Deploy to Cloudflare Pages (two-phase Direct Upload)
         if: steps.diff.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY || secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$CLOUDFLARE_API_KEY" ]; then
+            echo "::error::Cloudflare credentials missing. Configure CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_EMAIL + CLOUDFLARE_API_KEY in repository secrets; refusing to silently skip production deploy."
+            exit 1
+          fi
+          node scripts/cf-direct-upload.mjs
+
+      - name: 7/7 Post-deploy verification (wait for propagation, then full health check)
+        if: steps.diff.outputs.changed == 'true'
+        id: smoke
+        run: |
+          READY=0
+          for i in $(seq 1 8); do
+            LOC_COUNT="$(curl -s --max-time 20 https://leonidacalc.com/sitemap.xml | grep -c '<loc>' || true)"
+            echo "attempt $i: sitemap <loc> = $LOC_COUNT"
+            if [ "$LOC_COUNT" = "768" ]; then READY=1; break; fi
+            sleep 20
+          done
+          [ "$READY" = "1" ] || { echo "::error::Production sitemap did not reach 768 URLs"; exit 1; }
+
+          HOME="$(curl -s --max-time 20 https://leonidacalc.com/)"
+          if echo "$HOME" | grep -iE 'adsterra|atOptions|Andrew Node|why and intended'; then
+            echo "::error::Forbidden ad/dirty text detected on production homepage"; exit 1
+          fi
+          TUNE="$(curl -s --max-time 20 https://leonidacalc.com/tools/tuning-cost-calculator/)"
+          echo "$TUNE" | grep -E 'Earnings per hour|\$62,000' > /dev/null || { echo "::error::Tuning calculator default example missing"; exit 1; }
+          for p in sitemap.xml robots.txt llms.txt llms-full.txt; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://leonidacalc.com/$p")"
+            echo "$p -> $code"
+            [ "$code" = "200" ] || { echo "::error::SEO artifact $p returned $code"; exit 1; }
+          done
+          node scripts/health-check.mjs
+
+      - name: Auto commit & push to main (only after production verification)
+        if: steps.diff.outputs.changed == 'true' && steps.smoke.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,39 +127,15 @@ jobs:
           git commit -m "chore(data): auto-sync verified official update" || echo "Nothing to commit"
           git push origin HEAD:main
 
-      - name: 6/6 Deploy to Cloudflare Pages (Direct Upload)
-        if: steps.diff.outputs.changed == 'true'
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
-          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
-        run: |
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || { [ -z "$CLOUDFLARE_API_TOKEN" ] && [ -z "$CLOUDFLARE_API_KEY" ]; }; then
-            echo "Cloudflare secrets not configured; skipping Direct Upload deploy."
-            exit 0
-          fi
-          npx --yes wrangler@latest pages deploy dist --project-name leonidacalc --branch main
-
-      - name: Post-deploy smoke test (wait 45s)
-        if: steps.diff.outputs.changed == 'true'
-        id: smoke
-        run: |
-          sleep 45
-          for u in "https://leonidacalc.com/" "https://leonidacalc.com/pc/settings-optimizer/" "https://leonidacalc.com/sitemap.xml"; do
-            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u")"
-            echo "$u -> $code"
-            [ "$code" = "200" ] || { echo "Smoke test failed: $u returned $code"; exit 1; }
-          done
-
-      - name: IndexNow push for today's updated/new URLs
+      - name: IndexNow push for verified changed URLs
         if: steps.diff.outputs.changed == 'true' && steps.smoke.outcome == 'success'
         run: |
           node -e '
             const fs = require("fs");
             const r = JSON.parse(fs.readFileSync("scripts/.cache/sync-result.json", "utf8"));
-            const urls = [...new Set([...(r.todayUrls || []), ...(r.changedUrls || [])])];
-            if (!urls.length) { console.log("No today URLs to submit to IndexNow"); process.exit(0); }
+            if (!r.changed) { console.log("No substantive official change; skipping IndexNow"); process.exit(0); }
+            const urls = [...new Set([...(r.changedUrls || []), ...(r.todayUrls || [])])];
+            if (!urls.length) { console.log("No changed URLs to submit to IndexNow"); process.exit(0); }
             const key = process.env.INDEXNOW_KEY || "leonidacalc-indexnow-2026";
             fetch("https://api.indexnow.org/indexnow", {
               method: "POST",
@@ -130,15 +157,21 @@ jobs:
         run: |
           if [ -n "$NOTIFY_WEBHOOK_URL" ]; then
             curl -fsS -X POST -H 'Content-Type: application/json' \
-              -d '{"text":"✅ 已通过防薄页质检并全自动上线","site":"https://leonidacalc.com"}' \
+              -d '{"text":"✅ 已通过全站硬断言与线上体检并全自动上线","site":"https://leonidacalc.com"}' \
               "$NOTIFY_WEBHOOK_URL"
           fi
 
       - name: Circuit-breaker alert
         if: failure()
         run: |
+          {
+            echo "## ⚠️ 自动更新熔断"
+            echo "- Workflow: $GITHUB_WORKFLOW"
+            echo "- Run: $GITHUB_RUN_ID"
+            echo "- Failed job: $GITHUB_JOB"
+          } >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$NOTIFY_WEBHOOK_URL" ]; then
             curl -fsS -X POST -H 'Content-Type: application/json' \
-              -d '{"text":"⚠️ 自动更新熔断告警","site":"https://leonidacalc.com"}' \
+              -d "{\"text\":\"⚠️ 自动更新熔断告警 ($GITHUB_WORKFLOW #$GITHUB_RUN_ID)\",\"site\":\"https://leonidacalc.com\"}" \
               "$NOTIFY_WEBHOOK_URL"
           fi

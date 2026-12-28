@@ -91,6 +91,20 @@
       "field": "Editable hourly earnings input",
       "old_value": "Citable Tool Summary listed a default $25,000 rate but the form had no editable control",
       "new_value": "Visible editable earnings-per-hour input (default $25,000) wired live to the required-hours result; default example $62,000 / +18.8% / 2.5 h"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "site-wide",
+      "field": "Duplicate vehicle detail & SERP metadata",
+      "old_value": "Two Thrax detail slugs rendered identical titles/descriptions with conflicting In-Game Tested figures from the same source",
+      "new_value": "Second record distinguished as Truffade Thrax · Re-test with explicit provenance note; build gate enforces unique vehicle names and unique title/description across all 768 pages"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "site-wide",
+      "field": "Automation anti-regression pipeline",
+      "old_value": "GitHub Actions used wrangler single-form deploy, silently skipped missing secrets, daily checked_at diff, off-topic fact extraction, undeclared hash-wasm dependency and 3-URL smoke test",
+      "new_value": "Two-phase cf-direct-upload.mjs, loud credential failures, idempotent watchers, GTA VI topic gate, declared hash-wasm in package-lock.json, full health-check gate and scripts/gate-automation.mjs (10 anti-regression groups)"
     }
   ]
 }

@@ -42,7 +42,8 @@ function walkHtml(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walkHtml(p, out);
-    else if (e.name.endsWith('.html')) out.push(p);
+    // Branded 404.html is an error page, not one of the 768 localized indexed pages.
+    else if (e.name.endsWith('.html') && e.name !== '404.html') out.push(p);
   }
   return out;
 }

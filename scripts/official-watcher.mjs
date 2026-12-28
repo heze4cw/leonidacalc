@@ -35,6 +35,10 @@ const ALLOWED_HOSTS = [
 ];
 
 const SENSITIVE = /\b(leak(?:ed|s|ing)?|datamin(?:e|ed|ing|er)|unreleased|crack(?:ed|ing)?|pirat(?:e|ed|ing|acy))\b/i;
+// Topic gate: Rockstar / Steam feeds also carry other titles. Never extract GTA VI
+// facts (FPS, GB, release date) from off-topic articles — that previously risked
+// publishing another game's numbers as Official Confirmed GTA VI facts.
+const GTA6_CONTEXT = /\b(GTA\s*(?:VI|6)|Grand Theft Auto\s*(?:VI|6)|Leonida|Vice City)\b/i;
 
 // Deterministic fact extractors — never infer numbers from prose.
 const FACT_PATTERNS = [
@@ -147,6 +151,7 @@ function normalizeBulletin(raw, source) {
   const date = String(raw.date || '').slice(0, 40);
   if (!title || !isAllowedUrl(url)) return null;
   if (isSensitive(title) || isSensitive(summary) || isSensitive(url)) return 'SENSITIVE';
+  if (!GTA6_CONTEXT.test(`${title} ${summary}`)) return 'OFF-TOPIC';
   return {
     title,
     url,
@@ -163,6 +168,7 @@ async function main() {
   const rawBulletins = [];
   let rejected = 0;
   let sensitiveRejected = 0;
+  let offTopicRejected = 0;
 
   const articleUrls = new Set();
   for (const url of ROCKSTAR_ENTRY_PAGES) {
@@ -241,6 +247,7 @@ async function main() {
   for (const raw of rawBulletins) {
     const norm = normalizeBulletin(raw, raw.source);
     if (norm === 'SENSITIVE') { rejected++; sensitiveRejected++; continue; }
+    if (norm === 'OFF-TOPIC') { rejected++; offTopicRejected++; continue; }
     if (!norm) { rejected++; continue; }
     if (seen.has(norm.url)) continue;
     seen.add(norm.url);
@@ -252,13 +259,14 @@ async function main() {
     sensitive_word_breaker: ['leak', 'leaked', 'datamine', 'datamined', 'unreleased', 'crack', 'pirate'],
     rejected,
     sensitiveRejected,
+    offTopicRejected,
     sources,
     bulletins: bulletins.slice(0, 60),
   };
 
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2) + '\n', 'utf8');
-  console.log(`[official-watcher] fetched ${bulletins.length} approved bulletins; rejected=${rejected} sensitive=${sensitiveRejected}`);
+  console.log(`[official-watcher] fetched ${bulletins.length} approved bulletins; rejected=${rejected} sensitive=${sensitiveRejected} off_topic=${offTopicRejected}`);
   for (const s of sources) console.log(`  - ${s.url}: ${s.status} (${s.count})`);
   console.log(`[official-watcher] cache -> ${path.relative(ROOT, CACHE_FILE)}`);
 }

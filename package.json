@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-redirects.mjs && astro build && node scripts/validate-data.mjs",
-    "validate": "node scripts/verify-tool-examples.mjs && node scripts/check-seo.mjs && node scripts/validate-data.mjs",
+    "build": "node scripts/gen-redirects.mjs && astro build && node scripts/validate-data.mjs && node scripts/gate-automation.mjs",
+    "validate": "node scripts/verify-tool-examples.mjs && node scripts/check-seo.mjs && node scripts/validate-data.mjs && node scripts/gate-automation.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.3",
     "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "hash-wasm": "^4.13.0",
     "tailwindcss": "^4.3.5"
   }
 }

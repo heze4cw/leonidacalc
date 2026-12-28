@@ -1,0 +1,50 @@
+---
+/**
+ * Branded 404 page auto-detected by Cloudflare Pages at /404.html.
+ * Intentionally noindex and not part of the 768 localized route set / sitemap.
+ */
+import { LOCALE_META, SITE_URL, localizedPath } from '../i18n/index';
+import { LOCALES } from '../i18n/index';
+
+const langLinks = LOCALES.map((l) => ({
+  locale: l,
+  label: LOCALE_META[l].label,
+  htmlLang: LOCALE_META[l].htmlLang,
+  href: `${SITE_URL}${localizedPath('', l)}`,
+}));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page Not Found | LeonidaCalc</title>
+    <meta name="description" content="The requested LeonidaCalc page does not exist. Return to the GTA VI tools and database hub." />
+    <link rel="canonical" href={`${SITE_URL}/404.html`} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      body { margin: 0; background: #05070E; color: #E5EEF7; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 64px 20px; }
+      h1 { color: #00F0FF; font-size: 28px; margin: 0 0 12px; }
+      p { color: #94A3B8; }
+      a { color: #00F0FF; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .btn { display: inline-block; margin: 16px 0 28px; padding: 10px 18px; border: 1px solid #00F0FF; border-radius: 8px; font-weight: 700; }
+      .langs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; font-size: 13px; }
+      .note { margin-top: 32px; padding-top: 16px; border-top: 1px solid #1F2937; font-size: 12px; color: #64748B; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404 — Page not found</h1>
+      <p>This URL is not part of LeonidaCalc. It may have been moved or mistyped.</p>
+      <a class="btn" href="/">← Back to LeonidaCalc home</a>
+      <p><a href="/tools/">Browse tools</a> · <a href="/database/">Browse database</a> · <a href="/methodology/">Methodology &amp; sources</a></p>
+      <div class="langs" aria-label="Language homepages">
+        {langLinks.map((l) => <a href={l.href} hreflang={l.htmlLang} lang={l.htmlLang}>{l.label}</a>)}
+      </div>
+      <p class="note">Unofficial fan-made tool site. Not affiliated with Rockstar Games or Take-Two Interactive. All data is attributed to its clickable source and labelled with a five-level verification status.</p>
+    </main>
+  </body>
+</html>

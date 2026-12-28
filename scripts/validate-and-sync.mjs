@@ -23,6 +23,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'];
 
 const SENSITIVE = /\b(leak(?:ed|s|ing)?|datamin(?:e|ed|ing|er)|unreleased|crack(?:ed|ing)?|pirat(?:e|ed|ing|acy))\b/i;
+const GTA6_CONTEXT = /\b(GTA\s*(?:VI|6)|Grand Theft Auto\s*(?:VI|6)|Leonida|Vice City)\b/i;
+const DIRTY_NAME = /Andrew Node|&amp;|&lt;|&gt;|\s{2,}|[\u200B\uFEFF\uFFFD]|\\u[0-9a-fA-F]{4}/i;
 const ALLOWED_HOSTS = ['https://www.rockstargames.com/', 'https://rockstargames.com/', 'https://support.rockstargames.com/', 'https://store.steampowered.com/'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const LOSS_LIMIT = 0.20;
@@ -46,6 +48,9 @@ function validateDataset(fileName, data) {
     if (item.slug) {
       if (slugs.has(item.slug)) fail(`duplicate slug ${item.slug} in ${fileName}`);
       slugs.add(item.slug);
+    }
+    if (typeof item.name === 'string' && DIRTY_NAME.test(item.name)) {
+      fail(`dirty name in ${fileName}: "${item.name}"`);
     }
     if (item.verification_level !== 'Official Confirmed') continue;
     if (!allowedUrl(item.source_url)) fail(`${fileName}: ${item.slug || item.name} invalid source_url`);
@@ -80,6 +85,15 @@ function localizeUrl(route, locale) {
 
 function main() {
   fs.mkdirSync(CACHE, { recursive: true });
+  const communityPath = path.join(DATA, 'community.json');
+  if (fs.existsSync(communityPath)) {
+    for (const row of readJson(communityPath).vehicles || []) {
+      if (typeof row.name === 'string' && DIRTY_NAME.test(row.name)) {
+        fail(`dirty community vehicle name: "${row.name}"`);
+      }
+    }
+  }
+
   const files = fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && f !== 'changelog.json');
   const snapshot = {};
   for (const f of files) {
@@ -106,6 +120,7 @@ function main() {
       console.log(`[validate-and-sync] sensitive-word block: ${b.title}`);
       continue;
     }
+    if (!GTA6_CONTEXT.test(text)) continue;
     if (!allowedUrl(b.url)) continue;
     const isRockstar = b.url.startsWith('https://www.rockstargames.com/') || b.url.startsWith('https://rockstargames.com/');
     const facts = Array.isArray(b.facts) ? b.facts : [];
@@ -181,9 +196,11 @@ function main() {
     const routes = a.route ? [a.route] : [''];
     return routes.flatMap((r) => LOCALES.map((l) => localizeUrl(r, l)));
   }))];
-  const todayUrls = [...new Set(changelog.entries.filter((e) => e.date === TODAY).flatMap((a) =>
-    LOCALES.map((l) => localizeUrl(a.route || '', l))
-  ))];
+  const todayUrls = applied.length > 0
+    ? [...new Set(changelog.entries.filter((e) => e.date === TODAY).flatMap((a) =>
+        LOCALES.map((l) => localizeUrl(a.route || '', l))
+      ))]
+    : [];
 
   writeJson(RESULT_FILE, {
     changed: applied.length > 0,

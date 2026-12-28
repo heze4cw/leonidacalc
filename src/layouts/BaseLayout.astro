@@ -7,7 +7,7 @@ import AffiliateGearGrid from '../components/AffiliateGearGrid.astro';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { hubEditorial } from '../lib/fresh-copy';
 import { STRINGS } from '../lib/strings';
-import { LOCALE_META, hreflangList, isIndexable, localizedPath, localizedPatch, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LOCALE_META, hreflangList, localizedPath, localizedPatch, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import type { PageDef } from '../lib/routes';
 import { PAGE_NAMES } from '../i18n/pages';
@@ -110,7 +110,7 @@ if (howToSchema) schemas.push(howToSchema);
     <meta property="og:description" content={page.description} />
     <meta property="og:locale" content={meta.htmlLang} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="robots" content={isIndexable(page.locale) ? 'index, follow' : 'noindex, follow'} />
+    <meta name="robots" content="index, follow" />
     <meta name="gta6-verified-patch" content={VERIFIED_PATCH} />
     <meta name="gta6-last-verified" content={LAST_VERIFIED} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

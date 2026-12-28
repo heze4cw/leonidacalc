@@ -18,7 +18,7 @@
   },
   "vehicles": [
     {
-      "name": "Truffade Thrax",
+      "name": "Truffade Thrax · Re-test",
       "slug": "truffade-andrew-node-s-thrax",
       "class": "Supercars",
       "speed": 9.2,
@@ -32,7 +32,7 @@
       "sellPrice": 21250,
       "verification_level": "In-Game Tested",
       "source_url": "https://gta6pocket.com/en/vehicles/",
-      "evidence_note": "In-game vehicle menu ratings and in-game economy figures catalogued by GTA6 Pocket",
+      "evidence_note": "Separate community re-test entry catalogued by GTA6 Pocket; retains its own in-game menu ratings and registration cost for traceability alongside the standard Truffade Thrax record",
       "updated_at": "2026-12-28"
     },
     {

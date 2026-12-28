@@ -40,7 +40,7 @@ function walk(dir, out = []) {
 }
 
 const files = walk(DIST);
-const htmlFiles = files.filter((f) => f.endsWith('.html'));
+const htmlFiles = files.filter((f) => f.endsWith('index.html'));
 const htmlSet = new Set(htmlFiles.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
 const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
 

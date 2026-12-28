@@ -112,22 +112,35 @@ function main() {
     updated_at: null,
   };
 
-  let signal = pendingSignal;
-  if (officialHits.length > 0) {
-    const hit = officialHits[0];
-    signal = {
-      status: 'Official Signal',
-      verification_level: 'Official Confirmed',
-      announcement_title: hit.title,
-      note: 'First-party PC announcement detected and evidence-gated. Verify the linked source before publishing numeric PC specifications.',
-      checked_at: TODAY,
-      source_url: hit.url,
-      evidence_quote: hit.evidence_quote,
-      updated_at: TODAY,
-    };
-  }
+  const nextSignal = officialHits.length > 0
+    ? {
+        status: 'Official Signal',
+        verification_level: 'Official Confirmed',
+        announcement_title: officialHits[0].title,
+        note: 'First-party PC announcement detected and evidence-gated. Verify the linked source before publishing numeric PC specifications.',
+        checked_at: TODAY,
+        source_url: officialHits[0].url,
+        evidence_quote: officialHits[0].evidence_quote,
+        updated_at: TODAY,
+      }
+    : pendingSignal;
 
-  fs.writeFileSync(SIGNAL_FILE, JSON.stringify(signal, null, 2) + '\n', 'utf8');
+  // Idempotency guard: checked_at is diagnostic-only and must NEVER create a daily
+  // src/data/ diff (which would trigger a pointless rebuild + deploy + IndexNow push).
+  // Only a real status/evidence change is allowed to write into src/data/.
+  const prev = fs.existsSync(SIGNAL_FILE)
+    ? (() => { try { return JSON.parse(fs.readFileSync(SIGNAL_FILE, 'utf8')); } catch { return null; } })()
+    : null;
+  const substantive = (a, b) => !a || !b
+    || a.status !== b.status
+    || a.verification_level !== b.verification_level
+    || a.source_url !== b.source_url
+    || a.evidence_quote !== b.evidence_quote
+    || a.announcement_title !== b.announcement_title;
+  const signal = substantive(prev, nextSignal) ? nextSignal : prev;
+  if (substantive(prev, nextSignal)) {
+    fs.writeFileSync(SIGNAL_FILE, JSON.stringify(signal, null, 2) + '\n', 'utf8');
+  }
   const statusReport = {
     checked_at: TODAY,
     status: signal.status,
@@ -140,7 +153,7 @@ function main() {
   };
   fs.writeFileSync(STATUS_CACHE, JSON.stringify(statusReport, null, 2) + '\n', 'utf8');
 
-  console.log(`[watch-pc-status] status=${signal.status} official_hits=${officialHits.length} community_signals=${communityHits.length} sensitive_rejected=${rejectedSensitive}`);
+  console.log(`[watch-pc-status] status=${signal.status} official_hits=${officialHits.length} community_signals=${communityHits.length} sensitive_rejected=${rejectedSensitive} src_data_written=${substantive(prev, nextSignal)}`);
   if (signal.status === 'Official Signal') {
     console.log(`[watch-pc-status] evidence: ${signal.source_url} :: ${signal.evidence_quote}`);
   }

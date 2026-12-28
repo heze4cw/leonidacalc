@@ -183,7 +183,8 @@ function walkHtml(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walkHtml(p, out);
-    else if (e.name.endsWith('.html')) out.push(p);
+    // 404.html is a branded error page, not part of the 768 localized route set / sitemap.
+    else if (e.name.endsWith('.html') && e.name !== '404.html') out.push(p);
   }
   return out;
 }
@@ -239,11 +240,16 @@ for (const sectionRows of [communityData.vehicles, communityData.weapons, commun
   }
 }
 for (const [file, arr] of [['community.json', communityData.vehicles], ['vehicles.json', officialVehiclesData]]) {
+  const seenVehicleNames = new Map();
   for (const [i, v] of arr.entries()) {
     const n = String(v.name ?? '').trim();
     if (!n) fail(`EMPTY VEHICLE NAME ${file}[${i}]`);
     for (const [tag, re] of BAD_NAME) if (re.test(n)) fail(`DIRTY VEHICLE ${tag} ${file}[${i}]: "${n}"`);
     if (/['’]s\b/i.test(n) && !ALLOWED_POSSESSIVE.has(n)) fail(`ABNORMAL POSSESSIVE VEHICLE ${file}[${i}]: "${n}"`);
+    if (seenVehicleNames.has(n) && seenVehicleNames.get(n) !== v.slug) {
+      fail(`DUPLICATE VEHICLE NAME ${file}[${i}]: "${n}" collides with ${seenVehicleNames.get(n)}`);
+    }
+    seenVehicleNames.set(n, v.slug);
     for (const [k, val] of Object.entries(v)) {
       if (typeof val !== 'string') continue;
       if (!val.trim()) fail(`EMPTY VEHICLE FIELD ${file}[${i}].${k}`);
@@ -257,11 +263,26 @@ for (const [file, arr] of [['community.json', communityData.vehicles], ['vehicle
 // Gates 5–11 across every generated HTML page
 const VERIF_MARKERS = /Official Confirmed|Community Verified|In-Game Tested|Model Estimate|Pending Announcement|Offiziell bestätigt|Community-verifiziert|Im Spiel getestet|Modellschätzung|Ausstehende Ankündigung|Confirmé officiellement|Vérifié par la communauté|Testé en jeu|Estimation modèle|Annonce en attente|Confirmado oficialmente|Verificado por la comunidad|Probado en juego|Estimación del modelo|Anuncio pendiente|Confermato ufficialmente|Verificato dalla community|Testato in gioco|Stima del modello|Annuncio in attesa|公式確認済み|コミュニティ検証済み|ゲーム内実測|モデル推定値|公式発表待ち|공식 확인됨|커뮤니티 검증됨|게임 내 실측|모델 추정치|공식 발표 대기/;
 let siteChecked = 0;
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+const decodeAttr = (s) => String(s || '')
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 for (const f of allHtml) {
   const r = rel(f);
   const html = fs.readFileSync(f, 'utf8');
   const vis = visible(html);
   siteChecked++;
+
+  // Gate 12: unique, non-truncated title and meta description (prevents duplicate-content pages)
+  const title = decodeAttr(html.match(/<title>([^<]*)<\/title>/)?.[1] || '');
+  const desc = decodeAttr(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '');
+  if (!title || !desc) fail(`MISSING TITLE/DESCRIPTION ${r}`);
+  if (title.length > 65) fail(`TITLE TOO LONG (${title.length}) ${r}: ${title}`);
+  if (seenTitles.has(title)) fail(`DUPLICATE TITLE ${r} == ${seenTitles.get(title)}: ${title}`);
+  seenTitles.set(title, r);
+  if (seenDescriptions.has(desc)) fail(`DUPLICATE DESCRIPTION ${r} == ${seenDescriptions.get(desc)}`);
+  seenDescriptions.set(desc, r);
 
   // Gate 2 (per page)
   if (BLACK_BAR_RE.test(html)) fail(`BLACK/OVERLAY/EMPTY BAR ${r}`);
@@ -345,6 +366,14 @@ for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ClaudeBot', 'Perple
 for (const art of ['llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml']) {
   const p = path.join(DIST, art);
   if (!fs.existsSync(p) || fs.statSync(p).size < 20) fail(`MISSING SEO ARTIFACT ${art}`);
+}
+const notFound = path.join(DIST, '404.html');
+if (!fs.existsSync(notFound)) fail('MISSING BRANDED 404.HTML');
+else {
+  const nf = fs.readFileSync(notFound, 'utf8');
+  if (!/name="robots" content="noindex, follow"/.test(nf)) fail('404 NOT NOINDEX');
+  if (!/href="\/"/.test(nf)) fail('404 MISSING REAL HOME LINK');
+  if (!/Not affiliated with Rockstar Games/.test(nf)) fail('404 MISSING FAN DISCLAIMER');
 }
 
 console.log(`VALIDATE-DATA: checked ${checked} tool pages + ${siteChecked} full-site pages, ${errors.length} errors`);
