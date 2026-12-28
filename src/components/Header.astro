@@ -27,7 +27,7 @@ const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
       <span>Leonida<span class="text-[#FF2A85]">Calc</span></span>
     </a>
 
-    <nav class="vc-desktop-only items-center gap-5 vc-nav" aria-label={t.menu}>
+    <nav class="vc-desktop-only items-center gap-3.5 vc-nav" aria-label={t.menu}>
       {channels.map((ch) => (
         <a href={localizedPath(ch, locale)} class:list={['vc-nav-link', route.startsWith(ch) && 'is-active']}>
           {PAGE_NAMES[locale][ch]}
@@ -37,7 +37,7 @@ const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
 
     <div class="flex shrink-0 items-center gap-2">
       <div id="global-search-wrap" class="relative hidden lg:block">
-        <input id="global-search" class="vc-input !w-56 xl:!w-72 !py-1.5 !text-xs" type="search"
+        <input id="global-search" class="vc-input !w-40 xl:!w-64 !py-1.5 !text-xs" type="search"
           placeholder={L.searchPlaceholder} data-empty={t.searchNoResults} aria-label={t.search} />
         <div id="global-search-results" class="hidden absolute right-0 top-full mt-1 w-80 max-h-80 overflow-y-auto rounded-lg border border-[#1F2937] bg-[#111827] shadow-xl z-50"></div>
       </div>

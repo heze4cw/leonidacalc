@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -103,8 +104,21 @@ const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(
 
 // 3. Live HTTP checks
 async function head(url) {
-  const res = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(15000) });
-  return { status: res.status, location: res.headers.get('location') || '', headers: res.headers };
+  try {
+    const res = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(8000) });
+    return { status: res.status, location: res.headers.get('location') || '', headers: res.headers };
+  } catch {
+    // Node fetch ignores HTTP(S)_PROXY on some Windows setups; curl honors it.
+    const out = execFileSync('curl', ['-sSI', '--max-time', '15', url], { encoding: 'utf8' });
+    const lines = out.replace(/\r/g, '').split('\n');
+    const statuses = lines.filter((l) => /^HTTP\/\S+\s+\d{3}/.test(l)).map((l) => Number(l.split(/\s+/)[1]));
+    const hs = new Map();
+    for (const l of lines) {
+      const m = l.match(/^([^:\s]+):\s*(.*)$/);
+      if (m) hs.set(m[1].toLowerCase(), m[2].trim());
+    }
+    return { status: statuses.at(-1) || 0, location: hs.get('location') || '', headers: hs };
+  }
 }
 
 {

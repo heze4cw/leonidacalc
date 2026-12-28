@@ -208,11 +208,11 @@ body {
   line-height: 1;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .vc-desktop-only { display: none !important; }
   .vc-mobile-only { display: flex !important; }
   body { padding-bottom: 62px; }
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .vc-mobile-only { display: none !important; }
 }

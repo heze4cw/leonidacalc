@@ -80,12 +80,26 @@ const websiteSchema = {
       </section>
     </main>
     <!-- Ad container: static flow between main content and footer, no overlap, full-width prominent -->
-    <section class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pb-6" aria-label={t.adLabel}>
+    <section id="leonida-ad-slot" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pb-6" aria-label={t.adLabel}>
       <div class="vc-card p-3 md:p-4">
         <div class="mb-2 text-[10px] uppercase tracking-wider text-[#64748B]">{t.adLabel}</div>
         <script is:inline async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3eb508e83b0862e19c2550d1e88c6282"></script>
         <div id="container-3eb508e83b0862e19c2550d1e88c6282"></div>
       </div>
+      <script is:inline>
+        (function () {
+          var slot = document.getElementById('leonida-ad-slot');
+          var box = document.getElementById('container-3eb508e83b0862e19c2550d1e88c6282');
+          if (!slot || !box) return;
+          var tries = 0;
+          var check = function () {
+            if (box.children.length > 0 || box.getBoundingClientRect().height > 0) return;
+            if (++tries < 14) { setTimeout(check, 500); return; }
+            slot.style.display = 'none';
+          };
+          setTimeout(check, 500);
+        })();
+      </script>
     </section>
     <Footer locale={page.locale} />
     <BottomNav locale={page.locale} route={page.route} />
