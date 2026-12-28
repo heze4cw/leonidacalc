@@ -1,0 +1,34 @@
+---
+import { CATCH_ALL_PATHS, type PageDef } from '../lib/routes';
+import { eligibleDetailRoute } from '../lib/detail-gate';
+import HomeView from '../views/HomeView.astro';
+import HubView from '../views/HubView.astro';
+import ToolView from '../views/ToolView.astro';
+import PcView from '../views/PcView.astro';
+import TrackerView from '../views/TrackerView.astro';
+import DatabaseView from '../views/DatabaseView.astro';
+import GuideView from '../views/GuideView.astro';
+import TrustView from '../views/TrustView.astro';
+import DetailView from '../views/DetailView.astro';
+
+export function getStaticPaths() {
+  // Anti-Thin Content generation gate: Pending / incomplete detail records never emit HTML.
+  return CATCH_ALL_PATHS
+    .filter((p) => p.kind !== 'detail' || eligibleDetailRoute(p.route))
+    .map((p) => ({ params: { slug: p.slug.join('/') }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: PageDef };
+const r = page.route;
+---
+{page.kind === 'home' && <HomeView page={page} />}
+{page.kind === 'hub' && <HubView page={page} />}
+{page.kind === 'detail' && <DetailView page={page} />}
+{page.kind === 'core' && (
+  r.startsWith('tools/') ? <ToolView page={page} /> :
+  r.startsWith('pc/') ? <PcView page={page} /> :
+  r.startsWith('trackers/') ? <TrackerView page={page} /> :
+  r.startsWith('database/') ? <DatabaseView page={page} /> :
+  r.startsWith('guides/') ? <GuideView page={page} /> :
+  <TrustView page={page} />
+)}

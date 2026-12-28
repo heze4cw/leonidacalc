@@ -1,0 +1,38 @@
+{
+  "verification_level": "Pending Official Rockstar Announcement",
+  "source": "Pending Official Rockstar Announcement",
+  "note": "Rockstar has not published a numbered story-mission or stranger list for GTA VI.",
+  "lastVerified": "2026-12-28",
+  "updated_at": "2026-12-28",
+  "source_url": "https://www.rockstargames.com/VI",
+  "items": [],
+  "chapters": [],
+  "storyMissions": [],
+  "strangers": [],
+  "officialStoryFacts": [
+    {
+      "key": "protagonists",
+      "value": "Lucia Caminos & Jason Duval",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "key": "setting",
+      "value": "Leonida / Vice City",
+      "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "key": "launchMode",
+      "value": "Single-player",
+      "source": "Take-Two Interactive — GTA VI Pre-Order Announcement (2026-06-24)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "key": "premise",
+      "value": "An easy score goes wrong, pulling Jason and Lucia into a criminal conspiracy across Leonida",
+      "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI)",
+      "verification_level": "Official Confirmed"
+    }
+  ]
+}

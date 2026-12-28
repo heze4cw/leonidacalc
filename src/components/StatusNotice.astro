@@ -1,0 +1,20 @@
+---
+import { LOCALE_JSON } from '../lib/locale-json';
+import type { Locale } from '../i18n/index';
+interface Props {
+  locale: Locale;
+  kind: 'pending' | 'simulator' | 'official';
+  title?: string;
+}
+const { locale, kind, title } = Astro.props;
+const L = LOCALE_JSON[locale];
+const text = kind === 'pending' ? L.pendingNotice : kind === 'simulator' ? L.simulatorNotice : L.sourceRockstarOfficial;
+const accent = kind === 'pending' ? 'border-[#F5C518]/50 bg-[#F5C518]/10 text-[#F5C518]'
+  : kind === 'simulator' ? 'border-[#FF2A85]/50 bg-[#FF2A85]/10 text-[#FF2A85]'
+  : 'border-[#2ED573]/50 bg-[#2ED573]/10 text-[#2ED573]';
+const heading = title || (kind === 'pending' ? L.pendingOfficial : kind === 'simulator' ? L.modelEstimate : L.officialConfirmed);
+---
+<div class:list={['rounded-lg border p-4 space-y-1', accent]} role="note">
+  <div class="text-sm font-bold">{heading}</div>
+  <p class="text-xs leading-relaxed text-[#CBD5E1]">{text}</p>
+</div>

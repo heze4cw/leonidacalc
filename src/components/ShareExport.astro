@@ -1,0 +1,16 @@
+---
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/index';
+interface Props { locale: Locale; storageKey: string; }
+const { locale, storageKey } = Astro.props;
+const t = UI[locale];
+---
+<div class="vc-card p-3 flex flex-wrap items-center gap-2" data-share-root data-storage-key={storageKey}>
+  <button type="button" class="vc-btn-ghost px-3 py-1.5 text-xs font-semibold" data-share-copy>{t.share}</button>
+  <button type="button" class="vc-btn-ghost px-3 py-1.5 text-xs font-semibold" data-share-import>{t.importJson}</button>
+  <button type="button" class="vc-btn-ghost px-3 py-1.5 text-xs font-semibold" data-export-json>{t.exportJson}</button>
+  <button type="button" class="vc-btn-ghost px-3 py-1.5 text-xs font-semibold" data-clear-all>{t.clear}</button>
+  <span class="text-[11px] text-[#94A3B8] num" data-share-status></span>
+  <input type="text" class="hidden" data-share-field aria-label={t.share} />
+  <input type="file" accept="application/json,.json" class="hidden" data-import-file />
+</div>

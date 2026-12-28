@@ -1,0 +1,191 @@
+{
+  "verification_level": "Pending Official Rockstar Announcement",
+  "source": "Pending Official Rockstar Announcement",
+  "note": "Rockstar has not announced a PC edition, release date, or system requirements. Hardware profiles below are Model Estimate simulation parameters for calculators only.",
+  "lastVerified": "2026-12-28",
+  "officialStatus": {
+    "pcEdition": "Pending Official Rockstar Announcement",
+    "targetFpsOfficialConsole": 30,
+    "consoleResolution": "1440p upscaled to 4K on PS5 / Series X; 720p upscaled to 1080p on Series S",
+    "storageMaxGb": 212,
+    "source": "Take-Two Interactive — GTA VI Pre-Order Announcement (2026-06-24); Rockstar Newswire — GTA VI Pre-Load & Launch Notes (2026-11-03 / 2026-11-10)"
+  },
+  "cpus": [
+    {
+      "id": "cpu-entry",
+      "brand": "Generic",
+      "tier": "Entry",
+      "label": "Entry-tier CPU (6C)",
+      "cores": 6,
+      "threads": 12,
+      "boostGhz": 4,
+      "score": 62,
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "cpu-mid",
+      "brand": "Generic",
+      "tier": "Mid",
+      "label": "Mid-tier CPU (8C)",
+      "cores": 8,
+      "threads": 16,
+      "boostGhz": 4.5,
+      "score": 78,
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "cpu-high",
+      "brand": "Generic",
+      "tier": "High",
+      "label": "High-tier CPU (12C)",
+      "cores": 12,
+      "threads": 24,
+      "boostGhz": 5,
+      "score": 90,
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "cpu-enthusiast",
+      "brand": "Generic",
+      "tier": "Enthusiast",
+      "label": "Enthusiast CPU (16C+)",
+      "cores": 16,
+      "threads": 32,
+      "boostGhz": 5.2,
+      "score": 98,
+      "verification_level": "Model Estimate"
+    }
+  ],
+  "gpus": [
+    {
+      "id": "gpu-entry",
+      "brand": "Generic",
+      "tier": "Entry",
+      "label": "Entry-tier GPU (6 GB)",
+      "vramGb": 6,
+      "score": 40,
+      "upscaler": "Upscaling Recommended",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "gpu-mid",
+      "brand": "Generic",
+      "tier": "Mid",
+      "label": "Mid-tier GPU (8 GB)",
+      "vramGb": 8,
+      "score": 62,
+      "upscaler": "Quality / Balanced",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "gpu-high",
+      "brand": "Generic",
+      "tier": "High",
+      "label": "High-tier GPU (12 GB)",
+      "vramGb": 12,
+      "score": 82,
+      "upscaler": "Quality / Native",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "gpu-enthusiast",
+      "brand": "Generic",
+      "tier": "Enthusiast",
+      "label": "Enthusiast GPU (16 GB)",
+      "vramGb": 16,
+      "score": 98,
+      "upscaler": "Native / Quality",
+      "verification_level": "Model Estimate"
+    }
+  ],
+  "resolutions": [
+    {
+      "id": "1080p",
+      "width": 1920,
+      "height": 1080,
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "1440p",
+      "width": 2560,
+      "height": 1440,
+      "verification_level": "Model Estimate"
+    },
+    {
+      "id": "4K",
+      "width": 3840,
+      "height": 2160,
+      "verification_level": "Model Estimate"
+    }
+  ],
+  "presets": [
+    {
+      "labelKey": "preset_low",
+      "factor": 1.35,
+      "vramFactor": 0.7
+    },
+    {
+      "labelKey": "preset_medium",
+      "factor": 1,
+      "vramFactor": 0.85
+    },
+    {
+      "labelKey": "preset_high",
+      "factor": 0.72,
+      "vramFactor": 1
+    },
+    {
+      "labelKey": "preset_ultra",
+      "factor": 0.52,
+      "vramFactor": 1.2
+    }
+  ],
+  "upscaleLevels": [
+    {
+      "labelKey": "upscale_off",
+      "factor": 1
+    },
+    {
+      "labelKey": "upscale_quality",
+      "factor": 1.2
+    },
+    {
+      "labelKey": "upscale_balanced",
+      "factor": 1.45
+    },
+    {
+      "labelKey": "upscale_performance",
+      "factor": 1.75
+    }
+  ],
+  "officialSpecs": [
+    {
+      "labelKey": "spec_minimum",
+      "cpu": "Pending Official Rockstar Announcement",
+      "gpu": "Pending Official Rockstar Announcement",
+      "ramGb": "Pending Official Rockstar Announcement",
+      "vramGb": "Pending Official Rockstar Announcement",
+      "storage": "Pending Official Rockstar Announcement",
+      "verification_level": "Pending Official Rockstar Announcement"
+    },
+    {
+      "labelKey": "spec_recommended",
+      "cpu": "Pending Official Rockstar Announcement",
+      "gpu": "Pending Official Rockstar Announcement",
+      "ramGb": "Pending Official Rockstar Announcement",
+      "vramGb": "Pending Official Rockstar Announcement",
+      "storage": "Pending Official Rockstar Announcement",
+      "verification_level": "Pending Official Rockstar Announcement"
+    },
+    {
+      "labelKey": "spec_ultra",
+      "cpu": "Pending Official Rockstar Announcement",
+      "gpu": "Pending Official Rockstar Announcement",
+      "ramGb": "Pending Official Rockstar Announcement",
+      "vramGb": "Pending Official Rockstar Announcement",
+      "storage": "Pending Official Rockstar Announcement",
+      "verification_level": "Pending Official Rockstar Announcement"
+    }
+  ],
+  "items": []
+}

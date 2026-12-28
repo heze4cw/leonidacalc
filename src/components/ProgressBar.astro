@@ -1,0 +1,14 @@
+---
+import { UI } from '../i18n/ui';
+import type { Locale } from '../i18n/index';
+interface Props { locale: Locale; storageKey: string; }
+const { locale, storageKey } = Astro.props;
+const t = UI[locale];
+---
+<div class="sticky top-16 md:top-20 z-30 -mx-4 md:-mx-6 mb-4 border-y border-[#1F2937] bg-[#0B1220]/95 px-4 md:px-6 py-2.5 backdrop-blur" data-progress-bar data-storage-key={storageKey}>
+  <div class="flex items-center justify-between gap-3 text-xs">
+    <span class="font-semibold text-[#94A3B8]">{t.stickyProgress}</span>
+    <span class="font-bold text-[#00F0FF] num" data-progress-percent>0%</span>
+  </div>
+  <div class="vc-bar-track mt-1.5"><div class="vc-bar-fill num" data-progress-fill style="width:0%"></div></div>
+</div>

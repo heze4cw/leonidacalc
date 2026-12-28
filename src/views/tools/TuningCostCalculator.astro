@@ -1,0 +1,84 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import { UI } from '../../i18n/ui';
+import { LOCALE_JSON } from '../../lib/locale-json';
+import { VEHICLE_CLASSES } from '../../i18n/lexicon';
+import { tr } from '../../i18n/table';
+import { vehicles, sim } from '../../lib/data';
+import type { PageDef } from '../../lib/routes';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const tuneRows = [
+  { key: 'engineTune', opts: [
+    { price: 0, gain: 0, label: '0' },
+    { price: Math.round(sim('tuneEngine') * 0.3), gain: 3.5, label: '1' },
+    { price: Math.round(sim('tuneEngine') * 0.7), gain: 7.2, label: '2' },
+    { price: sim('tuneEngine'), gain: 12.5, label: '3' },
+  ] },
+  { key: 'brakesTune', opts: [
+    { price: 0, gain: 0, label: '0' },
+    { price: Math.round(sim('tuneBrakes') * 0.5), gain: 2.0, label: '1' },
+    { price: sim('tuneBrakes'), gain: 4.5, label: '2' },
+  ] },
+  { key: 'suspensionTune', opts: [
+    { price: 0, gain: 0, label: '0' },
+    { price: Math.round(sim('tuneSuspension') * 0.5), gain: 1.8, label: '1' },
+    { price: sim('tuneSuspension'), gain: 4.0, label: '2' },
+  ] },
+  { key: 'armorTune', opts: [
+    { price: 0, gain: 0, label: '0' },
+    { price: Math.round(sim('tuneArmor') * 0.5), gain: 1.2, label: '1' },
+    { price: sim('tuneArmor'), gain: 2.6, label: '2' },
+  ] },
+  { key: 'visualTune', opts: [
+    { price: 0, gain: 0, label: '0' },
+    { price: Math.round(sim('tuneVisual') * 0.4), gain: 0, label: '1' },
+    { price: sim('tuneVisual'), gain: 0, label: '2' },
+  ] },
+];
+---
+<ToolShell page={page} level="estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
+  { label: t.rows, value: `${vehicles.length}` },
+  { label: t.formula, value: 'Σ Tuning Parts' },
+  { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },
+  { label: t.status, value: L.modelEstimate },
+]}>
+  <div class="vc-card p-4 space-y-4">
+    <div>
+      <label class="vc-label" for="tc-base">{t.vehicleBase}</label>
+      <select id="tc-base" class="vc-input">
+        {vehicles.map((v) => <option value={v.id}>{v.name} · {tr(VEHICLE_CLASSES, v.class, page.locale)}</option>)}
+      </select>
+    </div>
+    {tuneRows.map((row, i) => (
+      <div>
+        <label class="vc-label" for={`tc-${i}`}>{t[row.key as keyof typeof t]}</label>
+        <select id={`tc-${i}`} class="vc-input" data-tune-sel>
+          {row.opts.map((o) => <option value={o.label} data-price={o.price} data-gain={o.gain}>{o.label === '0' ? '—' : `LV ${o.label} · $${o.price.toLocaleString('en-US')}`}</option>)}
+        </select>
+      </div>
+    ))}
+  </div>
+
+  <div slot="results">
+    <div class="vc-card vc-glow p-5 space-y-4">
+      <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
+        <div class="text-xs text-[#94A3B8]">{t.tuningTotal}</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>$0</div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.performanceGain}</div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-gain>+0%</div>
+          <div class="vc-bar-track mt-2"><div class="vc-bar-fill" data-out-bar style="width:0%"></div></div>
+        </div>
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.hoursNeeded}</div>
+          <div class="mt-1 text-lg font-bold num" data-out-hours>0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolShell>

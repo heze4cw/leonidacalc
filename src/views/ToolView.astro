@@ -1,0 +1,20 @@
+---
+import type { PageDef } from '../lib/routes';
+import MoneyPerHour from './tools/MoneyPerHour.astro';
+import HeistSplitter from './tools/HeistSplitter.astro';
+import CheatPad from './tools/CheatPad.astro';
+import LoadoutCalculator from './tools/LoadoutCalculator.astro';
+import TuningCostCalculator from './tools/TuningCostCalculator.astro';
+import SessionRoutePlanner from './tools/SessionRoutePlanner.astro';
+import LeonidaAtlas from './tools/LeonidaAtlas.astro';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const r = page.route;
+---
+{r === 'tools/money-per-hour' && <MoneyPerHour page={page} />}
+{r === 'tools/heist-splitter' && <HeistSplitter page={page} />}
+{r === 'tools/cheat-pad' && <CheatPad page={page} />}
+{r === 'tools/loadout-calculator' && <LoadoutCalculator page={page} />}
+{r === 'tools/tuning-cost-calculator' && <TuningCostCalculator page={page} />}
+{r === 'tools/session-route-planner' && <SessionRoutePlanner page={page} />}
+{r === 'tools/leonida-atlas' && <LeonidaAtlas page={page} />}

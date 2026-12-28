@@ -1,0 +1,36 @@
+---
+import { LOCALES, LOCALE_META, localizedPath, type Locale } from '../i18n/index';
+import { UI } from '../i18n/ui';
+import { PAGE_NAMES } from '../i18n/pages';
+import { LOCALE_JSON } from '../lib/locale-json';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = UI[locale];
+const L = LOCALE_JSON[locale];
+const trust = ['about', 'privacy-policy', 'terms', 'disclaimer'] as const;
+const [disclaimerBefore, disclaimerAfter] = L.footerDisclaimer.split('support@leonidacalc.com');
+---
+<footer class="mt-12 border-t border-[#1F2937] bg-[#070B13] pb-24 md:pb-8">
+  <div class="mx-auto max-w-[1380px] px-4 md:px-6 py-8">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="text-lg font-extrabold text-[#00F0FF]">Leonida<span class="text-[#FF2A85]">Calc</span></div>
+        <p class="mt-2 text-xs leading-relaxed text-[#94A3B8]">
+          {disclaimerBefore}<a class="text-[#00F0FF] underline" href="mailto:support@leonidacalc.com">support@leonidacalc.com</a>{disclaimerAfter}
+        </p>
+        <p class="mt-2 text-xs leading-relaxed text-[#94A3B8]">{L.affiliate.disclosure}</p>
+        <p class="mt-2 text-xs text-[#64748B]">{t.verifiedPatch}: {t.lastVerified} · {L.sourceRockstarOfficial} · {L.pendingOfficial}</p>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs">
+        {trust.map((r) => <a href={localizedPath(r, locale)} class="text-[#94A3B8] hover:text-[#00F0FF]">{PAGE_NAMES[locale][r]}</a>)}
+      </div>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-2 border-t border-[#1F2937] pt-4">
+      {LOCALES.map((loc) => (
+        <a href={localizedPath('', loc)} class:list={['text-[11px] px-2 py-1 rounded border', loc === locale ? 'border-[#00F0FF] text-[#00F0FF]' : 'border-[#1F2937] text-[#64748B] hover:text-[#E5EEF7]']}>
+          {LOCALE_META[loc].label}
+        </a>
+      ))}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FactCapsule from '../components/FactCapsule.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { UI } from '../i18n/ui';
+import { HOME_TITLE, PAGE_NAMES } from '../i18n/pages';
+import { HUB_DESC } from '../i18n/content';
+import { tr } from '../i18n/table';
+import { localizedPath, LAST_VERIFIED } from '../i18n/index';
+import { LOCALE_JSON } from '../lib/locale-json';
+import type { PageDef } from '../lib/routes';
+import vehicles from '../data/vehicles.json';
+import properties from '../data/properties.json';
+import pins from '../data/map_pins.json';
+import officialFacts from '../data/official_facts.json';
+import { CORE_ROUTES } from '../lib/routes';
+
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const channels = ['tools', 'pc', 'trackers', 'database', 'guides'] as const;
+const featured = [
+  'tools/cheat-pad', 'tools/money-per-hour', 'pc/settings-optimizer',
+  'tools/leonida-atlas', 'trackers/100-percent-checklist', 'tools/heist-splitter',
+];
+const quick = [
+  { href: 'tools/cheat-pad', label: tr({ cheats: { en: 'Cheats', de: 'Cheats', fr: 'Codes', es: 'Trucos', it: 'Cheat', 'pt-br': 'Códigos', ja: 'チート', ko: '치트키' } }, 'cheats', page.locale) },
+  { href: 'trackers/100-percent-checklist', label: '100%' },
+  { href: 'tools/leonida-atlas', label: tr({ map: { en: 'Map', de: 'Karte', fr: 'Carte', es: 'Mapa', it: 'Mappa', 'pt-br': 'Mapa', ja: '地図', ko: '지도' } }, 'map', page.locale) },
+  { href: 'pc/settings-optimizer', label: 'PC' },
+];
+const channelStatus = (ch: string) => ch === 'pc' ? L.pendingOfficialSpecs : L.sourceRockstarOfficial;
+---
+<BaseLayout page={page}>
+  <div class="flex flex-col gap-6">
+    <!-- Hero + quick pills + Citable Fact Capsule pinned directly under the navbar -->
+    <section class="pt-0 md:pt-1">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#FF2A85]">GTA 6 · LEONIDA</p>
+      <h1 class="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight text-[#E5EEF7]">{HOME_TITLE[page.locale]}</h1>
+      <p class="mt-2 max-w-3xl text-sm text-[#94A3B8]">{t.siteDesc}</p>
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {quick.map((q) => (
+          <a href={localizedPath(q.href, page.locale)} class="vc-btn-primary flex items-center justify-center min-h-[44px] text-sm">{q.label}</a>
+        ))}
+      </div>
+    </section>
+
+    <FactCapsule locale={page.locale} title={t.dataStatus} level="official" facts={[
+      { label: t.region, value: `${officialFacts.regions.length}` },
+      { label: t.rows, value: `${vehicles.items.length} · ${properties.items.length} · ${pins.items.length}` },
+      { label: t.lastVerified, value: LAST_VERIFIED },
+      { label: t.status, value: L.sourceRockstarOfficial },
+    ]} note={`${L.officialConfirmed} · ${L.pendingOfficial}`} />
+
+    <section>
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[#94A3B8] mb-3">{t.navHome} · {t.quickJump}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {channels.map((ch, i) => (
+          <a href={localizedPath(ch, page.locale)} class="vc-card p-4 hover:border-[#00F0FF] transition-colors group flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono text-[#FF2A85] num">0{i + 1}</span>
+                <span class="text-[#00F0FF] opacity-60 group-hover:opacity-100">→</span>
+              </div>
+              <div class="mt-3 font-bold text-[#E5EEF7]">{PAGE_NAMES[page.locale][ch]}</div>
+              <p class="mt-1 text-xs leading-relaxed text-[#94A3B8]">{tr(HUB_DESC, ch, page.locale)}</p>
+            </div>
+            <span class:list={['inline-block w-fit rounded-full border px-2 py-0.5 text-[10px] font-semibold', ch === 'pc' ? 'border-[#F5C518]/40 bg-[#F5C518]/10 text-[#F5C518]' : 'border-[#2ED573]/40 bg-[#2ED573]/10 text-[#2ED573]']}>
+              {channelStatus(ch)}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[#94A3B8] mb-3">{t.navTools}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {featured.map((r) => (
+          <a href={localizedPath(r, page.locale)} class="vc-card p-4 flex items-center justify-between gap-3 hover:border-[#00F0FF] transition-colors">
+            <div>
+              <div class="font-semibold text-[#E5EEF7]">{PAGE_NAMES[page.locale][r as keyof typeof PAGE_NAMES]}</div>
+              <div class="mt-1 text-[11px] text-[#64748B] num">{LAST_VERIFIED}</div>
+            </div>
+            <span class="text-[#00F0FF] font-bold">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <AdSlot size="250" label={t.adLabel} />
+
+    <section class="vc-card p-4">
+      <h2 class="text-sm font-bold text-[#00F0FF] mb-2">{t.searchOpen}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+        {CORE_ROUTES.filter((r) => r !== '').map((r) => (
+          <a href={localizedPath(r, page.locale)} class="text-[#94A3B8] hover:text-[#00F0FF] py-1">{PAGE_NAMES[page.locale][r as keyof typeof PAGE_NAMES]}</a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

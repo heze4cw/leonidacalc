@@ -1,0 +1,134 @@
+{
+  "verification_level": "Official Confirmed",
+  "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI); Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida); Rockstar Support — GTA VI Platforms, Editions & Versions (support.rockstargames.com); Take-Two Interactive — GTA VI Pre-Order Announcement (2026-06-24); Rockstar Newswire — GTA VI Pre-Load & Launch Notes (2026-11-03 / 2026-11-10)",
+  "lastVerified": "2026-12-28",
+  "release": {
+    "date": "2026-11-19",
+    "platforms": [
+      "PlayStation 5",
+      "Xbox Series X|S"
+    ],
+    "modeAtLaunch": "Single-player",
+    "pcEdition": "Pending Official Rockstar Announcement",
+    "onlineMode": "Pending Official Rockstar Announcement",
+    "priceStandardUsd": 79.99,
+    "priceUltimateUsd": 99.99,
+    "storageMaxGb": 212,
+    "source": "Take-Two Interactive — GTA VI Pre-Order Announcement (2026-06-24); Rockstar Support — GTA VI Platforms, Editions & Versions (support.rockstargames.com); Rockstar Newswire — GTA VI Pre-Load & Launch Notes (2026-11-03 / 2026-11-10)",
+    "verification_level": "Official Confirmed"
+  },
+  "protagonists": [
+    {
+      "name": "Lucia Caminos",
+      "note": "First female lead in a modern Grand Theft Auto title; Leonida Penitentiary",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Jason Duval",
+      "note": "Former Army soldier working with Keys drug runners",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Cal Hampton",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Boobie Ike",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Dre'Quan Priest",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Bae-Luxe (Real Dimez)",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Roxy (Real Dimez)",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Raul Bautista",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Brian Heder",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    }
+  ],
+  "regions": [
+    {
+      "name": "Vice City",
+      "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Leonida Keys",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Grassrivers",
+      "source": "Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Port Gellhorn",
+      "source": "Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Ambrosia",
+      "source": "Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Mount Kalaga National Park",
+      "source": "Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+      "verification_level": "Official Confirmed"
+    }
+  ],
+  "consolePerformance": {
+    "targetFps": 30,
+    "platforms": "PS5 / Xbox Series X|S",
+    "ps5Pro": "PSSR and ray-traced shadows",
+    "resolution": "1440p upscaled to 4K on PS5 / Series X; 720p upscaled to 1080p on Series S",
+    "source": "Rockstar Newswire — GTA VI Pre-Load & Launch Notes (2026-11-03 / 2026-11-10)",
+    "verification_level": "Official Confirmed"
+  },
+  "officialSoundtrack": [
+    {
+      "name": "Grand Theft Auto VI: The Album",
+      "detail": "34 tracks, Rockstar Games / Atlantic Records (2026-11-20)",
+      "source": "Rockstar Games / Atlantic Records — Grand Theft Auto VI: The Album (2026-11-20)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Grand Theft Auto VI: Original Score by Justice",
+      "detail": "Released 2026-12-11",
+      "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI)",
+      "verification_level": "Official Confirmed"
+    }
+  ],
+  "pendingCategories": {
+    "pcSystemRequirements": "Pending Official Rockstar Announcement",
+    "cheatCodes": "Pending Official Rockstar Announcement",
+    "officialVehicleStatistics": "Pending Official Rockstar Announcement",
+    "missionAndCollectibleCounts": "Pending Official Rockstar Announcement",
+    "fullRadioStationTracklist": "Pending Official Rockstar Announcement",
+    "onlineModeDetails": "Pending Official Rockstar Announcement",
+    "moddingSupport": "Pending Official Rockstar Announcement"
+  }
+}

@@ -1,0 +1,6 @@
+---
+interface Props { size?: '250' | '90'; label: string; }
+const { size = '250', label } = Astro.props;
+---
+<!-- AdSense Slot: fixed-height zero-CLS reservation (no visible placeholder text) -->
+<aside class:list={['vc-card border-dashed bg-[#0B1220]/60', size === '250' ? 'vc-ad-250' : 'vc-ad-90']} aria-label={label}></aside>

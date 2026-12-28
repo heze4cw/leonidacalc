@@ -1,0 +1,22 @@
+---
+import { keySequenceSvg, type Platform } from '../lib/keys';
+interface Props { ps5: string; xbox: string; pc: string; labels: { ps5: string; xbox: string; pc: string; buttonSwitcher: string }; uid: string; }
+const { ps5, xbox, pc, labels, uid } = Astro.props;
+const seqs: Record<Platform, string> = { ps5, xbox, pc };
+---
+<div class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-3" data-key-switcher data-uid={uid}>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">{labels.buttonSwitcher}</span>
+    <div class="flex gap-1">
+      {(['ps5', 'xbox', 'pc'] as Platform[]).map((p) => (
+        <button type="button" class:list={['vc-chip', p === 'ps5' && 'is-active']} data-platform-btn={p}>{labels[p]}</button>
+      ))}
+    </div>
+  </div>
+  {(['ps5', 'xbox', 'pc'] as Platform[]).map((p) => (
+    <div class:list={['mt-3 flex flex-wrap items-center gap-1.5', p !== 'ps5' && 'hidden']} data-platform-panel={p}>
+      <span class="text-xs text-[#64748B] mr-1 num">{labels[p]}</span>
+      <div set:html={keySequenceSvg(seqs[p], p)} />
+    </div>
+  ))}
+</div>

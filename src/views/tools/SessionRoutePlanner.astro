@@ -1,0 +1,64 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import { UI } from '../../i18n/ui';
+import { LOCALE_JSON } from '../../lib/locale-json';
+import { ROUTE_TYPES } from '../../i18n/lexicon';
+import { tr } from '../../i18n/table';
+import { sim } from '../../lib/data';
+import type { PageDef } from '../../lib/routes';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const base = sim('demoRouteCashPerStop');
+const routeOptions = [
+  { key: 'cash', value: base },
+  { key: 'cards', value: Math.round(base * 0.6) },
+  { key: 'flamingos', value: Math.round(base * 0.8) },
+  { key: 'shipwrecks', value: Math.round(base * 1.2) },
+  { key: 'mixed', value: Math.round(base * 0.9) },
+];
+---
+<ToolShell page={page} level="estimate" note={L.simulatorNotice} facts={[
+  { label: t.sessionMinutes, value: '30–180' },
+  { label: t.routeLoop, value: 'Vice City → Leonida Keys → Grassrivers' },
+  { label: t.formula, value: 'Stops × Demo Stop Value' },
+  { label: t.status, value: L.modelEstimate },
+]}>
+  <div class="vc-card p-4 space-y-4">
+    <div>
+      <label class="vc-label" for="sr-min">{t.sessionMinutes}</label>
+      <input id="sr-min" class="vc-input num" type="number" min="15" max="240" step="15" value={sim('sessionMinutesDefault')} data-minutes />
+    </div>
+    <div>
+      <label class="vc-label" for="sr-type">{t.routeType}</label>
+      <select id="sr-type" class="vc-input" data-route-type>
+        {routeOptions.map((r) => <option value={r.value}>{tr(ROUTE_TYPES, r.key, page.locale)}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="vc-label" for="sr-buf">{t.travelBuffer}</label>
+      <input id="sr-buf" class="vc-input num" type="number" min="0" max="50" step="5" value={sim('travelBufferDefault')} data-buffer />
+    </div>
+  </div>
+
+  <div slot="results">
+    <div class="vc-card vc-glow p-5 space-y-4">
+      <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
+        <div class="text-xs text-[#94A3B8]">{t.routeCash}</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-cash>$0</div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.estimatedStops}</div>
+          <div class="mt-1 text-lg font-bold num" data-out-stops>0</div>
+        </div>
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.perHour}</div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-rate>$0</div>
+        </div>
+      </div>
+      <p class="text-xs text-[#94A3B8]">{t.routeLoop}: Vice City → Leonida Keys → Grassrivers → Vice City</p>
+    </div>
+  </div>
+</ToolShell>

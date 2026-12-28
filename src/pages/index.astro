@@ -1,0 +1,6 @@
+---
+import HomeView from '../views/HomeView.astro';
+import { ALL_PAGE_DEFS } from '../lib/routes';
+const page = ALL_PAGE_DEFS.find((p) => p.locale === 'en' && p.route === '')!;
+---
+<HomeView page={page} />

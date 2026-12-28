@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Local caches / runtime logs
+scripts/.cache/
+*.log
+build.log
+
+# WorkBuddy project data (not part of site source)
+.workbuddy/
+
+# Local secrets & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

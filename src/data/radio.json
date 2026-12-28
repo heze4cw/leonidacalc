@@ -1,0 +1,23 @@
+{
+  "verification_level": "Pending Official Rockstar Announcement",
+  "source": "Pending Official Rockstar Announcement",
+  "note": "The full in-game radio station list and track counts are not officially published. Only the official album and score are confirmed.",
+  "lastVerified": "2026-12-28",
+  "updated_at": "2026-12-28",
+  "source_url": "https://www.rockstargames.com/VI",
+  "items": [],
+  "officialReleases": [
+    {
+      "name": "Grand Theft Auto VI: The Album",
+      "detail": "34 tracks, Rockstar Games / Atlantic Records (2026-11-20)",
+      "source": "Rockstar Games / Atlantic Records — Grand Theft Auto VI: The Album (2026-11-20)",
+      "verification_level": "Official Confirmed"
+    },
+    {
+      "name": "Grand Theft Auto VI: Original Score by Justice",
+      "detail": "Released 2026-12-11",
+      "source": "Rockstar Games — Grand Theft Auto VI Official Site (rockstargames.com/VI)",
+      "verification_level": "Official Confirmed"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "verification_level": "Official Confirmed",
+  "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida); Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+  "note": "Species directly visible in Rockstar official imagery; no invented spawn rates or photo payouts.",
+  "lastVerified": "2026-12-28",
+  "updated_at": "2026-12-28",
+  "source_url": "https://www.rockstargames.com/VI/only-in-leonida",
+  "items": [
+    {
+      "id": 1,
+      "slug": "sea-turtle",
+      "name": "Sea Turtle",
+      "type": "Reptile",
+      "region": "Leonida Keys",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "activity": null,
+      "rarity": null,
+      "photoValue": null,
+      "verification_level": "Official Confirmed",
+      "source_url": "https://www.rockstargames.com/VI/only-in-leonida",
+      "evidence_quote": "Sea Turtle",
+      "updated_at": "2026-12-28"
+    },
+    {
+      "id": 2,
+      "slug": "moray-eel",
+      "name": "Moray Eel",
+      "type": "Fish",
+      "region": "Leonida Keys",
+      "source": "Rockstar Games — Only in Leonida (rockstargames.com/VI/only-in-leonida)",
+      "activity": null,
+      "rarity": null,
+      "photoValue": null,
+      "verification_level": "Official Confirmed",
+      "source_url": "https://www.rockstargames.com/VI/only-in-leonida",
+      "evidence_quote": "Moray Eel",
+      "updated_at": "2026-12-28"
+    },
+    {
+      "id": 3,
+      "slug": "american-alligator",
+      "name": "American Alligator",
+      "type": "Reptile",
+      "region": "Grassrivers",
+      "source": "Rockstar Games — GTA VI Trailer 2 (2025-05-06)",
+      "activity": null,
+      "rarity": null,
+      "photoValue": null,
+      "verification_level": "Official Confirmed",
+      "source_url": "https://www.rockstargames.com/VI",
+      "evidence_quote": "American Alligator",
+      "updated_at": "2026-12-28"
+    }
+  ]
+}

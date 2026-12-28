@@ -1,0 +1,157 @@
+{
+  "verification_level": "Model Estimate",
+  "source": "LeonidaCalc internal demonstration model — not Rockstar Games data",
+  "note": "All numbers in this file exist solely to let calculators run interactive formula demonstrations. They are NOT official GTA VI values.",
+  "items": [
+    {
+      "key": "defaultHourlyRate",
+      "value": 25000,
+      "unit": "$/h",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "defaultTargetAmount",
+      "value": 250000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "defaultCurrentCash",
+      "value": 50000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "defaultPlayHoursPerDay",
+      "value": 2,
+      "unit": "h/day",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "heistCrewDefault",
+      "value": 2,
+      "unit": "players",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "heistPayoutDefault",
+      "value": 1000000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "heistHostCutDefault",
+      "value": 25,
+      "unit": "%",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "heistSetupCostDefault",
+      "value": 15000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "demoWeaponPrimary",
+      "value": 80000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "demoWeaponSecondary",
+      "value": 35000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "demoWeaponMelee",
+      "value": 10000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "demoRouteCashPerStop",
+      "value": 5000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "sessionMinutesDefault",
+      "value": 60,
+      "unit": "min",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "travelBufferDefault",
+      "value": 15,
+      "unit": "%",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "attachmentSuppressor",
+      "value": 14500,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "attachmentExtendedMag",
+      "value": 9800,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "attachmentHoloSight",
+      "value": 12200,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "attachmentHeavyBarrel",
+      "value": 18700,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "attachmentApAmmo",
+      "value": 6400,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "tuneEngine",
+      "value": 42000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "tuneBrakes",
+      "value": 12000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "tuneSuspension",
+      "value": 16000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "tuneArmor",
+      "value": 22000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "tuneVisual",
+      "value": 18000,
+      "unit": "$",
+      "verification_level": "Model Estimate"
+    },
+    {
+      "key": "target60FpsBase",
+      "value": 60,
+      "unit": "fps",
+      "verification_level": "Model Estimate"
+    }
+  ]
+}

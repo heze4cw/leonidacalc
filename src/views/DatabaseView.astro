@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FactCapsule from '../components/FactCapsule.astro';
+import StatusNotice from '../components/StatusNotice.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { UI } from '../i18n/ui';
+import { VEHICLE_CLASSES, PROPERTY_TYPES, WILDLIFE_TYPES, REGIONS } from '../i18n/lexicon';
+import { tr } from '../i18n/table';
+import { localizedPath, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LOCALE_JSON } from '../lib/locale-json';
+import { vehicles, weapons, properties, outfits, radio, officialReleases, wildlife } from '../lib/data';
+import type { PageDef } from '../lib/routes';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const route = page.route;
+
+const regionKey = (name: string): string => {
+  const map: Record<string, string> = {
+    'Vice City': 'Vice City',
+    'Leonida Keys': 'Leonida Keys',
+    Grassrivers: 'Grassrivers',
+    'Port Gellhorn': 'Port Gellhorn',
+    Ambrosia: 'Ambrosia',
+    'Mount Kalaga National Park': 'Mount Kalaga National Park',
+  };
+  return map[name] || 'Vice City';
+};
+
+const currentRows = route === 'database/vehicles' ? vehicles.length
+  : route === 'database/weapons' ? weapons.length
+  : route === 'database/properties-businesses' ? properties.length
+  : route === 'database/outfits-apparel' ? outfits.length
+  : route === 'database/radio-stations' ? radio.length
+  : wildlife.length;
+
+const isPending = route === 'database/weapons' || route === 'database/outfits-apparel' || route === 'database/radio-stations';
+const capsuleLevel = isPending ? 'pending' : 'official';
+const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
+---
+<BaseLayout page={page}>
+  <div class="space-y-5">
+    <FactCapsule locale={page.locale} title={page.h1} facts={[
+      { label: t.rows, value: `${currentRows}` },
+      { label: t.verifiedPatch, value: VERIFIED_PATCH },
+      { label: t.lastVerified, value: LAST_VERIFIED },
+      { label: t.status, value: capsuleStatus },
+    ]} note={isPending ? L.pendingNotice : L.sourceRockstarOfficial} level={capsuleLevel} />
+    <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
+
+    {isPending && <StatusNotice locale={page.locale} kind="pending" />}
+
+    <div class="vc-card p-4 space-y-3" data-table-root>
+      <div class="flex flex-wrap gap-2">
+        <input class="vc-input !w-auto flex-1 min-w-[180px] !text-xs" type="search" placeholder={t.searchTable} data-table-search />
+        {route === 'database/vehicles' && (
+          <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-class>
+            <option value="">{t.all}</option>
+            {[...new Set(vehicles.map((v) => v.class))].map((c) => <option value={c}>{tr(VEHICLE_CLASSES, c, page.locale)}</option>)}
+          </select>
+        )}
+        {route === 'database/properties-businesses' && (
+          <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-type>
+            <option value="">{t.all}</option>
+            {[...new Set(properties.map((p) => p.type))].map((k) => <option value={k}>{tr(PROPERTY_TYPES, k, page.locale)}</option>)}
+          </select>
+        )}
+        <span class="text-xs text-[#94A3B8] num self-center" data-table-count></span>
+      </div>
+
+      <div class="vc-scroll-x">
+        {route === 'database/vehicles' && (
+          <table class="vc-table">
+            <thead><tr>
+              <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
+              <th>{t.class}</th>
+              <th>{t.region}</th>
+              <th>{t.status}</th>
+              <th>{t.viewDetails}</th>
+            </tr></thead>
+            <tbody>
+              {vehicles.map((v) => (
+                <tr data-search={`${v.name} ${v.class} ${v.manufacturer} ${v.region}`} data-class={v.class} data-name={v.name}>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{v.name}</td>
+                  <td class="text-[#94A3B8]">{tr(VEHICLE_CLASSES, v.class, page.locale)}</td>
+                  <td>{tr(REGIONS, regionKey(v.region), page.locale)}</td>
+                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
+                  <td><a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/vehicles/${v.slug}`, page.locale)}>{t.viewDetails}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {route === 'database/properties-businesses' && (
+          <table class="vc-table">
+            <thead><tr>
+              <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
+              <th>{t.type}</th>
+              <th>{t.region}</th>
+              <th>{t.status}</th>
+              <th>{t.viewDetails}</th>
+            </tr></thead>
+            <tbody>
+              {properties.map((p) => (
+                <tr data-search={`${p.name} ${p.type} ${p.region}`} data-type={p.type} data-name={p.name}>
+                  <td class="font-semibold whitespace-nowrap">{p.name}</td>
+                  <td class="text-[#94A3B8]">{tr(PROPERTY_TYPES, p.type, page.locale)}</td>
+                  <td>{tr(REGIONS, regionKey(p.region), page.locale)}</td>
+                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
+                  <td><a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/properties-businesses/${p.slug}`, page.locale)}>{t.viewDetails}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {route === 'database/wildlife-animals' && (
+          <table class="vc-table">
+            <thead><tr>
+              <th>{t.name}</th><th>{t.type}</th><th>{t.region}</th><th>{t.status}</th>
+            </tr></thead>
+            <tbody>
+              {wildlife.map((a) => (
+                <tr data-search={`${a.name} ${a.type} ${a.region}`}>
+                  <td class="font-semibold whitespace-nowrap">{a.name}</td>
+                  <td class="text-[#94A3B8]">{tr(WILDLIFE_TYPES, a.type, page.locale)}</td>
+                  <td>{tr(REGIONS, regionKey(a.region), page.locale)}</td>
+                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {isPending && <p class="py-4 text-center text-xs text-[#94A3B8]">{L.noEntries}</p>}
+      </div>
+    </div>
+
+    {route === 'database/radio-stations' && (
+      <section class="vc-card p-4 space-y-3">
+        <h2 class="text-sm font-bold text-[#00F0FF]">{L.officialReleasesTitle}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {officialReleases.map((r) => (
+            <div class="rounded border border-[#1F2937] bg-[#0B1220] p-3 space-y-1">
+              <div class="font-semibold text-sm text-[#E5EEF7]">{r.name}</div>
+              <div class="text-[11px] text-[#2ED573]">{L.officialConfirmed}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <AdSlot size="90" label={t.adLabel} />
+  </div>
+</BaseLayout>

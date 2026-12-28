@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomNav from '../components/BottomNav.astro';
+import AffiliateGearGrid from '../components/AffiliateGearGrid.astro';
+import { LOCALE_JSON } from '../lib/locale-json';
+import { LOCALE_META, hreflangList, localizedPath, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { UI } from '../i18n/ui';
+import type { PageDef } from '../lib/routes';
+import { PAGE_NAMES } from '../i18n/pages';
+import manifest from '../data/route-manifest.json';
+
+interface Props {
+  page: PageDef;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { page, jsonLd } = Astro.props;
+const L = LOCALE_JSON[page.locale];
+const t = UI[page.locale];
+const meta = LOCALE_META[page.locale];
+const links = hreflangList(page.route);
+const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
+  title: PAGE_NAMES[page.locale][r as keyof typeof PAGE_NAMES] || r,
+  url: `${SITE_URL}${localizedPath(r, page.locale)}`,
+  keywords: r.replace(/-/g, ' '),
+}));
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'LeonidaCalc',
+  url: SITE_URL,
+  inLanguage: meta.htmlLang,
+  description: t.siteDesc,
+};
+---
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} data-saved-label={t.saved} data-copied-label={t.copied} data-imported-label={t.importCode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{page.title}</title>
+    <meta name="description" content={page.description} />
+    <link rel="canonical" href={page.canonical} />
+    {links.map((l) => <link rel="alternate" hreflang={l.hreflang} href={l.href} />)}
+    <meta name="theme-color" content="#090D16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LeonidaCalc" />
+    <meta property="og:url" content={page.canonical} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:locale" content={meta.htmlLang} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="index, follow" />
+    <meta name="gta6-verified-patch" content={VERIFIED_PATCH} />
+    <meta name="gta6-last-verified" content={LAST_VERIFIED} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline set:html={`window.__LEONIDA_SEARCH__=${JSON.stringify(searchIndex).replace(/</g, '\\u003c')};`} />
+    <script type="application/ld+json" set:html={JSON.stringify([websiteSchema, ...schemas])} />
+  </head>
+  <body class="antialiased selection:bg-[#00F0FF]/30 selection:text-white">
+    <Header locale={page.locale} route={page.route} />
+    <main id="main" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pt-2 md:pt-6">
+      <slot />
+      <AffiliateGearGrid locale={page.locale} route={page.route} />
+      <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.editorialDepth.title}>
+        <h2 class="text-sm font-bold text-[#00F0FF]">{L.editorialDepth.title}</h2>
+        {L.editorialDepth.paragraphs.map((para: string) => (
+          <p class="text-xs leading-relaxed text-[#94A3B8]">{para.replace(/\{(official|pending|estimate)\}/g, (_, k) => k === 'official' ? L.officialConfirmed : k === 'pending' ? L.pendingOfficial : L.modelEstimate)}</p>
+        ))}
+      </section>
+    </main>
+    <Footer locale={page.locale} />
+    <BottomNav locale={page.locale} route={page.route} />
+    <script>
+      // Global quick search: opens compact inline panel, never a viewport-blocking tooltip.
+      const input = document.getElementById('global-search') as HTMLInputElement | null;
+      const results = document.getElementById('global-search-results');
+      if (input && results) {
+        const map = (window as any).__LEONIDA_SEARCH__ || [];
+        const render = () => {
+          const q = input.value.trim().toLowerCase();
+          if (!q) { results.innerHTML = ''; results.classList.add('hidden'); return; }
+          const hits = map.filter((x: any) => (x.title + ' ' + x.keywords).toLowerCase().includes(q)).slice(0, 7);
+          results.classList.remove('hidden');
+          results.innerHTML = hits.length
+            ? hits.map((x: any) => `<a href="${x.url}" class="block px-3 py-2 text-sm text-[#E5EEF7] hover:bg-[#00F0FF]/10 hover:text-[#00F0FF] rounded">${x.title}</a>`).join('')
+            : `<div class="px-3 py-2 text-sm text-[#94A3B8]">${input.dataset.empty || 'No results'}</div>`;
+        };
+        input.addEventListener('input', render);
+        document.addEventListener('click', (e) => {
+          if (!(e.target as HTMLElement).closest('#global-search-wrap')) results.classList.add('hidden');
+        });
+      }
+    </script>
+    <script>
+      import '../scripts/init';
+    </script>
+  </body>
+</html>

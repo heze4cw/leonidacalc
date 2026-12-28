@@ -1,0 +1,125 @@
+name: Official Watcher & Auto-Publish
+
+on:
+  schedule:
+    # Prime release window watch (Tue & Thu, 13:00-19:59 UTC, every 30 min)
+    - cron: '*/30 13-19 * * 2,4'
+    # Routine low-frequency patrol (every 6 hours)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-watch-publish
+  cancel-in-progress: false
+
+jobs:
+  watch-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      STEAM_APP_ID: ${{ vars.STEAM_APP_ID || '' }}
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'leonidacalc-indexnow-2026' }}
+      NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL || '' }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 1/5 Official source watcher (Rockstar Newswire + Steam API)
+        run: node scripts/official-watcher.mjs
+
+      - name: 2/5 Validate evidence & deterministic sync
+        run: node scripts/validate-and-sync.mjs
+
+      - name: 3/5 Detect substantive src/data/ changes
+        id: diff
+        run: |
+          CHANGES="$(git status --porcelain src/data/ || true)"
+          if [ -z "$CHANGES" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No substantive official data change; gracefully skipping build and deploy."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "$CHANGES"
+          fi
+
+      - name: 4/5 Build & Anti-Thin Content SEO hard gate
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run build
+          node scripts/check-seo.mjs
+
+      - name: 5/5 Auto commit & push to main (triggers Cloudflare Pages)
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/
+          git commit -m "chore(data): auto-sync verified official update" || echo "Nothing to commit"
+          git push origin HEAD:main
+
+      - name: Post-deploy smoke test (wait 45s)
+        if: steps.diff.outputs.changed == 'true'
+        id: smoke
+        run: |
+          sleep 45
+          for u in "https://leonidacalc.com/" "https://leonidacalc.com/pc/settings-optimizer/" "https://leonidacalc.com/sitemap-index.xml"; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u")"
+            echo "$u -> $code"
+            [ "$code" = "200" ] || { echo "Smoke test failed: $u returned $code"; exit 1; }
+          done
+
+      - name: IndexNow push for today's updated/new URLs
+        if: steps.diff.outputs.changed == 'true' && steps.smoke.outcome == 'success'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("scripts/.cache/sync-result.json", "utf8"));
+            const urls = [...new Set([...(r.todayUrls || []), ...(r.changedUrls || [])])];
+            if (!urls.length) { console.log("No today URLs to submit to IndexNow"); process.exit(0); }
+            const key = process.env.INDEXNOW_KEY || "leonidacalc-indexnow-2026";
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify({
+                host: "leonidacalc.com",
+                key,
+                keyLocation: `https://leonidacalc.com/${key}.txt`,
+                urlList: urls.slice(0, 10000),
+              }),
+            }).then(async (res) => {
+              console.log("IndexNow:", res.status, await res.text());
+              if (!res.ok) process.exit(1);
+            }).catch((e) => { console.error("IndexNow error:", e); process.exit(1); });
+          '
+
+      - name: Success notification
+        if: success() && steps.diff.outputs.changed == 'true'
+        run: |
+          if [ -n "$NOTIFY_WEBHOOK_URL" ]; then
+            curl -fsS -X POST -H 'Content-Type: application/json' \
+              -d '{"text":"✅ 已通过防薄页质检并全自动上线","site":"https://leonidacalc.com"}' \
+              "$NOTIFY_WEBHOOK_URL"
+          fi
+
+      - name: Circuit-breaker alert
+        if: failure()
+        run: |
+          if [ -n "$NOTIFY_WEBHOOK_URL" ]; then
+            curl -fsS -X POST -H 'Content-Type: application/json' \
+              -d '{"text":"⚠️ 自动更新熔断告警","site":"https://leonidacalc.com"}' \
+              "$NOTIFY_WEBHOOK_URL"
+          fi

@@ -1,0 +1,76 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import { UI } from '../../i18n/ui';
+import { LOCALE_JSON } from '../../lib/locale-json';
+import { ATTACHMENTS } from '../../i18n/lexicon';
+import { tr } from '../../i18n/table';
+import { sim } from '../../lib/data';
+import type { PageDef } from '../../lib/routes';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const attachments = [
+  { key: 'suppressor', price: sim('attachmentSuppressor') },
+  { key: 'extended_mag', price: sim('attachmentExtendedMag') },
+  { key: 'holo_sight', price: sim('attachmentHoloSight') },
+  { key: 'heavy_barrel', price: sim('attachmentHeavyBarrel') },
+  { key: 'ap_ammo', price: sim('attachmentApAmmo') },
+];
+const slots = [
+  { label: t.primaryWeapon, price: sim('demoWeaponPrimary'), dps: 100 },
+  { label: t.secondaryWeapon, price: sim('demoWeaponSecondary'), dps: 60 },
+  { label: t.meleeWeapon, price: sim('demoWeaponMelee'), dps: 20 },
+];
+---
+<ToolShell page={page} level="estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
+  { label: t.rows, value: '0' },
+  { label: t.formula, value: 'Σ Slots + Attachments' },
+  { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },
+  { label: t.status, value: L.modelEstimate },
+]}>
+  <div class="vc-card p-4 space-y-4">
+    {slots.map((s, i) => (
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div>
+          <label class="vc-label" for={`loadout-price-${i}`}>{s.label} · {t.price}</label>
+          <input id={`loadout-price-${i}`} class="vc-input num" type="number" min="0" step="1000" value={s.price} data-weapon-price />
+        </div>
+        <div>
+          <label class="vc-label" for={`loadout-dps-${i}`}>{s.label} · {t.dps}</label>
+          <input id={`loadout-dps-${i}`} class="vc-input num" type="number" min="0" step="5" value={s.dps} data-weapon-dps />
+        </div>
+      </div>
+    ))}
+    <div>
+      <div class="vc-label">{t.attachments}</div>
+      <div class="space-y-2">
+        {attachments.map((a) => (
+          <label class="flex items-center justify-between gap-2 rounded border border-[#1F2937] bg-[#0B1220] px-3 py-2 text-xs cursor-pointer">
+            <span class="flex items-center gap-2"><input type="checkbox" data-attach data-price={a.price} class="accent-[#00F0FF]" />{tr(ATTACHMENTS, a.key, page.locale)}</span>
+            <span class="num text-[#94A3B8]">${a.price.toLocaleString('en-US')}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div slot="results">
+    <div class="vc-card vc-glow p-5 space-y-4">
+      <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
+        <div class="text-xs text-[#94A3B8]">{t.loadoutTotal}</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>$0</div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.dps}</div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-dps>0</div>
+        </div>
+        <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
+          <div class="text-xs text-[#94A3B8]">{t.hoursNeeded}</div>
+          <div class="mt-1 text-lg font-bold num" data-out-hours>0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ToolShell>

@@ -1,0 +1,354 @@
+{
+  "locale": "pt-br",
+  "searchPlaceholder": "Buscar",
+  "footerDisclaimer": "Ferramenta e banco de dados não oficial feito por fãs para GTA 6. Sem vínculo com Rockstar Games ou Take-Two Interactive. Contato: support@leonidacalc.com",
+  "officialConfirmed": "Confirmado oficialmente",
+  "modelEstimate": "Estimativa do modelo",
+  "pendingOfficial": "Aguardando anúncio oficial da Rockstar",
+  "pendingOfficialSpecs": "Aguardando especificações oficiais",
+  "sourceRockstarOfficial": "Fonte: Rockstar Oficial",
+  "simulatorNotice": "Apenas parâmetros de simulação para calculadoras — estes valores são demonstrações modeladas, não números oficiais da Rockstar Games.",
+  "pendingNotice": "Aguardando anúncio oficial da Rockstar — a Rockstar Games ainda não publicou estes dados. Nenhum valor é inventado neste site.",
+  "noEntries": "Ainda não há entradas confirmadas oficialmente.",
+  "hubFilterPlaceholder": "Filtrar páginas do canal…",
+  "hubQuickLabel": "Acesso rápido",
+  "hubAnalysisTitle": "Análise com fontes oficiais",
+  "hubFaqTitle": "Perguntas frequentes",
+  "hubTableHeaders": [
+    "Página",
+    "Função",
+    "Verificação",
+    "Fonte"
+  ],
+  "hub": {
+    "tools": {
+      "lead": "Cada calculadora deste canal roda no seu navegador com fórmulas transparentes. Os fatos oficiais da Rockstar ficam rigorosamente separados dos parâmetros de simulação, para que você sempre saiba qual número foi publicado e qual número serve para testar um cenário.",
+      "sections": [
+        {
+          "h": "Fatos oficiais versus entradas de simulação",
+          "p": "A Rockstar Games lançou Grand Theft Auto VI em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, com Lucia Caminos e Jason Duval como protagonistas jogáveis em Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga National Park. A Rockstar não publicou tabela de preços, velocidades de veículos, pagamentos de missões nem códigos de trapaça. Por isso as calculadoras de dinheiro por hora, divisão de assalto, arsenal, preparação e rotas usam entradas claramente marcadas como «Estimativa do modelo», que você pode substituir pelos seus próprios números observados no jogo. São ferramentas de planejamento, não uma afirmação sobre a economia oficial do jogo."
+        },
+        {
+          "h": "Por que o painel de códigos está vazio",
+          "p": "Sites antigos de fãs divulgaram longas sequências de botões como supostos códigos de GTA VI. Nenhuma delas veio da Rockstar Games. Publicar combinações inventadas enganaria jogadores e poderia colocar saves em risco. Por isso o painel permanece vazio e marcado como «Aguardando anúncio oficial da Rockstar». Se a Rockstar publicar algum dia uma função oficial de códigos ou uma interface suportada, o painel será reconstruído a partir dessa documentação de primeira mão. O visualizador de botões de PS5, Xbox e PC está pronto, sem nenhum código fictício."
+        },
+        {
+          "h": "Mapeando Leonida a partir de lugares nomeados",
+          "p": "O Atlas de Leonida usa apenas as seis regiões e os lugares citados pela própria Rockstar: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga National Park, além de Ocean Beach Garage, Jack of Hearts, Only Raw Records, Brian's Boat Yard, Jason's Safehouse e Leonida Penitentiary. As posições são esquemáticas e não são coordenadas GPS; cada marcador aponta para sua fonte Rockstar. Você pode filtrar camadas, marcar locais encontrados e exportar ou importar um código de compartilhamento sem apresentar posições esquemáticas como telemetria oficial."
+        },
+        {
+          "h": "Privacidade e armazenamento local",
+          "p": "Todas as ferramentas são estáticas. Cálculos, itens fixados, listas e marcadores permanecem no localStorage do seu navegador e nunca são enviados a um servidor. Os códigos de compartilhamento são gerados localmente; só você decide se os envia a outra pessoa. Assim o canal também serve como segunda tela para jogadores de console, sem contas nem cookies de análise."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Os valores em dólares das calculadoras são preços oficiais de GTA 6?",
+          "a": "Não. A Rockstar não publicou uma tabela completa de preços ou recompensas. Todos os valores padrão são parâmetros de simulação marcados como «Estimativa do modelo»."
+        },
+        {
+          "q": "Por que não há códigos de trapaça listados?",
+          "a": "A Rockstar não anunciou códigos de trapaça para GTA VI. A lista fica explicitamente marcada como pendente em vez de preenchida com sequências inventadas."
+        },
+        {
+          "q": "Meu progresso é enviado para algum servidor?",
+          "a": "Não. Tudo roda localmente no navegador e o progresso fica apenas no localStorage."
+        },
+        {
+          "q": "Os resultados das calculadoras são números oficiais de GTA VI?",
+          "a": "Não. Os valores padrão são demonstrações com parâmetros estimados para orçamento e planejamento; a Rockstar não publicou esses dados econômicos."
+        }
+      ]
+    },
+    "pc": {
+      "lead": "O canal PC é deliberadamente honesto quanto a um fato central: a Rockstar Games não anunciou uma edição PC de GTA VI, nem janela de lançamento, nem requisitos de sistema. Cada simulador aqui é um ambiente de cálculo transparente, nunca uma especificação vazada.",
+      "sections": [
+        {
+          "h": "O que a Rockstar realmente confirmou",
+          "p": "O anúncio de pré-venda da Take-Two Interactive e a documentação oficial de suporte da Rockstar confirmam o lançamento em 19 de novembro de 2026 para PlayStation 5 e Xbox Series X|S, experiência solo no lançamento, a Ultimate Edition e um download de até 212 GB. A nota técnica da Rockstar de 10 de novembro de 2026 informa meta de 30 quadros por segundo em PS5 e Xbox Series X|S, 1440p com upscaling para 4K em PS5 e Series X, 720p para 1080p em Series S, além de PSSR e sombras com ray tracing no PS5 Pro. Nenhum desses dados de console é requisito de PC."
+        },
+        {
+          "h": "Como ler o otimizador de configurações",
+          "p": "Como não existem requisitos PC oficiais, o otimizador usa faixas genéricas de hardware — Entrada, Médio, Alto e Entusiasta — em vez de apresentar uma placa de vídeo específica como certificada para GTA VI. Pontuação de CPU, pontuação de GPU, escala de resolução, fatores de predefinição e estimativa de pool de texturas VRAM são exclusivamente «Estimativas do modelo». O resultado é uma base de planejamento para comparar suas próprias faixas de hardware e entender como resolução, upscaling e sombras interagem, não uma promessa de FPS medidos."
+        },
+        {
+          "h": "Comandos de console e atalhos de teclado",
+          "p": "A Rockstar não publicou lista de comandos de console PC, tabela de teclas ou console de desenvolvedor para GTA VI. A referência permanece, portanto, um quadro vazio e claramente identificado como «Aguardando anúncio oficial da Rockstar». Inventar comandos só criaria expectativas falsas e incentivaria edições arriscadas de arquivos. Assim que a Rockstar documentar os controles oficiais de PC, a tabela poderá ser preenchida diretamente dessa fonte."
+        },
+        {
+          "h": "Compatibilidade de mods e segurança online",
+          "p": "Sem edição PC anunciada, não há framework oficial de mods, nem manifesto de arquivos verificado, nem forma de avaliar a segurança online de mods de GTA VI. O planejador de conflitos fica, portanto, vazio e não contém nomes de mods ou caminhos de arquivos inventados. A Rockstar também esclareceu que GTA VI é lançado como experiência de jogador único e não anunciou modo online; qualquer afirmação atual sobre mods «seguros no online» é especulativa. Consulte o rastreador de lançamento antes de planejar qualquer máquina PC."
+        }
+      ],
+      "faq": [
+        {
+          "q": "A Rockstar anunciou uma versão PC de GTA VI?",
+          "a": "Não. Até a última verificação, apenas PlayStation 5 e Xbox Series X|S foram anunciadas. Data e requisitos de PC aguardam anúncio oficial."
+        },
+        {
+          "q": "As faixas de hardware do otimizador são requisitos oficiais?",
+          "a": "Não. São estimativas genéricas do modelo para demonstrar a fórmula, não modelos de CPU ou GPU certificados."
+        },
+        {
+          "q": "O site lista comandos de console PC funcionais?",
+          "a": "Não. A Rockstar não publicou comandos de console PC para GTA VI, por isso a lista fica intencionalmente vazia."
+        },
+        {
+          "q": "O LeonidaCalc confirma os requisitos de PC?",
+          "a": "Não. A Rockstar não anunciou edição de PC nem especificações oficiais; os perfis de hardware são parâmetros de simulação."
+        }
+      ]
+    },
+    "trackers": {
+      "lead": "Os rastreadores baseiam-se em locais, personagens e fatos de lançamento confirmados pela Rockstar. Onde a Rockstar não publicou listas — contagem de missões, colecionáveis ou troféus — o canal afirma isso abertamente em vez de preencher as páginas com entradas adivinhadas.",
+      "sections": [
+        {
+          "h": "Uma estrutura, não uma lista inventada de 100%",
+          "p": "A Rockstar não publicou lista numerada de missões da história, total de desconhecidos e excêntricos, contagem de colecionáveis nem lista de troféus para GTA VI. Os números fixos que circulavam antes eram estimativas da comunidade e foram removidos de todos os títulos, cápsulas de fatos e conjuntos de dados deste site. Os rastreadores oferecem, portanto, uma estrutura local limpa e uma seção de fatos oficiais: os dois protagonistas, os sete personagens secundários nomeados, as seis regiões de Leonida, os veículos oficialmente nomeados e os locais citados."
+        },
+        {
+          "h": "O que dá para registrar com segurança hoje",
+          "p": "Você pode marcar os locais nomeados pela Rockstar no Atlas de Leonida, os veículos citados oficialmente para a Ultimate Edition e o Vintage Vice City Pack e os personagens apresentados em «Only in Leonida». Cada entrada traz o selo «Confirmado oficialmente» e a fonte exata da Rockstar. As porcentagens exibidas medem apenas as entradas realmente registradas em src/data/*.json, nunca um suposto progresso total do jogo."
+        },
+        {
+          "h": "Salvamento local e códigos de compartilhamento",
+          "p": "Todos os estados são gravados no localStorage do seu navegador sob chaves específicas de cada página. Uma barra de progresso fixa no topo atualiza conforme você marca os itens, e os controles de compartilhamento e exportação geram um código compacto ou um backup JSON sem conta. A importação de JSON restaura exatamente o mesmo estado em outro dispositivo. Como nenhum servidor armazena suas listas, limpar os dados do navegador apaga o progresso local caso você não tenha exportado um backup antes."
+        },
+        {
+          "h": "Decisões irreversíveis e cuidado com saves",
+          "p": "A Rockstar ainda não publicou uma lista definitiva de decisões perdíveis da história de GTA VI. Até que exista documentação oficial das missões, o aviso sobre conteúdo irreversível é apresentado como princípio geral de segurança de save, não como uma lista falsa de missões. Crie saves manuais separados antes de experimentar e trate qualquer afirmação de terceiros sobre um «ponto sem retorno» como não verificada. Assim que a Rockstar confirmar a estrutura das missões, itens verificados poderão ser adicionados."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Por que o checklist de 100% não mostra todas as missões?",
+          "a": "A Rockstar não publicou totais oficiais de missões, colecionáveis ou troféus. Inserir entradas inventadas geraria dados de progresso falsos; o rastreador mostra apenas fatos confirmados e um estado de espera honesto."
+        },
+        {
+          "q": "Onde meu progresso é salvo?",
+          "a": "Apenas no localStorage do seu navegador. Use Exportar JSON para um backup durável ou um código de compartilhamento para enviar a um amigo."
+        },
+        {
+          "q": "As porcentagens são o progresso real do jogo?",
+          "a": "Não. Elas medem seu avanço somente sobre as entradas oficialmente confirmadas e realmente registradas nos arquivos de dados do site."
+        },
+        {
+          "q": "As listas se baseiam em uma contagem oficial de missões?",
+          "a": "Não. A Rockstar não publicou totais de missões ou colecionáveis; as listas organizam locais nomeados e entradas próprias."
+        }
+      ]
+    },
+    "database": {
+      "lead": "Todos os totais dos bancos de dados são calculados dinamicamente a partir das entradas de src/data/*.json que trazem o nível «Confirmado oficialmente» e uma fonte Rockstar de primeira mão. Tabelas vazias são rotuladas como «Aguardando anúncio oficial da Rockstar» em vez de preenchidas com linhas sintéticas.",
+      "sections": [
+        {
+          "h": "Banco de veículos: apenas modelos nomeados",
+          "p": "A documentação oficial de edições da Rockstar nomeia um conjunto reduzido de veículos de GTA VI: '95 Grotti Cheetah, '67 Vapid Dominator Buggy, Vapid Ganado Retro Build, Shitzu Squalo, Dinka Enduro, Crest Kayak e '55 Vapid Stanier Sedan. Essas são as únicas entradas do nosso banco. A Rockstar não publicou velocidades máximas, tempos de volta, aceleração ou preços oficiais, por isso essas colunas permanecem deliberadamente em branco. Listas de fãs com centenas de modelos baseiam-se na identificação de imagens de trailers por veículos de imprensa, não em nomenclatura de primeira mão, e não são apresentadas aqui como especificações confirmadas."
+        },
+        {
+          "h": "Imóveis e negócios: existência sem retorno inventado",
+          "p": "Os perfis de personagens de «Only in Leonida» e a página de suporte de edições da Rockstar identificam Jack of Hearts, Only Raw Records, Brian's Boat Yard, Jason's Safehouse e a Ocean Beach Garage. Esses locais são registrados com seu proprietário ou contexto oficial. Preços de compra, renda por hora e prazos de retorno não são publicados, portanto esses campos ficam vazios e a calculadora de retorno é explicitamente uma ferramenta hipotética alimentada pelos seus próprios valores."
+        },
+        {
+          "h": "Armas, roupas, rádio e colecionáveis",
+          "p": "A Rockstar não publicou relação oficial de armas com danos, catálogo de roupas, lista completa de rádios e faixas nem índice de colecionáveis para GTA VI. Estão confirmados apenas o álbum Grand Theft Auto VI: The Album (34 faixas) e a trilha original de Justice, listados separadamente como lançamentos musicais oficiais. Tabelas vazias são marcadores honestos: mostram quais categorias aguardam confirmação de primeira mão e só serão preenchidas a partir de anúncios da Rockstar."
+        },
+        {
+          "h": "Como verificar qualquer entrada",
+          "p": "Cada linha de uma tabela preenchida traz o selo «Confirmado oficialmente» e aponta para sua fonte no JSON correspondente. Você pode conferir qualquer veículo, local ou personagem no site oficial de GTA VI, na seção «Only in Leonida» ou no suporte da Rockstar. Os parâmetros de cálculo das ferramentas ficam em um arquivo separado marcado como «Estimativa do modelo» e nunca são misturados às entradas do banco de dados."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Quantos veículos existem no banco de dados?",
+          "a": "O número exibido é calculado em tempo real a partir de src/data/vehicles.json. Só entram modelos nomeados oficialmente pela Rockstar; nenhum número inventado aparece no título."
+        },
+        {
+          "q": "Por que as colunas de velocidade e preço estão vazias?",
+          "a": "A Rockstar não publicou estatísticas nem preços oficiais de veículos de GTA VI. Manter os campos vazios evita apresentar estimativas de fãs como fatos."
+        },
+        {
+          "q": "As contagens de faixas de rádio são oficiais?",
+          "a": "Não. A lista completa de rádios do jogo não foi anunciada; a tabela não afirma totais de faixas e lista apenas o álbum e a trilha sonora oficiais."
+        },
+        {
+          "q": "Por que as colunas de velocidade, preço e dano estão vazias?",
+          "a": "Porque a Rockstar não publicou essas estatísticas. Os campos não confirmados ficam em branco e marcados como aguardando anúncio oficial."
+        }
+      ]
+    },
+    "guides": {
+      "lead": "Estes guias explicam como usar as ferramentas com critério e resumem o que a Rockstar Games realmente publicou. Cada afirmação tem fonte de primeira mão e todo exemplo de cálculo é identificado como simulação.",
+      "sections": [
+        {
+          "h": "Ler os fatos oficiais com cuidado",
+          "p": "O site oficial de GTA VI descreve Vice City, USA e o estado de Leonida, e apresenta Lucia Caminos e Jason Duval como a dupla jogável. A seção «Only in Leonida» nomeia Cal Hampton, Boobie Ike, Dre'Quan Priest, Real Dimez, Raul Bautista e Brian Heder, além de lugares como Jack of Hearts, Only Raw Records e Brian's Boat Yard. As seis regiões formalmente nomeadas são Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia e Mount Kalaga National Park. Este guia trata esses itens como confirmados e mantém todo o resto na categoria de não verificado."
+        },
+        {
+          "h": "Usar calculadoras sem confundir modelos com fatos",
+          "p": "Uma calculadora útil não precisa de dados de jogo falsos: precisa de uma fórmula transparente. Insira seus próprios ganhos observados, tempos de deslocamento ou custos de equipamento nas ferramentas de dinheiro por hora, divisão de assalto, arsenal, preparação e rotas. Os valores padrão são demonstrações marcadas como «Estimativa do modelo». Dividir uma recompensa pelo tempo total de preparação e deslocamento continua sendo um hábito de planejamento sólido, independentemente da tabela exata de pagamentos do jogo."
+        },
+        {
+          "h": "Planejar por região a partir de lugares nomeados",
+          "p": "Comece em Vice City pela Ocean Beach Garage, Jack of Hearts e Only Raw Records; siga para Leonida Keys até Brian's Boat Yard, Jason's Safehouse e embarcações como o Shitzu Squalo; explore Grassrivers com seus pontos de pântano e o '67 Vapid Dominator Buggy; depois complete com Port Gellhorn, Ambrosia e o Mount Kalaga National Park. As posições do Atlas são esquemáticas e servem para agrupar rotas, não para navegação curva a curva."
+        },
+        {
+          "h": "Códigos, troféus e segurança de save",
+          "p": "Como a Rockstar não anunciou códigos de trapaça nem requisitos de troféus para GTA VI, nenhum código ou condição de conquista é listado aqui. A regra geral continua válida: mantenha um save manual separado antes de testar modificações não oficiais, evite editar arquivos que você não entende e lembre-se de que a edição PC e o suporte a mods não foram anunciados. Nossas páginas de confiança explicam os níveis de confiança dos dados e como enviar correções para support@leonidacalc.com."
+        }
+      ],
+      "faq": [
+        {
+          "q": "De onde vêm os fatos destes guias?",
+          "a": "Do site oficial de GTA VI da Rockstar Games, da seção «Only in Leonida», do suporte da Rockstar e do anúncio de pré-venda da Take-Two Interactive."
+        },
+        {
+          "q": "Os guias incluem códigos de trapaça ou pagamentos exatos de missões?",
+          "a": "Não. A Rockstar não publicou esses detalhes e este site não os inventa."
+        },
+        {
+          "q": "Como informar uma fonte oficial que faltou?",
+          "a": "Envie o link da fonte da Rockstar para support@leonidacalc.com e revisaremos na próxima verificação."
+        },
+        {
+          "q": "Como os guias evitam especulações?",
+          "a": "Cada afirmação vem de fontes oficiais da Rockstar; mecânicas e números não verificados são sinalizados explicitamente, nunca inventados."
+        }
+      ]
+    }
+  },
+  "affiliate": {
+    "title": "Configuração gamer e acessórios recomendados",
+    "subtitle": "Hardware alinhado às ferramentas que você usa. Apenas especificações — sem preços.",
+    "cta": "Ver na Amazon",
+    "disclosure": "Como Associado da Amazon, a LeonidaCalc recebe comissão por compras qualificadas.",
+    "pc": [
+      {
+        "title": "Placa de vídeo RTX 4070 Super",
+        "spec": "GPU com ray tracing para alta taxa de quadros em mundos abertos",
+        "query": "RTX 4070 Super Graphics Card"
+      },
+      {
+        "title": "SSD NVMe PCIe 4.0 de 2TB",
+        "spec": "Carregamentos rápidos para instalações volumosas",
+        "query": "2TB PCIe 4.0 NVMe SSD"
+      },
+      {
+        "title": "Memória RAM gamer DDR5 6000MHz 32GB",
+        "spec": "Kit de alta largura de banda para configurações elevadas",
+        "query": "32GB DDR5 6000MHz Gaming RAM"
+      },
+      {
+        "title": "Monitor gamer 27 polegadas 1440p 165Hz",
+        "spec": "Tela QHD de alta taxa de atualização e ampla cobertura de cores",
+        "query": "27 Inch 1440p 165Hz Gaming Monitor"
+      },
+      {
+        "title": "Fonte modular 850W 80+ Gold",
+        "spec": "Entrega de energia totalmente modular com eficiência Gold",
+        "query": "850W 80+ Gold Modular PSU"
+      },
+      {
+        "title": "Water cooler AIO 360mm para CPU",
+        "spec": "Resfriamento líquido all-in-one para manter clocks de boost",
+        "query": "360mm AIO Liquid CPU Cooler"
+      }
+    ],
+    "general": [
+      {
+        "title": "Controle sem fio PS5 DualSense",
+        "spec": "Feedback háptico e gatilhos adaptáveis",
+        "query": "PS5 DualSense Wireless Controller"
+      },
+      {
+        "title": "Controle gamer pro com botões traseiros",
+        "spec": "Botões traseiros configuráveis para preservar os analógicos",
+        "query": "Pro Back Paddle Gaming Controller"
+      },
+      {
+        "title": "Base de carregamento dupla para controles",
+        "spec": "Dock magnético duplo para recargas rápidas",
+        "query": "Dual Controller Charging Station"
+      },
+      {
+        "title": "Headset gamer sem fio de baixa latência",
+        "spec": "Áudio sem fio multiplataforma com cancelamento de ruído",
+        "query": "Low Latency Wireless Gaming Headset"
+      },
+      {
+        "title": "SSD gamer externo de 2TB",
+        "spec": "Expansão plug-and-play da biblioteca para consoles",
+        "query": "2TB External Gaming SSD Drive"
+      },
+      {
+        "title": "Vale-presente digital PlayStation e Xbox",
+        "spec": "Crédito digital para jogos e conteúdos de console",
+        "query": "PlayStation Xbox Digital Gift Card"
+      }
+    ],
+    "sponsored": "Patrocinado"
+  },
+  "notPublished": "Não publicado pela Rockstar",
+  "officialFactsTitle": "Fatos oficiais da Rockstar",
+  "demoInputsTitle": "Parâmetros de demonstração (Estimativa do modelo)",
+  "checklistTitle": "Checklist de fatos confirmados oficialmente",
+  "officialReleasesTitle": "Lançamentos oficiais da trilha sonora",
+  "detail": {
+    "sourceLabel": "Fonte",
+    "notPublished": "Não publicado pela Rockstar",
+    "vehicleFaq": [
+      {
+        "q": "{name} está confirmado oficialmente para GTA 6?",
+        "a": "Sim. {name} aparece nos materiais oficiais da Rockstar Games e está marcado como «Confirmado oficialmente»."
+      },
+      {
+        "q": "Velocidade máxima, tempo de volta e preço de {name} foram publicados?",
+        "a": "Não. A Rockstar não divulgou dados de desempenho nem preços de veículos de GTA 6. Os valores na calculadora são entradas de demonstração «Estimativa do modelo»."
+      },
+      {
+        "q": "A Rockstar publicou velocidade máxima ou preço do {name}?",
+        "a": "Não. A Rockstar não divulgou dados numéricos de desempenho nem preço do {name}. Esses campos permanecem em branco e marcados como {pending}."
+      },
+      {
+        "q": "O que significa o rótulo {edition} nesta página?",
+        "a": "Reproduz a denominação oficial de edição ou pacote usada pela Rockstar para o {name} e não implica preço nem requisito de desbloqueio confirmados no jogo."
+      }
+    ],
+    "propertyFaq": [
+      {
+        "q": "{name} está confirmado oficialmente?",
+        "a": "Sim. {name} é citado nos materiais oficiais da Rockstar Games sobre Leonida e está marcado como «Confirmado oficialmente»."
+      },
+      {
+        "q": "Quais são o preço de compra e a renda por hora de {name}?",
+        "a": "A Rockstar não divulgou preços nem renda por hora de imóveis de GTA 6. A calculadora usa entradas de demonstração «Estimativa do modelo» que você pode substituir."
+      },
+      {
+        "q": "É possível comprar {name} em GTA VI e por quanto?",
+        "a": "A Rockstar confirmou o local e sua ligação com {owner}, mas não anunciou preço de compra nem mecânica de propriedade. Esses dados seguem pendentes."
+      },
+      {
+        "q": "Por que o simulador exibe valores ilustrativos?",
+        "a": "Ele usa entradas {estimate} ajustáveis apenas para planejamento pessoal e não representa uma renda confirmada pela Rockstar para {name}."
+      }
+    ],
+    "vehicleAnalysis": [
+      "O {name} faz parte do pequeno conjunto de modelos citados explicitamente nos materiais oficiais da Rockstar Games sobre Grand Theft Auto VI. Seu fabricante ({manufacturer}) e sua categoria ({class}) vêm diretamente de {source}, e o modelo é associado a {region} no cenário oficial de Leonida. Por estar classificado como {official}, e não como estimativa, nome, marca e classe podem ser citados com segurança ao tratar da lista confirmada de veículos.",
+      "Os números de desempenho estão ausentes de propósito. A Rockstar não publicou velocidade máxima, tempo de volta, aceleração, manobra, frenagem, capacidade de passageiros nem preço de compra do {name}. Em vez de inventar um valor para preencher uma tabela vazia, o LeonidaCalc mantém em branco todos os campos numéricos não confirmados e os marca como {pending}. A calculadora interativa de ganhos usa entradas {estimate} claramente identificadas e editáveis: é uma demonstração de orçamento, não uma afirmação sobre a economia do jogo.",
+      "Para contextualizar, esta página reúne o {name} com outros modelos {class} oficialmente nomeados e mostra a fonte primária de cada informação. A designação {edition} é o detalhe oficial mais específico disponível hoje sobre sua edição ou pacote. Quando a Rockstar atualizar sua documentação de suporte ou publicar novos dados confirmados do modelo, o pipeline de monitoramento verificará URL, citação e data antes de atualizar o lastmod da página."
+    ],
+    "propertyAnalysis": [
+      "O {name} é um local nomeado oficialmente no cenário de Leonida, documentado por {source}. Sua categoria ({type}), sua região ({region}) e a figura associada ({owner}) vêm diretamente de materiais da Rockstar, o que torna esta entrada uma referência {official} confiável para descrever o mundo confirmado de GTA VI. A posição esquemática no mapa indica apenas a região citada, nunca uma coordenada GPS inventada.",
+      "Os valores econômicos são omitidos deliberadamente. A Rockstar não anunciou preço de compra, renda por hora, capacidade nem tempo de retorno para o {name}. Por isso, o LeonidaCalc deixa todos os campos econômicos em branco e os marca como {pending}, em vez de estimar receitas por especulação. O simulador de compra utiliza entradas {estimate} ajustáveis para seu planejamento pessoal; esses números são parâmetros da calculadora, não dados verificados do jogo.",
+      "Esta página também conecta o {name} ao índice completo de locais oficiais e separa fatos confirmados de worldbuilding de mecânicas não verificadas. Assim que a Rockstar publicar um artigo de suporte ou guia oficial com preço ou rendimento reais, a validação conferirá URL da fonte, citação e carimbo de data antes de atualizar o registro e o lastmod do sitemap."
+    ],
+    "evidenceLabel": "Citação de evidência"
+  },
+  "editorialDepth": {
+    "title": "Política de fontes e padrão de verificação",
+    "paragraphs": [
+      "O LeonidaCalc separa rigorosamente os fatos de primeira mão da Rockstar Games dos parâmetros de simulação das calculadoras. Cada entrada marcada como {official} está ligada a uma página oficial da Rockstar e a uma citação de evidência exata; valores numéricos não publicados permanecem em branco e recebem o rótulo {pending}. Essa distinção permite citar nomes, locais e personagens confirmados sem confundir modelos com estatísticas oficiais.",
+      "As entradas das calculadoras são demonstrações {estimate} livremente ajustáveis, criadas como apoio para orçamento e planejamento, e não como previsões de ganhos no jogo ou de requisitos de hardware. Assim que a Rockstar publica novas informações oficiais, o monitor automático valida a URL da fonte, a citação e o carimbo de data antes de atualizar as páginas afetadas e os valores lastmod do sitemap. Nunca são aceitos vazamentos, datamining ou material não publicado."
+    ]
+  }
+}

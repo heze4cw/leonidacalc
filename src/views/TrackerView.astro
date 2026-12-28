@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FactCapsule from '../components/FactCapsule.astro';
+import StatusNotice from '../components/StatusNotice.astro';
+import ProgressBar from '../components/ProgressBar.astro';
+import ShareExport from '../components/ShareExport.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { UI } from '../i18n/ui';
+import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LOCALE_JSON } from '../lib/locale-json';
+import { officialFacts, properties, mapPins, wildlife } from '../lib/data';
+import type { PageDef } from '../lib/routes';
+interface Props { page: PageDef; }
+const { page } = Astro.props;
+const t = UI[page.locale];
+const L = LOCALE_JSON[page.locale];
+const route = page.route;
+
+const officialSections = [
+  { key: 'regions', title: t.region, items: officialFacts.regions.map((x) => ({ id: `region-${x.name}`, name: x.name })) },
+  { key: 'protagonists', title: L.officialFactsTitle, items: officialFacts.protagonists.map((x) => ({ id: `protagonist-${x.name}`, name: x.name })) },
+  { key: 'characters', title: t.name, items: officialFacts.characters.map((x) => ({ id: `character-${x.name}`, name: x.name })) },
+  { key: 'locations', title: t.navDatabase, items: properties.map((x) => ({ id: `location-${x.slug}`, name: x.name })) },
+  { key: 'landmarks', title: t.foundPins, items: mapPins.filter((p) => p.type === 'landmark').map((x) => ({ id: `landmark-${x.id}`, name: x.title })) },
+  { key: 'wildlife', title: t.wildlife, items: wildlife.map((x) => ({ id: `wildlife-${x.slug}`, name: x.name })) },
+];
+const officialTotal = officialSections.reduce((a, s) => a + s.items.length, 0);
+const isFramework = route === 'trackers/100-percent-checklist' || route === 'trackers/story-strangers';
+---
+<BaseLayout page={page}>
+  <div class="space-y-4">
+    <FactCapsule locale={page.locale} title={page.h1} facts={[
+      { label: t.total, value: isFramework ? `${officialTotal}` : '0' },
+      { label: t.verifiedPatch, value: VERIFIED_PATCH },
+      { label: t.lastVerified, value: LAST_VERIFIED },
+      { label: t.status, value: L.pendingOfficial },
+    ]} note={L.pendingNotice} level="pending" />
+    <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
+    <StatusNotice locale={page.locale} kind="pending" />
+
+    <ProgressBar locale={page.locale} storageKey={`leonida-${route}`} />
+
+    <div data-checklist-root data-share-root data-storage-key={`leonida-${route}`} class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs text-[#94A3B8]">{t.totalCompletion} · <span class="num text-[#00F0FF] font-bold" data-progress-total>0 / 0</span></div>
+        <button type="button" class="vc-btn-ghost px-3 py-1.5 text-xs font-semibold" data-track-all>{t.trackAll}</button>
+      </div>
+
+      {route === 'trackers/100-percent-checklist' && (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {officialSections.map((sec) => (
+            <div class="vc-card p-4 space-y-2">
+              <div class="flex items-center justify-between text-sm font-bold text-[#00F0FF]">
+                <span>{sec.title}</span><span class="num">{sec.items.length}</span>
+              </div>
+              {sec.items.map((it) => (
+                <label class="flex items-center gap-2 rounded border border-[#1F2937] bg-[#0B1220] px-3 py-2 text-xs cursor-pointer">
+                  <input type="checkbox" data-track-id={it.id} class="accent-[#00F0FF]" />
+                  <span class="truncate">{it.name}</span>
+                </label>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {route === 'trackers/story-strangers' && (
+        <div class="space-y-4">
+          <section class="vc-card p-4 space-y-3">
+            <h2 class="text-sm font-bold text-[#00F0FF]">{L.officialFactsTitle}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              {[...officialFacts.protagonists, ...officialFacts.characters].map((c) => (
+                <label class="flex items-center gap-2 rounded border border-[#1F2937] bg-[#0B1220] px-3 py-2 text-xs cursor-pointer">
+                  <input type="checkbox" data-track-id={`character-${c.name}`} class="accent-[#00F0FF]" />
+                  <span class="truncate font-semibold">{c.name}</span>
+                  <span class="ml-auto shrink-0 text-[10px] text-[#2ED573]">{L.officialConfirmed}</span>
+                </label>
+              ))}
+            </div>
+          </section>
+          <div class="vc-card p-4 text-xs text-[#94A3B8]">{L.noEntries}</div>
+        </div>
+      )}
+
+      {(route === 'trackers/collectibles' || route === 'trackers/secrets-events' || route === 'trackers/trophies-achievements') && (
+        <div class="vc-card p-4 text-xs text-[#94A3B8]">{L.noEntries}</div>
+      )}
+
+      <ShareExport locale={page.locale} storageKey={`leonida-${route}`} />
+      <AdSlot size="90" label={t.adLabel} />
+    </div>
+  </div>
+</BaseLayout>
