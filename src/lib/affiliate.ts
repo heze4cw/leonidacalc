@@ -234,12 +234,12 @@ const SPECS: Record<Locale, Record<string, string>> = {
     arm: '画面横でハンズフリー参照',
     headsetstand: 'セッション間のデスク整理に',
     dockusb: '1本のケーブルで機器を接続',
-    glasses: '長時間の達成率作業でも快適',
+    glasses: '長時間のコンプリート作業でも快適',
     deskmat: 'マウスとキーボードの安定した面',
     mouse: '正確な照準とメニュー操作',
     keyboard: 'メモと検索に便利なコンパクト配列',
     lightbar: '画面反射のない均一なデスク照明',
-    grips: '長距離ドライブでの grip 向上',
+    grips: '長距離ドライブでのグリップ性能向上',
     portable: '資料ライブラリをどこへでも持ち運び',
   },
   ko: {
@@ -260,18 +260,78 @@ const SPECS: Record<Locale, Record<string, string>> = {
     arm: '화면 옆에서 손을 쓰지 않고 참조',
     headsetstand: '세션 사이 데스크 정리',
     dockusb: '단일 케이블로 기기 연결',
-    glasses: '장시간 100% 작업 시 편안함',
+    glasses: '장시간 수집·완료 작업 시 편안함',
     deskmat: '마우스와 키보드의 안정적인 면',
     mouse: '정밀한 조준과 메뉴 탐색',
     keyboard: '메모와 검색에 적합한 컴팩트 배열',
     lightbar: '화면 반사 없는 균일한 조명',
-    grips: '장거리 주행 시 향상된 그립',
+    grips: '장거리 주행 시 더 안정적인 그립감',
     portable: '참고 자료를 어디서나 휴대',
   },
 };
 
 export function gearSpec(locale: Locale, key: string): string {
   return SPECS[locale]?.[key] || SPECS.en[key] || '';
+}
+
+/** Native product titles for CJK editions; Amazon search queries stay in English for catalog matching. */
+const GEAR_TITLES: Partial<Record<Locale, Record<string, string>>> = {
+  ja: {
+    mount: 'コントローラー用スマホマウント',
+    dock: 'デュアルコントローラー充電ドック',
+    headset: 'ワイヤレスゲーミングヘッドセット',
+    battery: '充電式コントローラーバッテリーパック',
+    controller: '人間工学ワイヤレスコントローラー',
+    cable: 'デスクケーブル整理キット',
+    mouse: 'ワイヤレスゲーミングマウス',
+    keyboard: 'コンパクト機械式キーボード',
+    monitor: '27インチ 1440p 165Hz モニター',
+    deskmat: '大型ゲーミングデスクマット',
+    gpu: 'RTX 5070 Ti グラフィックカード',
+    ssd: '2TB PCIe 4.0 NVMe SSD ストレージ',
+    ram: '32GB DDR5 6000MHz ゲーミングメモリ',
+    cooler: '240mm AIO 液体CPUクーラー',
+    psu: '850W 80+ Gold 電源ユニット',
+    tablet: '角度調整式タブレットスタンド',
+    powerbank: '20000mAh モバイルバッテリー',
+    arm: 'フレキシブルスマホアームマウント',
+    headsetstand: 'ゲーミングヘッドセットスタンド',
+    dockusb: 'USB-C ドッキングステーション',
+    glasses: 'ブルーライトカットメガネ',
+    lightbar: 'モニターライトバー',
+    grips: '精密スティックグリップキャップ',
+    portable: '2TB ポータブル外付けSSD',
+  },
+  ko: {
+    mount: '컨트롤러용 스마트폰 거치대',
+    dock: '듀얼 컨트롤러 충전 독',
+    headset: '무선 게이밍 헤드셋',
+    battery: '충전식 컨트롤러 배터리 팩',
+    controller: '인체공학 무선 컨트롤러',
+    cable: '데스크 케이블 정리 키트',
+    mouse: '무선 게이밍 마우스',
+    keyboard: '컴팩트 기계식 키보드',
+    monitor: '27인치 1440p 165Hz 모니터',
+    deskmat: '대형 게이밍 데스크 매트',
+    gpu: 'RTX 5070 Ti 그래픽 카드',
+    ssd: '2TB PCIe 4.0 NVMe SSD 저장장치',
+    ram: '32GB DDR5 6000MHz 게이밍 RAM',
+    cooler: '240mm AIO 수랭 CPU 쿨러',
+    psu: '850W 80+ Gold 파워서플라이',
+    tablet: '각도 조절 태블릿 스탠드',
+    powerbank: '20000mAh 보조배터리',
+    arm: '플렉서블 스마트폰 암 거치대',
+    headsetstand: '게이밍 헤드셋 스탠드',
+    dockusb: 'USB-C 도킹 스테이션',
+    glasses: '블루라이트 차단 안경',
+    lightbar: '모니터 라이트 바',
+    grips: '정밀 스틱 그립 캡',
+    portable: '2TB 휴대용 외장 SSD',
+  },
+};
+
+export function gearTitle(locale: Locale, item: GearItem): string {
+  return GEAR_TITLES[locale]?.[item.specKey] || item.title;
 }
 
 export function scenarioForRoute(route: string): GearScenario {

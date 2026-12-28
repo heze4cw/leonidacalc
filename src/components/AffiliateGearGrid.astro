@@ -1,6 +1,6 @@
 ---
 import { LOCALE_JSON, amazonSearchUrl } from '../lib/locale-json';
-import { GEAR, gearSpec, scenarioForRoute } from '../lib/affiliate';
+import { GEAR, gearTitle, gearSpec, scenarioForRoute } from '../lib/affiliate';
 import type { Locale } from '../i18n/index';
 
 interface Props {
@@ -32,7 +32,7 @@ const items = GEAR[scenario];
               <path d="M8 21h8M12 18v3M7 9l3 3-3 3M13 15h4"></path>
             </svg>
           </div>
-          <h3 class="text-[12px] font-bold leading-snug text-[#E5EEF7]">{item.title}</h3>
+          <h3 class="text-[12px] font-bold leading-snug text-[#E5EEF7]">{gearTitle(locale, item)}</h3>
           <p class="mt-1.5 text-[10px] leading-relaxed text-[#94A3B8]">{gearSpec(locale, item.specKey)}</p>
         </div>
         <a

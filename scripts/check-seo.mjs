@@ -5,7 +5,7 @@
  * Blocks release (exit 1) if ANY generated HTML page fails:
  *  - Core body word gate: >=450 words for en/de/fr/es/it/pt-BR, >=600 chars for ja/ko
  *  - Strictly self-referencing canonical ending in '/'
- *  - Complete 8-locale hreflang + x-default
+ *  - Complete 8-locale hreflang + x-default, all 8 locales index,follow
  *  - ja/ko zero Simplified Chinese / Hanja contamination; non-English zero English UI placeholders
  *  - All Amazon links carry tag=safebowlpet-20 and affiliate cards contain no price digits
  *  - Exactly 6 affiliate cards per page
@@ -101,8 +101,7 @@ function checkPage(abs) {
     fail(`HREFLANG ${rel}: missing ${need.filter((h) => !hreflangs.includes(h)).join(',')}`);
   }
   const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1];
-  const wantRobots = locale === 'ja' || locale === 'ko' ? 'noindex, follow' : 'index, follow';
-  if (robotsMeta !== wantRobots) fail(`ROBOTS ${rel}: got "${robotsMeta}", expected "${wantRobots}"`);
+  if (robotsMeta !== 'index, follow') fail(`ROBOTS ${rel}: got "${robotsMeta}", expected "index, follow"`);
 
   // 4. Localization contamination
   if (locale === 'ja' && SIMPLIFIED.test(body)) {
@@ -110,6 +109,28 @@ function checkPage(abs) {
   }
   if (locale === 'ko' && HANJA.test(body)) {
     fail(`KO HANJA ${rel}: ${[...new Set(body.match(HANJA) || [])].join('')}`);
+  }
+  // Native CJK localization quality gate (terms, decimal format, affiliate product titles)
+  if (locale === 'ja') {
+    const bad = body.match(/据置機|強奪|電卓|\d,\d{1,2}(?!\d)|\bOfficial Rockstar Source Index\b|载/g);
+    if (bad) fail(`JA LOCALIZATION ${rel}: ${[...new Set(bad)].join(', ')}`);
+    const gearTitles = (html.match(/<article[^>]*>[\s\S]*?<\/article>/g) || [])
+      .filter((c) => c.includes('amazon.com/s?k='))
+      .map((c) => c.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1] || '')
+      .filter((x) => !/SSD|DDR|NVMe|RTX|USB|Gold/.test(x));
+    if (gearTitles.some((x) => !/[\u3040-\u30ff\u4e00-\u9fff]/.test(x))) {
+      fail(`JA UNLOCALIZED AFFILIATE TITLE ${rel}: ${gearTitles.find((x) => !/[\u3040-\u30ff\u4e00-\u9fff]/.test(x))}`);
+    }
+  }
+  if (locale === 'ko') {
+    const bad = body.match(/록스타|PC 판|공식이 페이지|\d,\d{1,2}(?!\d)|\bOfficial Rockstar Source Index\b/g);
+    if (bad) fail(`KO LOCALIZATION ${rel}: ${[...new Set(bad)].join(', ')}`);
+    const gearTitles = (html.match(/<article[^>]*>[\s\S]*?<\/article>/g) || [])
+      .filter((c) => c.includes('amazon.com/s?k='))
+      .map((c) => c.match(/<h3[^>]*>([^<]+)<\/h3>/)?.[1] || '');
+    if (gearTitles.some((x) => !/[가-힣]/.test(x))) {
+      fail(`KO UNLOCALIZED AFFILIATE TITLE ${rel}: ${gearTitles.find((x) => !/[가-힣]/.test(x))}`);
+    }
   }
   if (locale !== 'en') {
     const cleaned = ['fr', 'es', 'it', 'pt-br'].includes(locale)
@@ -159,9 +180,13 @@ function checkArtifacts() {
   if (STAGE === 'stage1' && detailInSitemap) fail('SITEMAP STAGE1 contains detail page');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
 const stage1Routes = manifest.coreRoutes.length + manifest.hubRoutes.length;
-const INDEXED_LOCALES = LOCALES.filter((l) => l !== 'ja' && l !== 'ko');
+const INDEXED_LOCALES = LOCALES;
 if (STAGE === 'stage1' && locs.length !== stage1Routes * INDEXED_LOCALES.length) fail(`SITEMAP STAGE1 URL count ${locs.length} != ${stage1Routes * INDEXED_LOCALES.length}`);
-  if (locs.some((u) => /\/(ja|ko)\//.test(u))) fail('SITEMAP contains noindex staged ja/ko URL');
+  for (const loc of ['ja', 'ko']) {
+    const prefix = `${SITE_URL}/${loc}/`;
+    if (!locs.some((u) => u.startsWith(prefix))) fail(`SITEMAP missing indexed ${loc} URLs`);
+  }
+  if (locs.some((u) => /\/en\//.test(u))) fail('SITEMAP contains redundant /en/ URL');
   const full = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
   if (/289|145|742|202 Styles|109 Story|63 Strangers|61 Codes/.test(full)) fail('LLMS-FULL contains banned fabricated stats');
 }

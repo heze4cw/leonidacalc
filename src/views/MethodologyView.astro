@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { UI } from '../i18n/ui';
 import { PAGE_NAMES } from '../i18n/pages';
-import { LAST_VERIFIED, VERIFIED_PATCH, localizedPath, SITE_URL } from '../i18n/index';
+import { LAST_VERIFIED, localizedPatch, localizedPath, SITE_URL } from '../i18n/index';
 import { STRINGS } from '../lib/strings';
 import { verificationSummary } from '../lib/fresh-copy';
 import { levelLabel, LEVEL_BADGE } from '../lib/verification';
@@ -50,7 +50,7 @@ const breadcrumbSchema = {
     <div>
       <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
       <p class="mt-2 max-w-4xl text-sm leading-relaxed text-[#CBD5E1]">{verificationSummary(page.locale)}</p>
-      <p class="mt-2 text-xs text-[#94A3B8]">{t.verifiedPatch}: {VERIFIED_PATCH} · {t.lastVerified}: {LAST_VERIFIED}</p>
+      <p class="mt-2 text-xs text-[#94A3B8]">{t.verifiedPatch}: {localizedPatch(page.locale)} · {t.lastVerified}: {LAST_VERIFIED}</p>
     </div>
 
     <section class="vc-card p-4 space-y-3">
@@ -103,7 +103,7 @@ const breadcrumbSchema = {
           </table>
         </div>
       ) : (
-        <p class="text-xs text-[#94A3B8]">{LAST_VERIFIED}: {t.verifiedPatch} · {VERIFIED_PATCH}</p>
+        <p class="text-xs text-[#94A3B8]">{LAST_VERIFIED}: {t.verifiedPatch} · {localizedPatch(page.locale)}</p>
       )}
       <div class="flex flex-wrap items-center gap-3 pt-2">
         <a href={mailto} class="vc-btn-primary !text-xs px-3">{S.reportError} → support@leonidacalc.com</a>

@@ -48,7 +48,7 @@ const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
 const expectedPages = (manifest.coreRoutes.length + manifest.hubRoutes.length + manifest.detailRoutes.length) * 8;
 const expectedPerLocale = expectedPages / 8;
-const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length) * 6;
+const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length) * 8;
 {
   const rows = [];
   rows.push(note('HTML 页面数', htmlFiles.length, htmlFiles.length === expectedPages, `expect ${expectedPages}`));
@@ -71,8 +71,7 @@ const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length)
     const externalScripts = [...h.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
     const badScripts = externalScripts.filter((u) => !ALLOWED_EXTERNAL_SCRIPTS.some((ok) => u.startsWith(ok)));
     if (badScripts.length === 0 && !h.includes(AD_SRC) && !h.includes(AD_ID)) cleanAds++;
-    const isReview = rel.startsWith('/ja/') || rel.startsWith('/ko/');
-    const wantRobots = isReview ? 'noindex, follow' : 'index, follow';
+    const wantRobots = 'index, follow';
     if (h.includes(`name="robots" content="${wantRobots}"`)) stagedRobots++;
     const expected = SITE + (rel === '/index.html' ? '/' : rel.replace(/index\.html$/, ''));
     if (h.includes(`rel="canonical" href="${expected}"`)) canonical++;
@@ -88,7 +87,7 @@ const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length)
   }
   rows.push(note('GA4 统计注入', `${ga}/${htmlFiles.length}`, ga === htmlFiles.length, GA_ID));
   rows.push(note('低质/未知第三方广告脚本清零', `${cleanAds}/${htmlFiles.length}`, cleanAds === htmlFiles.length, '仅允许 GA4 与未来 AdSense 官方脚本'));
-  rows.push(note('分语种索引节奏（ja/ko noindex,follow）', `${stagedRobots}/${htmlFiles.length}`, stagedRobots === htmlFiles.length));
+  rows.push(note('全 8 语种 index, follow', `${stagedRobots}/${htmlFiles.length}`, stagedRobots === htmlFiles.length));
   rows.push(note('canonical 自指', `${canonical}/${htmlFiles.length}`, canonical === htmlFiles.length));
   rows.push(note('hreflang 9 条完整', `${hreflang}/${htmlFiles.length}`, hreflang === htmlFiles.length));
   rows.push(note('JSON-LD 结构化数据', `${jsonld}/${htmlFiles.length}`, jsonld === htmlFiles.length));
@@ -105,8 +104,8 @@ const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length)
   }
   const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  rows.push(note('Sitemap URL 数', locs.length, locs.length === expectedSitemap, `stage1 = ${expectedSitemap / 6} routes × 6 indexed locales (ja/ko staged noindex)`));
-  rows.push(note('Sitemap 不含 noindex 的 ja/ko', !locs.some((u) => /\/(ja|ko)\//.test(u)), !locs.some((u) => /\/(ja|ko)\//.test(u))));
+  rows.push(note('Sitemap URL 数', locs.length, locs.length === expectedSitemap, `stage1 = ${expectedSitemap / 8} routes × 8 locales (all indexable)`));
+  rows.push(note('Sitemap 含全部 8 语种（含 ja/ko）', ['ja', 'ko'].every((l) => locs.some((u) => u.startsWith(`${SITE}/${l}/`))), ['ja', 'ko'].every((l) => locs.some((u) => u.startsWith(`${SITE}/${l}/`)))));
   rows.push(note('Sitemap 全部 https 主域名', locs.every((u) => u.startsWith(SITE + '/')), locs.every((u) => u.startsWith(SITE + '/'))));
   rows.push(note('单一 sitemap.xml（无 index/分片）', !fs.existsSync(path.join(DIST, 'sitemap-index.xml')) && !fs.existsSync(path.join(DIST, 'sitemap-0.xml'))));
   const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');

@@ -5,7 +5,8 @@
  */
 import raw from '../data/tool-editorial.json';
 import type { Locale } from '../i18n/index';
-import { LAST_VERIFIED, VERIFIED_PATCH, localizedPath } from '../i18n/index';
+import { LAST_VERIFIED, localizedPatch, localizedPath } from '../i18n/index';
+import { UI } from '../i18n/ui';
 import { STRINGS } from './strings';
 import { levelLabel } from './verification';
 import type { VerificationLevel } from './verification';
@@ -209,7 +210,7 @@ export function toolEditorial(locale: Locale, route: string): ToolEditorial {
     ...l,
     statusLabel: levelLabel(status, locale),
     lastVerified: LAST_VERIFIED,
-    verifiedPatch: VERIFIED_PATCH,
+    verifiedPatch: localizedPatch(locale),
     sourceLinks,
   };
 }
@@ -226,7 +227,7 @@ export function toolSummaryFacts(locale: Locale, route: string): { label: string
   const status = STATUS[route] || 'Model Estimate';
   return [
     { label: s.verificationLegend, value: levelLabel(status, locale) },
-    { label: 'Last Verified', value: LAST_VERIFIED },
-    { label: 'Verified Patch', value: VERIFIED_PATCH },
+    { label: UI[locale].lastVerified, value: LAST_VERIFIED },
+    { label: UI[locale].verifiedPatch, value: localizedPatch(locale) },
   ];
 }

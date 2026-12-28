@@ -6,7 +6,7 @@ import SourceLink from '../components/SourceLink.astro';
 import { UI } from '../i18n/ui';
 import { VEHICLE_CLASSES, WEAPON_CLASSES, PROPERTY_TYPES, WILDLIFE_TYPES, REGIONS } from '../i18n/lexicon';
 import { tr } from '../i18n/table';
-import { localizedPath, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { localizedPath, LAST_VERIFIED, localizedPatch } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { STRINGS } from '../lib/strings';
 import { levelLabel, LEVEL_BADGE, type VerificationLevel } from '../lib/verification';
@@ -307,7 +307,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
       <div class="mt-4">
         <FactCapsule locale={page.locale} title={page.h1} facts={[
           { label: t.rows, value: `${currentRows}` },
-          { label: t.verifiedPatch, value: VERIFIED_PATCH },
+          { label: t.verifiedPatch, value: localizedPatch(page.locale) },
           { label: t.lastVerified, value: LAST_VERIFIED },
           { label: t.status, value: levelLabel(capsuleLevel, page.locale) },
         ]} note={`${S.ingameRatings} ${S.dataAttribution} gta6pocket.com, gta6data.org, OP.GG. ${S.communityDataNote}`} level={capsuleLevel} />

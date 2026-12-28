@@ -63,6 +63,13 @@
       "old_value": "0 verified codes",
       "new_value": "61 Community Verified D-pad sequences with per-card source links",
       "source_url": "https://gta6pocket.com/en/cheats/"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "site-wide",
+      "field": "Indexed locales (ja / ko)",
+      "old_value": "6 indexed locales; ja/ko staged noindex, follow and excluded from sitemap.xml",
+      "new_value": "All 8 locales index, follow and included in sitemap.xml (288 URLs); ja/ko native terminology, decimal format and product titles proofread"
     }
   ]
 }

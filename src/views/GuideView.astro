@@ -5,7 +5,7 @@ import AdSlot from '../components/AdSlot.astro';
 import { UI } from '../i18n/ui';
 import { GUIDE_CONTENT } from '../i18n/content';
 import { tr } from '../i18n/table';
-import { localizedPath, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { localizedPath, LAST_VERIFIED, localizedPatch } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { PAGE_NAMES } from '../i18n/pages';
 import type { PageDef } from '../lib/routes';
@@ -24,7 +24,7 @@ const related = ['tools/money-per-hour', 'tools/leonida-atlas', 'guides/cheats-t
   <div class="space-y-5">
     <FactCapsule locale={page.locale} title={page.h1} facts={[
       { label: t.sections, value: '3' },
-      { label: t.verifiedPatch, value: VERIFIED_PATCH },
+      { label: t.verifiedPatch, value: localizedPatch(page.locale) },
       { label: t.lastVerified, value: LAST_VERIFIED },
       { label: t.status, value: L.sourceRockstarOfficial },
     ]} note={L.sourceRockstarOfficial} level="official" />

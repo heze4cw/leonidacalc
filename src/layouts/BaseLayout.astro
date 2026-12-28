@@ -7,7 +7,7 @@ import AffiliateGearGrid from '../components/AffiliateGearGrid.astro';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { hubEditorial } from '../lib/fresh-copy';
 import { STRINGS } from '../lib/strings';
-import { LOCALE_META, hreflangList, isIndexable, localizedPath, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LOCALE_META, hreflangList, isIndexable, localizedPath, localizedPatch, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import type { PageDef } from '../lib/routes';
 import { PAGE_NAMES } from '../i18n/pages';
@@ -156,7 +156,7 @@ if (howToSchema) schemas.push(howToSchema);
             </p>
             <p class="text-[11px] text-[#64748B]">
               <a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{STRINGS[page.locale].methodologyLink}</a>
-              {' · '}{t.lastVerified}: {LAST_VERIFIED} · {VERIFIED_PATCH}
+              {' · '}{t.lastVerified}: {LAST_VERIFIED} · {localizedPatch(page.locale)}
             </p>
           </article>
           <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubFaqTitle}>
@@ -175,7 +175,7 @@ if (howToSchema) schemas.push(howToSchema);
         <p class="mt-4 text-[11px] leading-relaxed text-[#64748B]">
           {s.communityDataNote}
           {' '}<a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{s.methodologyLink}</a>
-          {' · '}{t.lastVerified}: {LAST_VERIFIED} · {VERIFIED_PATCH}
+          {' · '}{t.lastVerified}: {LAST_VERIFIED} · {localizedPatch(page.locale)}
         </p>
       )}
     </main>

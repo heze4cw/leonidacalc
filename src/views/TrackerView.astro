@@ -6,7 +6,7 @@ import ShareExport from '../components/ShareExport.astro';
 import AdSlot from '../components/AdSlot.astro';
 import SourceLink from '../components/SourceLink.astro';
 import { UI } from '../i18n/ui';
-import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LAST_VERIFIED, localizedPatch } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { STRINGS } from '../lib/strings';
 import { levelLabel, LEVEL_BADGE, type VerificationLevel } from '../lib/verification';
@@ -181,7 +181,7 @@ const sourceUrls = [...new Set([
       <div class="mt-4">
         <FactCapsule locale={page.locale} title={page.h1} facts={[
           { label: t.rows, value: `${collectibles.length + chapters.length + trophies.length}` },
-          { label: t.verifiedPatch, value: VERIFIED_PATCH },
+          { label: t.verifiedPatch, value: localizedPatch(page.locale) },
           { label: t.lastVerified, value: LAST_VERIFIED },
           { label: t.status, value: levelLabel(level, page.locale) },
         ]} note={`${S.communityDataNote} ${S.dataAttribution} gta6pocket.com, games.gg, asknpc.com.`} level={level} />

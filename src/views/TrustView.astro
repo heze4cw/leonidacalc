@@ -4,7 +4,7 @@ import FactCapsule from '../components/FactCapsule.astro';
 import { UI } from '../i18n/ui';
 import { TRUST_CONTENT } from '../i18n/content';
 import { tr } from '../i18n/table';
-import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
+import { LAST_VERIFIED, localizedPatch } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { STRINGS } from '../lib/strings';
 import { levelLabel, LEVEL_BADGE } from '../lib/verification';
@@ -21,7 +21,7 @@ const levels = ['Official Confirmed', 'Community Verified', 'In-Game Tested', 'M
 <BaseLayout page={page}>
   <div class="space-y-5">
     <FactCapsule locale={page.locale} title={page.h1} facts={[
-      { label: t.verifiedPatch, value: VERIFIED_PATCH },
+      { label: t.verifiedPatch, value: localizedPatch(page.locale) },
       { label: t.lastVerified, value: LAST_VERIFIED },
       { label: t.contact, value: 'support@leonidacalc.com' },
       { label: t.status, value: levelLabel('Community Verified', page.locale) },
