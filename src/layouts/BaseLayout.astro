@@ -56,6 +56,14 @@ const websiteSchema = {
     <meta name="gta6-verified-patch" content={VERIFIED_PATCH} />
     <meta name="gta6-last-verified" content={LAST_VERIFIED} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Google Analytics 4 -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-TTT5WZ517X"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-TTT5WZ517X');
+    </script>
     <script is:inline set:html={`window.__LEONIDA_SEARCH__=${JSON.stringify(searchIndex).replace(/</g, '\\u003c')};`} />
     <script type="application/ld+json" set:html={JSON.stringify([websiteSchema, ...schemas])} />
   </head>
@@ -71,6 +79,14 @@ const websiteSchema = {
         ))}
       </section>
     </main>
+    <!-- Ad container: static flow between main content and footer, no overlap, full-width prominent -->
+    <section class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pb-6" aria-label={t.adLabel}>
+      <div class="vc-card p-3 md:p-4">
+        <div class="mb-2 text-[10px] uppercase tracking-wider text-[#64748B]">{t.adLabel}</div>
+        <script is:inline async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3eb508e83b0862e19c2550d1e88c6282"></script>
+        <div id="container-3eb508e83b0862e19c2550d1e88c6282"></div>
+      </div>
+    </section>
     <Footer locale={page.locale} />
     <BottomNav locale={page.locale} route={page.route} />
     <script>

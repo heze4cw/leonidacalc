@@ -1,0 +1,159 @@
+/**
+ * Comprehensive site health check for leonidacalc.com (static + live).
+ * Run: node scripts/health-check.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+const SITE = 'https://leonidacalc.com';
+const GA_ID = 'G-TTT5WZ517X';
+const AD_SRC = 'https://bauval.org/21/3eb508e83b0862e19c2550d1e88c6282';
+const AD_ID = 'container-3eb508e83b0862e19c2550d1e88c6282';
+
+const sections = [];
+const problems = [];
+
+function add(section, rows) { sections.push({ section, rows }); }
+function note(label, value, ok = true, detail = '') {
+  if (!ok) problems.push(`${label}: ${detail || value}`);
+  return { label, value, ok, detail };
+}
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+const files = walk(DIST);
+const htmlFiles = files.filter((f) => f.endsWith('.html'));
+const htmlSet = new Set(htmlFiles.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
+const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
+
+// 1. Static build integrity
+{
+  const rows = [];
+  rows.push(note('HTML 页面数', htmlFiles.length, htmlFiles.length === 376, `expect 376`));
+  const locales = {};
+  for (const f of htmlFiles) {
+    const seg = path.relative(DIST, f).replace(/\\/g, '/').split('/')[0];
+    const loc = ['de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'].includes(seg) ? seg : 'en';
+    locales[loc] = (locales[loc] || 0) + 1;
+  }
+  rows.push(note('8 语种各 47 页', Object.values(locales).every((n) => n === 47) && Object.keys(locales).length === 8, JSON.stringify(locales)));
+  const totalBytes = files.reduce((n, f) => n + fs.statSync(f).size, 0);
+  rows.push(note('静态文件总数/体积', `${files.length} files / ${(totalBytes / 1048576).toFixed(2)} MB`, true));
+
+  let ga = 0, ad = 0, adPos = 0, canonical = 0, hreflang = 0, jsonld = 0, brokenInternal = 0;
+  const brokenExamples = [];
+  for (const f of htmlFiles) {
+    const rel = '/' + path.relative(DIST, f).replace(/\\/g, '/');
+    const h = fs.readFileSync(f, 'utf8');
+    if (h.includes(`googletagmanager.com/gtag/js?id=${GA_ID}`) && h.includes(`gtag('config', '${GA_ID}')`)) ga++;
+    if (h.includes(AD_SRC) && h.includes(`id="${AD_ID}"`)) ad++;
+    const m = h.indexOf('</main>'), a = h.indexOf(AD_ID), ft = h.indexOf('<footer');
+    if (m !== -1 && a > m && a < ft) adPos++;
+    const expected = SITE + (rel === '/index.html' ? '/' : rel.replace(/index\.html$/, ''));
+    if (h.includes(`rel="canonical" href="${expected}"`)) canonical++;
+    if ((h.match(/rel="alternate" hreflang="/g) || []).length === 9) hreflang++;
+    if (h.includes('application/ld+json')) jsonld++;
+    for (const mm of h.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
+      const target = mm[1];
+      if (target.startsWith('//') || target.endsWith('.svg') === false && !staticSet.has(target) && !htmlSet.has(target + 'index.html') && !htmlSet.has(target)) {
+        brokenInternal++;
+        if (brokenExamples.length < 5) brokenExamples.push(`${rel} -> ${target}`);
+      }
+    }
+  }
+  rows.push(note('GA4 统计注入', `${ga}/${htmlFiles.length}`, ga === htmlFiles.length, GA_ID));
+  rows.push(note('广告代码注入', `${ad}/${htmlFiles.length}`, ad === htmlFiles.length, AD_SRC));
+  rows.push(note('广告位位于正文与页脚之间', `${adPos}/${htmlFiles.length}`, adPos === htmlFiles.length));
+  rows.push(note('canonical 自指', `${canonical}/${htmlFiles.length}`, canonical === htmlFiles.length));
+  rows.push(note('hreflang 9 条完整', `${hreflang}/${htmlFiles.length}`, hreflang === htmlFiles.length));
+  rows.push(note('JSON-LD 结构化数据', `${jsonld}/${htmlFiles.length}`, jsonld === htmlFiles.length));
+  rows.push(note('站内本地资源引用', brokenInternal === 0 ? '0 broken' : `${brokenInternal} broken`, brokenInternal === 0, brokenExamples.join('; ')));
+  add('静态构建完整性', rows);
+}
+
+// 2. SEO / GEO artifacts
+{
+  const rows = [];
+  for (const f of ['sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', '_redirects', 'favicon.svg']) {
+    const p = path.join(DIST, f);
+    rows.push(note(f, fs.existsSync(p) ? `${fs.statSync(p).size} B` : 'MISSING', fs.existsSync(p)));
+  }
+  const sm = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  rows.push(note('Sitemap URL 数', locs.length, locs.length === 280, 'stage1 = 35 routes × 8 locales'));
+  rows.push(note('Sitemap 全部 https 主域名', locs.every((u) => u.startsWith(SITE + '/')), locs.every((u) => u.startsWith(SITE + '/'))));
+  const idx = fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
+  rows.push(note('Sitemap index 指向主域名', idx.includes(`${SITE}/sitemap-0.xml`), idx.includes(`${SITE}/sitemap-0.xml`)));
+  const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
+  rows.push(note('robots.txt 声明 sitemap', robots.includes(`${SITE}/sitemap-index.xml`), robots.includes(`${SITE}/sitemap-index.xml`)));
+  const redirects = fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+  rows.push(note('301 规范化规则数', redirects.length, redirects.length > 300));
+  rows.push(note('无双斜杠自循环', !redirects.some((l) => /\s\/[^/]*\/\//.test(l)), !redirects.some((l) => /\s\/[^/]*\/\//.test(l))));
+  add('SEO / GEO 产物', rows);
+}
+
+// 3. Live HTTP checks
+async function head(url) {
+  const res = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(15000) });
+  return { status: res.status, location: res.headers.get('location') || '', headers: res.headers };
+}
+
+{
+  const rows = [];
+  const home = await head(`${SITE}/`);
+  rows.push(note('主域名首页', `HTTP ${home.status}`, home.status === 200));
+  rows.push(note('HTTPS / Server', `${home.headers.get('server') || ''} | CF-Ray: ${home.headers.get('cf-ray') || ''}`, home.status === 200));
+  rows.push(note('HSTS', home.headers.get('strict-transport-security') || 'none', !!home.headers.get('strict-transport-security')));
+  rows.push(note('X-Content-Type-Options', home.headers.get('x-content-type-options') || 'none', home.headers.get('x-content-type-options') === 'nosniff'));
+  rows.push(note('Referrer-Policy', home.headers.get('referrer-policy') || 'none', !!home.headers.get('referrer-policy')));
+
+  const paths = ['/de/', '/fr/', '/es/', '/it/', '/pt-br/', '/ja/', '/ko/', '/tools/', '/pc/', '/trackers/', '/database/', '/guides/', '/about/', '/disclaimer/', '/tools/money-per-hour/', '/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/favicon.svg'];
+  const bad = [];
+  for (const p of paths) {
+    const r = await head(SITE + p);
+    if (r.status !== 200) bad.push(`${p} -> ${r.status}`);
+  }
+  rows.push(note('核心路由与 SEO 产物抽检', bad.length ? bad.join(', ') : `${paths.length}/${paths.length} 200`, bad.length === 0));
+
+  const redirects = [
+    [`${SITE.replace('https://', 'https://www.')}/`, SITE + '/'],
+    ['https://leonidacalc.pages.dev/', SITE + '/'],
+    ['https://leonidacalc.pages.dev/de/', SITE + '/de/'],
+    [`${SITE}/en/`, '/'],
+    [`${SITE}/pt-BR/`, '/pt-br/'],
+    [`${SITE}/tools/money-per-hour`, '/tools/money-per-hour/'],
+  ];
+  const redirBad = [];
+  for (const [from, to] of redirects) {
+    const r = await head(from);
+    if (r.status !== 301 || !r.location.endsWith(to)) redirBad.push(`${from} -> ${r.status} ${r.location}`);
+  }
+  rows.push(note('301 规范化与去重复内容', redirBad.length ? redirBad.join('; ') : `${redirects.length}/${redirects.length} 正确`, redirBad.length === 0));
+
+  const liveHtml = await (await fetch(SITE + '/', { signal: AbortSignal.timeout(15000) })).text();
+  rows.push(note('线上 GA4 代码', liveHtml.includes(GA_ID), liveHtml.includes(GA_ID)));
+  rows.push(note('线上广告代码', liveHtml.includes(AD_SRC) && liveHtml.includes(AD_ID), liveHtml.includes(AD_SRC) && liveHtml.includes(AD_ID)));
+  add('线上运行与跳转', rows);
+}
+
+console.log('\n=== LEONIDACALC.COM 全面体检 ===');
+for (const s of sections) {
+  console.log(`\n[${s.section}]`);
+  for (const r of s.rows) console.log(`  ${r.ok ? 'PASS' : 'FAIL'}  ${r.label}: ${r.value}${r.detail ? ` (${r.detail})` : ''}`);
+}
+console.log(`\n总计问题: ${problems.length}`);
+if (problems.length) {
+  for (const p of problems) console.error('  - ' + p);
+  process.exit(1);
+}
+console.log('HEALTH CHECK: PASS');
