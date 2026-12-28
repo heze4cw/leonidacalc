@@ -1,4 +1,4 @@
-/** Full-site acceptance check: official provenance, 8-locale SEO, affiliate compliance, sitemap stage1.
+/** Full-site acceptance check: official provenance, 8-locale SEO, affiliate compliance, full sitemap.
  *  Note: scripts/check-seo.mjs is the authoritative SEO/localization gate; this script checks
  *  structural completeness and affiliate compliance only. */
 import fs from 'node:fs';
@@ -134,7 +134,7 @@ const result = {
   jaKoContamination: contamination.slice(0, 12),
   englishUiLeakCounts: Object.fromEntries([...englishLeaks].sort((a, b) => b[1] - a[1])),
   missingFiles,
-  sitemapStage1Urls: (sitemap.match(/<loc>/g) || []).length,
+  sitemapUrls: (sitemap.match(/<loc>/g) || []).length,
   sitemapContainsDetailPage: /\/database\/vehicles\/95-grotti-cheetah\//.test(sitemap),
   llmsLines: llms.trim().split('\n').length,
   llmsFullLines: llmsFull.trim().split('\n').length,
@@ -145,6 +145,6 @@ console.log(JSON.stringify(result, null, 2));
 const ok = result.htmlPages === 768 && !missing.length && !extra.length && !canonicalErrors && !hreflangErrors
   && !Object.keys(result.bannedHits).length && !badAmazonLinks && !priceInAffiliate && !disclosureMissing
   && !contamination.length && !missingFiles.length
-  && result.sitemapStage1Urls === 288 && !result.sitemapContainsDetailPage;
+  && result.sitemapUrls === 768 && result.sitemapContainsDetailPage;
 console.log(ok ? 'FINAL VERIFICATION: PASS' : 'FINAL VERIFICATION: FAIL');
 process.exit(ok ? 0 : 1);

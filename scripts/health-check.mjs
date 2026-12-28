@@ -48,7 +48,7 @@ const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
 const expectedPages = (manifest.coreRoutes.length + manifest.hubRoutes.length + manifest.detailRoutes.length) * 8;
 const expectedPerLocale = expectedPages / 8;
-const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length) * 8;
+const expectedSitemap = expectedPages;
 {
   const rows = [];
   rows.push(note('HTML 页面数', htmlFiles.length, htmlFiles.length === expectedPages, `expect ${expectedPages}`));
@@ -104,7 +104,13 @@ const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length)
   }
   const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  rows.push(note('Sitemap URL 数', locs.length, locs.length === expectedSitemap, `stage1 = ${expectedSitemap / 8} routes × 8 locales (all indexable)`));
+  rows.push(note('Sitemap URL 数', locs.length, locs.length === expectedSitemap, `full = ${expectedSitemap / 8} routes × 8 locales (all indexable)`));
+  const htmlUrlSet = new Set(htmlFiles.map((f) => {
+    const rel = '/' + path.relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '');
+    return SITE + (rel === '/' ? '/' : rel);
+  }));
+  const smDiff = [...htmlUrlSet].filter((u) => !locs.includes(u)).concat(locs.filter((u) => !htmlUrlSet.has(u)));
+  rows.push(note('Sitemap 与静态 HTML 1:1 对应', smDiff.length === 0 ? `${locs.length}/${locs.length}` : `${smDiff.length} 差异`, smDiff.length === 0, smDiff.slice(0, 3).join('; ')));
   rows.push(note('Sitemap 含全部 8 语种（含 ja/ko）', ['ja', 'ko'].every((l) => locs.some((u) => u.startsWith(`${SITE}/${l}/`))), ['ja', 'ko'].every((l) => locs.some((u) => u.startsWith(`${SITE}/${l}/`)))));
   rows.push(note('Sitemap 全部 https 主域名', locs.every((u) => u.startsWith(SITE + '/')), locs.every((u) => u.startsWith(SITE + '/'))));
   rows.push(note('单一 sitemap.xml（无 index/分片）', !fs.existsSync(path.join(DIST, 'sitemap-index.xml')) && !fs.existsSync(path.join(DIST, 'sitemap-0.xml'))));

@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://leonidacalc.com';
 export const LAST_VERIFIED = '2026-12-28';
 export const VERIFIED_PATCH = 'v2.0 · Official Rockstar Source Index 2026.12';
-export const SITEMAP_STAGE = 'stage1' as const;
+export const SITEMAP_STAGE = 'full' as const;
 
 export const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];

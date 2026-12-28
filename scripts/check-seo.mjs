@@ -9,7 +9,7 @@
  *  - ja/ko zero Simplified Chinese / Hanja contamination; non-English zero English UI placeholders
  *  - All Amazon links carry tag=safebowlpet-20 and affiliate cards contain no price digits
  *  - Exactly 6 affiliate cards per page
- *  - llms.txt / llms-full.txt / sitemap.xml present and consistent with SITEMAP_STAGE
+ *  - llms.txt / llms-full.txt / single sitemap.xml present; sitemap covers every HTML page 1:1
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +24,7 @@ const WORD_MIN = 450;
 const CJK_CHAR_MIN = 600;
 
 const i18nIndex = fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'index.ts'), 'utf8');
-const STAGE = i18nIndex.match(/SITEMAP_STAGE\s*=\s*'([^']+)'/)?.[1] || 'stage1';
+const STAGE = i18nIndex.match(/SITEMAP_STAGE\s*=\s*'([^']+)'/)?.[1] || 'full';
 
 const EN_UI = /(?<![A-Za-zÀ-ÿ])(Calculate|Search|Filter|Price|Warning|Language|Menu|Reset|Copy|Share Code|Export JSON|Import JSON|Yes|Progress|Select|Live Results|Controls|Home|Tools|PC Edition|View details|Sessions needed|Hours needed|Target amount|Current cash|Hourly rate|Remaining|Estimated|Official Confirmed|Pending Official|Model Estimate|Entries|Tracks|Related|Updated|Advertisement|Frequently Asked Questions|No conflicts detected|Replaced files|Selected mods|No results|Recommended Gaming Setup & Gear|Check on Amazon|Sponsored)(?![A-Za-zÀ-ÿ])/g;
 // Legitimate cognates in French / Spanish / Italian / Portuguese (not English UI leakage).
@@ -177,11 +177,16 @@ function checkArtifacts() {
   const sitemap = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8') : '';
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const detailInSitemap = locs.some((u) => /\/database\/(vehicles|properties-businesses)\/[^/]+\//.test(u));
-  if (STAGE === 'stage1' && detailInSitemap) fail('SITEMAP STAGE1 contains detail page');
-  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
-const stage1Routes = manifest.coreRoutes.length + manifest.hubRoutes.length;
-const INDEXED_LOCALES = LOCALES;
-if (STAGE === 'stage1' && locs.length !== stage1Routes * INDEXED_LOCALES.length) fail(`SITEMAP STAGE1 URL count ${locs.length} != ${stage1Routes * INDEXED_LOCALES.length}`);
+  if (!detailInSitemap) fail('SITEMAP full missing detail pages');
+  const expectedUrls = new Set(walkHtml(DIST).map((f) => {
+    const rel = '/' + path.relative(DIST, f).replace(/\\/g, '/').replace(/index\.html$/, '');
+    return SITE_URL + (rel === '/' ? '/' : rel);
+  }));
+  if (locs.length !== expectedUrls.size) fail(`SITEMAP URL count ${locs.length} != HTML page count ${expectedUrls.size}`);
+  const smMissing = [...expectedUrls].filter((u) => !locs.includes(u));
+  if (smMissing.length) fail(`SITEMAP missing ${smMissing.length} HTML pages: ${smMissing.slice(0, 5).join(', ')}`);
+  const smExtra = locs.filter((u) => !expectedUrls.has(u));
+  if (smExtra.length) fail(`SITEMAP extra ${smExtra.length} URLs: ${smExtra.slice(0, 5).join(', ')}`);
   for (const loc of ['ja', 'ko']) {
     const prefix = `${SITE_URL}/${loc}/`;
     if (!locs.some((u) => u.startsWith(prefix))) fail(`SITEMAP missing indexed ${loc} URLs`);

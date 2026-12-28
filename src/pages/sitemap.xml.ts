@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ALL_PAGE_DEFS } from '../lib/routes';
-import { hreflangList, isIndexable, LAST_VERIFIED, SITEMAP_STAGE } from '../i18n/index';
+import { hreflangList, isIndexable, LAST_VERIFIED } from '../i18n/index';
 import { officialVehicles as vehicles, officialProperties as properties } from '../lib/data';
 import changelog from '../data/changelog.json';
 
@@ -20,11 +20,9 @@ function pageLastmod(route: string, kind: string): string {
   return hits.length ? hits.sort().at(-1)! : LAST_VERIFIED;
 }
 
-/** Single canonical sitemap: stage1 exposes home, 5 hubs, core tool/tracker/database/guide and trust pages across all 8 locales. */
+/** Single canonical sitemap: exposes every indexable static page (all 8 locales, including community detail pages). */
 export const GET: APIRoute = () => {
-  const pages = (SITEMAP_STAGE === 'stage1'
-    ? ALL_PAGE_DEFS.filter((p) => p.kind !== 'detail')
-    : ALL_PAGE_DEFS).filter((p) => isIndexable(p.locale));
+  const pages = ALL_PAGE_DEFS.filter((p) => isIndexable(p.locale));
   const urls = pages.map((p) => {
     const lastmod = pageLastmod(p.route, p.kind);
     const alternates = hreflangList(p.route, true).map((l) =>
