@@ -5,10 +5,11 @@ import SourceLink from '../../components/SourceLink.astro';
 import { UI } from '../../i18n/ui';
 import { LOCALE_JSON } from '../../lib/locale-json';
 import { STRINGS } from '../../lib/strings';
-import { LAST_VERIFIED } from '../../i18n/index';
+import { LAST_VERIFIED, localizedPath } from '../../i18n/index';
 import { cheats } from '../../lib/data';
 import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
+import { DETAIL_ROUTES } from '../../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
@@ -86,6 +87,9 @@ const keyLabel = (sym: string) => ARROW_LABEL[sym] || sym;
           </div>
           <div class="text-[11px] text-[#94A3B8]"><span class="font-semibold text-[#FF2A85]">{t.unlockChallenge}:</span> {c.unlock}</div>
           <SourceLink url={c.source_url} />
+          {DETAIL_ROUTES.includes(`tools/cheat-pad/cheat-${i + 1}`) && (
+            <a class="text-[#00F0FF] hover:underline text-xs inline-block" href={localizedPath(`tools/cheat-pad/cheat-${i + 1}`, page.locale)}>{t.viewDetails} →</a>
+          )}
         </article>
       ))}
     </div>

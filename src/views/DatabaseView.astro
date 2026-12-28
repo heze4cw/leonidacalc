@@ -16,6 +16,7 @@ import {
   topSpeedsTested, heists, chapters,
 } from '../lib/data';
 import type { PageDef } from '../lib/routes';
+import { DETAIL_ROUTES } from '../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
@@ -117,6 +118,10 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
             <tbody>
               {vehicles.map((v) => {
                 const official = officialVehicles.find((o) => o.name.toLowerCase() === v.name.toLowerCase());
+                const detailRoute = official
+                  ? `database/vehicles/${official.slug}`
+                  : `database/vehicles/${v.slug}`;
+                const hasDetail = DETAIL_ROUTES.includes(detailRoute);
                 return (
                   <tr data-search={`${v.name} ${v.class || ''}`} data-class={v.class || ''} data-name={v.name}
                       data-speed={v.speed ?? -1} data-acceleration={v.acceleration ?? -1} data-handling={v.handling ?? -1}
@@ -129,8 +134,8 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
                     <td class="num">${fmt(v.sellPrice)}</td>
                     <td class="num">${fmt(v.registrationCost)}</td>
                     <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>
-                    <td>{official
-                      ? <a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/vehicles/${official.slug}`, page.locale)}>{t.viewDetails}</a>
+                    <td>{hasDetail
+                      ? <a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(detailRoute, page.locale)}>{t.viewDetails}</a>
                       : <span class="text-[#64748B] text-xs">—</span>}</td>
                   </tr>
                 );

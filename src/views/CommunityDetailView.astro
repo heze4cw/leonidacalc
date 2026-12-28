@@ -82,23 +82,27 @@ const breadcrumbSchema = {
   ],
 };
 
-const peers = entry.type === 'vehicle' && vehicle
-  ? COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'vehicle' && e.slug !== vehicle.slug)
-      .slice(0, 6).map((e) => {
-        const v = community.vehicles.find((x) => x.slug === e.slug);
-        return { name: e.name, href: localizedPath(e.route, page.locale), meta: `${v?.speed ?? '—'} / 10` };
-      })
-  : entry.type === 'cheat'
-    ? COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'cheat' && e.slug !== entry.slug)
-        .slice(0, 6).map((e) => {
-          const n = Number(e.slug.replace('cheat-', '')) - 1;
-          return { name: e.name, href: localizedPath(e.route, page.locale), meta: community.cheats[n]?.effect || '' };
-        })
-    : COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'property' && e.slug !== entry.slug)
-        .slice(0, 5).map((e) => {
-          const n = Number(e.slug.replace('property-', '')) - 1;
-          return { name: e.name, href: localizedPath(e.route, page.locale), meta: community.properties[n]?.acquisition || '—' };
-        });
+// Ring of 2 preceding + 2 following siblings within the same category: every
+// detail page receives real contextual inlinks from its neighbours (no orphans).
+const siblings = COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === entry.type);
+const pos = siblings.findIndex((e) => e.route === entry.route);
+const peerEntries = [-2, -1, 1, 2]
+  .map((delta) => siblings[(pos + delta + siblings.length) % siblings.length])
+  .filter((e) => e && e.route !== entry.route);
+const peers = peerEntries.map((e) => {
+  let meta = '';
+  if (e.type === 'vehicle') {
+    const v = community.vehicles.find((x) => x.slug === e.slug);
+    meta = `${v?.speed ?? '—'} / 10`;
+  } else if (e.type === 'cheat') {
+    const n = Number(e.slug.replace('cheat-', '')) - 1;
+    meta = community.cheats[n]?.effect || '';
+  } else {
+    const n = Number(e.slug.replace('property-', '')) - 1;
+    meta = community.properties[n]?.acquisition || '—';
+  }
+  return { name: e.name, href: localizedPath(e.route, page.locale), meta };
+});
 ---
 <BaseLayout page={page} jsonLd={[faqSchema, breadcrumbSchema]}>
   <div class="space-y-5">

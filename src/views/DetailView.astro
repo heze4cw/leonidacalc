@@ -12,6 +12,7 @@ import { verificationSummary, hubEditorial } from '../lib/fresh-copy';
 import { officialVehicles as vehicles, officialProperties as properties, vehicleStatsFor, propertyStatsFor, sim } from '../lib/data';
 import { VEHICLE_CLASSES, PROPERTY_TYPES } from '../i18n/lexicon';
 import type { PageDef } from '../lib/routes';
+import { DETAIL_ROUTES } from '../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
@@ -22,7 +23,11 @@ const vehicle = page.detailType === 'vehicle' ? vehicles.find((v) => v.id === pa
 const property = page.detailType === 'property' ? properties.find((p) => p.id === page.detailId) ?? null : null;
 const vStats = vehicle ? vehicleStatsFor(vehicle.name) : null;
 const pStats = property ? propertyStatsFor(property.name) : null;
-const peers = vehicle ? vehicles.filter((v) => v.class === vehicle.class && v.id !== vehicle.id) : [];
+// Only link to detail routes that actually exist in the build (prevents 404 internal links).
+const detailVehicles = vehicles.filter((v) => DETAIL_ROUTES.includes(`database/vehicles/${v.slug}`));
+const otherProperties = property
+  ? properties.filter((p) => p.id !== property.id && DETAIL_ROUTES.includes(`database/properties-businesses/${p.slug}`))
+  : [];
 
 const record = vehicle ?? property;
 const vars: Record<string, string> = {
@@ -179,15 +184,18 @@ function REGION_KEY(name: string): string {
         </section>
 
         <section class="vc-card p-4">
-          <h2 class="text-sm font-bold text-[#00F0FF] mb-3">{t.sameTierRanking} · {tr(VEHICLE_CLASSES, vehicle.class, page.locale)}</h2>
-          {peers.length > 0 ? (
+          <h2 class="text-sm font-bold text-[#00F0FF] mb-3">{t.related} · {t.sameTierRanking}</h2>
+          {detailVehicles.length > 0 ? (
             <div class="vc-scroll-x">
               <table class="vc-table">
                 <thead><tr><th>{t.name}</th><th>{t.class}</th><th>{t.region}</th><th>{t.status}</th></tr></thead>
                 <tbody>
-                  {[vehicle, ...peers].map((v) => (
+                  {detailVehicles.map((v) => (
                     <tr class:list={[v.id === vehicle.id && 'bg-[#00F0FF]/10']}>
-                      <td class="font-semibold whitespace-nowrap">{v.name} {v.id === vehicle.id && <span class="text-[10px] text-[#00F0FF]">●</span>}</td>
+                      <td class="font-semibold whitespace-nowrap">
+                        <a href={localizedPath(`database/vehicles/${v.slug}`, page.locale)} class="hover:text-[#00F0FF] hover:underline">{v.name}</a>
+                        {v.id === vehicle.id && <span class="ml-1 text-[10px] text-[#00F0FF]">●</span>}
+                      </td>
                       <td>{tr(VEHICLE_CLASSES, v.class, page.locale)}</td>
                       <td>{tr(REGION_KEY(v.region), v.region, page.locale)}</td>
                       <td class="text-[#2ED573]">{L.officialConfirmed}</td>
@@ -222,6 +230,25 @@ function REGION_KEY(name: string): string {
             <div class="rounded bg-[#0B1220] border border-[#1F2937] p-3"><div class="text-xs text-[#94A3B8]">{t.remaining}</div><div class="mt-1 text-xl font-bold num text-[#FF2A85]" data-micro-out-rem>0</div></div>
           </div>
         </section>
+        {otherProperties.length > 0 && (
+          <section class="vc-card p-4 space-y-2">
+            <h2 class="text-sm font-bold text-[#00F0FF]">{t.related} · {t.navDatabase}</h2>
+            <div class="vc-scroll-x">
+              <table class="vc-table">
+                <thead><tr><th>{t.name}</th><th>{t.type}</th><th>{t.region}</th></tr></thead>
+                <tbody>
+                  {otherProperties.map((p) => (
+                    <tr>
+                      <td class="font-semibold whitespace-nowrap"><a href={localizedPath(`database/properties-businesses/${p.slug}`, page.locale)} class="hover:text-[#00F0FF] hover:underline">{p.name}</a></td>
+                      <td>{tr(PROPERTY_TYPES, p.type, page.locale)}</td>
+                      <td>{tr(REGION_KEY(p.region), p.region, page.locale)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <a href={localizedPath('database/properties-businesses', page.locale)} class="vc-chip inline-flex hover:!text-[#00F0FF]">← {t.navDatabase}</a>
       </>
     )}

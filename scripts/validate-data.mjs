@@ -265,6 +265,7 @@ const VERIF_MARKERS = /Official Confirmed|Community Verified|In-Game Tested|Mode
 let siteChecked = 0;
 const seenTitles = new Map();
 const seenDescriptions = new Map();
+const inlinks = new Map();
 const decodeAttr = (s) => String(s || '')
   .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -273,6 +274,9 @@ for (const f of allHtml) {
   const html = fs.readFileSync(f, 'utf8');
   const vis = visible(html);
   siteChecked++;
+  for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) {
+    inlinks.set(m[1], (inlinks.get(m[1]) || 0) + 1);
+  }
 
   // Gate 12: unique, non-truncated title and meta description (prevents duplicate-content pages)
   const title = decodeAttr(html.match(/<title>([^<]*)<\/title>/)?.[1] || '');
@@ -381,6 +385,12 @@ for (const f of allHtml) {
 const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const smLocs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (smLocs.length !== allHtml.length) fail(`SITEMAP ${smLocs.length} != HTML ${allHtml.length}`);
+// Gate 14: every canonical page has >=2 internal dofollow inlinks (prevents orphan / low-link detail pages)
+for (const u of smLocs) {
+  const p = new URL(u).pathname;
+  const n = inlinks.get(p) || 0;
+  if (n < 2) fail(`LOW INTERNAL INLINKS (${n}) ${p}`);
+}
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'ChatGPT-User']) {
   const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
   if (!new RegExp(`User-agent: ${bot}\\nAllow: /`).test(robots)) fail(`ROBOTS MISSING ${bot}`);
