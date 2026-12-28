@@ -14,8 +14,9 @@ import pcModsRaw from '../data/pc_mods.json';
 import officialFacts from '../data/official_facts.json';
 import simulatorParamsRaw from '../data/simulator_params.json';
 import communityRaw from '../data/community.json';
+import pcStatusSignal from '../data/pc-status-signal.json';
 
-export { officialFacts };
+export { officialFacts, pcStatusSignal };
 export const community = communityRaw;
 
 const norm = (s: string) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')

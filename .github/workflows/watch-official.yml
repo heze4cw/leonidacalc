@@ -41,6 +41,9 @@ jobs:
       - name: 1/5 Official source watcher (Rockstar Newswire + Steam API)
         run: node scripts/official-watcher.mjs
 
+      - name: 1b/5 PC release status signal watcher (evidence-gated)
+        run: node scripts/watch-pc-status.mjs
+
       - name: 2/5 Validate evidence & deterministic sync
         run: node scripts/validate-and-sync.mjs
 

@@ -8,7 +8,7 @@ import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
 import { STRINGS } from '../lib/strings';
 import { levelLabel, LEVEL_BADGE, type VerificationLevel } from '../lib/verification';
-import { pcHardware, officialFacts } from '../lib/data';
+import { pcHardware, officialFacts, pcStatusSignal } from '../lib/data';
 import type { PageDef } from '../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
@@ -53,6 +53,14 @@ const pcEstimateRows = [
           <span class:list={['rounded-full border px-2 py-0.5', LEVEL_BADGE[lv]]}>{levelLabel(lv, page.locale)}</span>
         ))}
       </div>
+      {pcStatusSignal.status === 'Official Signal' && pcStatusSignal.source_url && (
+        <div class="vc-card mt-4 p-4 border-[#2ED573]/40" data-pc-status-signal="Official Confirmed">
+          <div class="text-xs font-bold text-[#2ED573]">{levelLabel('Official Confirmed', page.locale)} · {pcStatusSignal.checked_at}</div>
+          <p class="mt-1 text-sm text-[#E5EEF7]">{pcStatusSignal.announcement_title}</p>
+          <p class="mt-1 text-xs leading-relaxed text-[#94A3B8]">{pcStatusSignal.evidence_quote}</p>
+          <a class="mt-2 inline-block text-xs text-[#00F0FF] underline" href={pcStatusSignal.source_url} rel="nofollow noopener" target="_blank">{pcStatusSignal.source_url}</a>
+        </div>
+      )}
     </div>
 
     {isOptimizer && (
