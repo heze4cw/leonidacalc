@@ -107,23 +107,33 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         id: smoke
         run: |
+          fetch_page() {
+            local url="$1" out="$2" rc code
+            code="$(curl -sS --retry 3 --retry-all-errors --connect-timeout 10 --max-time 30 -o "$out" -w '%{http_code}' "$url")" || {
+              rc=$?
+              echo "::error::curl failed (exit $rc) for $url"
+              return "$rc"
+            }
+            echo "GET $url -> HTTP $code ($(wc -c < "$out") bytes)"
+          }
           READY=0
           for i in $(seq 1 8); do
-            LOC_COUNT="$(curl -s --max-time 20 https://leonidacalc.com/sitemap.xml | grep -c '<loc>' || true)"
+            fetch_page https://leonidacalc.com/sitemap.xml /tmp/lc-sitemap.xml || true
+            LOC_COUNT="$(grep -c '<loc>' /tmp/lc-sitemap.xml || true)"
             echo "attempt $i: sitemap <loc> = $LOC_COUNT"
             if [ "$LOC_COUNT" = "768" ]; then READY=1; break; fi
             sleep 20
           done
           [ "$READY" = "1" ] || { echo "::error::Production sitemap did not reach 768 URLs"; exit 1; }
 
-          HOME="$(curl -s --max-time 20 https://leonidacalc.com/)"
-          if echo "$HOME" | grep -iE 'adsterra|atOptions|Andrew Node|why and intended'; then
+          fetch_page https://leonidacalc.com/ /tmp/lc-home.html
+          if grep -iE 'adsterra|atOptions|Andrew Node|why and intended' /tmp/lc-home.html; then
             echo "::error::Forbidden ad/dirty text detected on production homepage"; exit 1
           fi
-          TUNE="$(curl -s --max-time 20 https://leonidacalc.com/tools/tuning-cost-calculator/)"
-          echo "$TUNE" | grep -E 'Earnings per hour|\$62,000' > /dev/null || { echo "::error::Tuning calculator default example missing"; exit 1; }
+          fetch_page https://leonidacalc.com/tools/tuning-cost-calculator/ /tmp/lc-tuning.html
+          grep -E 'Earnings per hour|\$62,000' /tmp/lc-tuning.html > /dev/null || { echo "::error::Tuning calculator default example missing"; exit 1; }
           for p in sitemap.xml robots.txt llms.txt llms-full.txt; do
-            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://leonidacalc.com/$p")"
+            code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://leonidacalc.com/$p")" || { echo "::error::curl failed for $p"; exit 1; }
             echo "$p -> $code"
             [ "$code" = "200" ] || { echo "::error::SEO artifact $p returned $code"; exit 1; }
           done
