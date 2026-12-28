@@ -159,19 +159,28 @@ jobs:
             const urls = [...new Set([...(r.changedUrls || []), ...(r.todayUrls || [])])];
             if (!urls.length) { console.log("No changed URLs to submit to IndexNow"); process.exit(0); }
             const key = process.env.INDEXNOW_KEY || "leonidacalc-indexnow-2026";
-            fetch("https://api.indexnow.org/indexnow", {
-              method: "POST",
-              headers: { "Content-Type": "application/json; charset=utf-8" },
-              body: JSON.stringify({
+            (async () => {
+              const body = JSON.stringify({
                 host: "leonidacalc.com",
                 key,
                 keyLocation: `https://leonidacalc.com/${key}.txt`,
                 urlList: urls.slice(0, 10000),
-              }),
-            }).then(async (res) => {
-              console.log("IndexNow:", res.status, await res.text());
-              if (!res.ok) process.exit(1);
-            }).catch((e) => { console.error("IndexNow error:", e); process.exit(1); });
+              });
+              const endpoints = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"];
+              for (const ep of endpoints) {
+                try {
+                  const res = await fetch(ep, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json; charset=utf-8" },
+                    body,
+                  });
+                  console.log("IndexNow", ep, res.status, await res.text());
+                  if (res.ok) return;
+                } catch (e) { console.log("IndexNow endpoint error", ep, e.message); }
+              }
+              console.error("All IndexNow endpoints failed");
+              process.exit(1);
+            })();
           '
 
       - name: Success notification
