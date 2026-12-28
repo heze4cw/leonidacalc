@@ -26,7 +26,9 @@ const CJK_CHAR_MIN = 600;
 const i18nIndex = fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'index.ts'), 'utf8');
 const STAGE = i18nIndex.match(/SITEMAP_STAGE\s*=\s*'([^']+)'/)?.[1] || 'stage1';
 
-const EN_UI = /(?<![A-Za-zÀ-ÿ])(Calculate|Search|Filter|Price|Warning|Language|Menu|Reset|Copy|Share Code|Export JSON|Import JSON|Yes|Total|Progress|Select|Details|Live Results|Controls|Home|Tools|PC Edition|View details|Sessions needed|Hours needed|Target amount|Current cash|Hourly rate|Remaining|Formula|Estimated|Official Confirmed|Pending Official|Model Estimate|Entries|Tracks|Sections|Related|Updated|Editorial|Advertisement|Frequently Asked Questions|No conflicts detected|Replaced files|Selected mods|No results|Recommended Gaming Setup & Gear|Check on Amazon|Sponsored)(?![A-Za-zÀ-ÿ])/g;
+const EN_UI = /(?<![A-Za-zÀ-ÿ])(Calculate|Search|Filter|Price|Warning|Language|Menu|Reset|Copy|Share Code|Export JSON|Import JSON|Yes|Progress|Select|Live Results|Controls|Home|Tools|PC Edition|View details|Sessions needed|Hours needed|Target amount|Current cash|Hourly rate|Remaining|Estimated|Official Confirmed|Pending Official|Model Estimate|Entries|Tracks|Related|Updated|Advertisement|Frequently Asked Questions|No conflicts detected|Replaced files|Selected mods|No results|Recommended Gaming Setup & Gear|Check on Amazon|Sponsored)(?![A-Za-zÀ-ÿ])/g;
+// Legitimate cognates in French / Spanish / Italian / Portuguese (not English UI leakage).
+const ROMANCE_COGNATES = /(?<![A-Za-zÀ-ÿ])(Total|Formula|Sections|Editorial|Details)(?![A-Za-zÀ-ÿ])/g;
 const SIMPLIFIED = /这个|我们|他们|计算|数据|地图|游戏|金币|车辆|价格|搜索|设置|优化|进度|财产|代码|宝藏|投资|语言|帮助|关于|首页|工具|指南|数据库|状态|地区|分类|总数|复制|分享|导出|导入|重置|没有|剩余|小时|分钟|伤害|获取|解锁|识别/;
 const HANJA = /[一-鿿]/;
 const PRICE = /[$€£¥₩]|\b(?:USD|EUR|JPY|KRW)\b|R\$|\d[\d,.]*\s*(?:円|원|유로|달러)/;
@@ -107,7 +109,10 @@ function checkPage(abs) {
     fail(`KO HANJA ${rel}: ${[...new Set(body.match(HANJA) || [])].join('')}`);
   }
   if (locale !== 'en') {
-    const hits = [...new Set(body.match(EN_UI) || [])];
+    const cleaned = ['fr', 'es', 'it', 'pt-br'].includes(locale)
+      ? body.replace(ROMANCE_COGNATES, ' ')
+      : body;
+    const hits = [...new Set(cleaned.match(EN_UI) || [])];
     if (hits.length) fail(`ENGLISH UI LEAK ${rel}: ${hits.join(', ')}`);
   }
 

@@ -27,8 +27,12 @@ const key = page.route === 'about' ? 'about' : page.route === 'privacy-policy' ?
       <p class="text-sm leading-relaxed text-[#CBD5E1]">{tr(TRUST_CONTENT, `${key}b1`, page.locale)}</p>
     </section>
     <section class="vc-card p-5 space-y-2">
-      <h2 class="text-lg font-bold text-[#FF2A85]">{tr(TRUST_CONTENT, `${key}h2`, page.locale)}</h2>
+      <h2 class="text-lg font-bold text-[#00F0FF]">{tr(TRUST_CONTENT, `${key}h2`, page.locale)}</h2>
       <p class="text-sm leading-relaxed text-[#CBD5E1]">{tr(TRUST_CONTENT, `${key}b2`, page.locale)}</p>
+    </section>
+    <section class="vc-card p-5 space-y-2">
+      <h2 class="text-lg font-bold text-[#FF2A85]">{tr(TRUST_CONTENT, `${key}h3`, page.locale)}</h2>
+      <p class="text-sm leading-relaxed text-[#CBD5E1]">{tr(TRUST_CONTENT, `${key}b3`, page.locale)}</p>
     </section>
     {key === 'disclaimer' && (
       <section class="vc-card p-5 space-y-2 border-[#00F0FF]/40">

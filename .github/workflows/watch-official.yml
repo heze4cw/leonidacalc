@@ -90,7 +90,7 @@ jobs:
         id: smoke
         run: |
           sleep 45
-          for u in "https://leonidacalc.com/" "https://leonidacalc.com/pc/settings-optimizer/" "https://leonidacalc.com/sitemap-index.xml"; do
+          for u in "https://leonidacalc.com/" "https://leonidacalc.com/pc/settings-optimizer/" "https://leonidacalc.com/sitemap.xml"; do
             code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$u")"
             echo "$u -> $code"
             [ "$code" = "200" ] || { echo "Smoke test failed: $u returned $code"; exit 1; }

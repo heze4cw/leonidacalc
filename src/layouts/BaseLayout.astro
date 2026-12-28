@@ -25,7 +25,21 @@ const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
   url: `${SITE_URL}${localizedPath(r, page.locale)}`,
   keywords: r.replace(/-/g, ' '),
 }));
-const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? [...jsonLd] : [jsonLd]) : [];
+const CHANNELS = ['tools', 'pc', 'trackers', 'database', 'guides'] as const;
+const channel = page.kind === 'core' ? CHANNELS.find((c) => page.route.startsWith(`${c}/`)) : undefined;
+const channelHub = channel ? L.hub[channel] : null;
+if (channelHub) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: channelHub.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -71,6 +85,28 @@ const websiteSchema = {
     <Header locale={page.locale} route={page.route} />
     <main id="main" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pt-2 md:pt-6">
       <slot />
+      {channelHub && (
+        <>
+          <article class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubAnalysisTitle}>
+            <h2 class="text-sm font-bold text-[#00F0FF]">{L.hubAnalysisTitle}</h2>
+            {channelHub.sections.map((s, i) => (
+              <section class="space-y-1">
+                <h3 class="text-sm font-bold text-[#E5EEF7]"><span class="text-[#FF2A85] num">0{i + 1}</span> {s.h}</h3>
+                <p class="text-xs leading-relaxed text-[#94A3B8]">{s.p}</p>
+              </section>
+            ))}
+          </article>
+          <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubFaqTitle}>
+            <h2 class="text-sm font-bold text-[#00F0FF]">{L.hubFaqTitle}</h2>
+            {channelHub.faq.map((f) => (
+              <div class="border-b border-[#1F2937] pb-3 last:border-0 last:pb-0">
+                <h3 class="font-semibold text-sm text-[#E5EEF7]">{f.q}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-[#94A3B8]">{f.a}</p>
+              </div>
+            ))}
+          </section>
+        </>
+      )}
       <AffiliateGearGrid locale={page.locale} route={page.route} />
       <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.editorialDepth.title}>
         <h2 class="text-sm font-bold text-[#00F0FF]">{L.editorialDepth.title}</h2>

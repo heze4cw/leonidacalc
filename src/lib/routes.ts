@@ -39,6 +39,18 @@ function detailFor(route: string): { type: DetailType; id: number } | null {
   return null;
 }
 
+function compactTitle(h1: string, locale: Locale): string {
+  const suffix = ' | LeonidaCalc';
+  let base = h1.trim();
+  // Keep the explicit disclaimer in the visible H1; use a concise title for SERP display.
+  if (base.length > 50) base = base.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  const maxBase = 66 - suffix.length;
+  if (base.length > maxBase) {
+    base = base.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
+  }
+  return `${base}${suffix}`;
+}
+
 function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
   const prefix = locale === 'en' ? [] : [locale];
   const slug = [...prefix, ...(route ? route.split('/') : [])];
@@ -61,9 +73,7 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
     h1 = PAGE_NAMES[locale][route as PageKey];
   }
 
-  const title = kind === 'home'
-    ? `${HOME_TITLE[locale]} | LeonidaCalc`
-    : `${h1} | LeonidaCalc`;
+  const title = compactTitle(kind === 'home' ? HOME_TITLE[locale] : h1, locale);
 
   const description = DESC_TEMPLATE[locale]
     .replace('{name}', h1)
@@ -90,7 +100,7 @@ export const DETAIL_ROUTES = manifest.detailRoutes.filter((r) => eligibleDetailR
 export const ALL_ROUTES = [...manifest.coreRoutes, ...manifest.hubRoutes, ...DETAIL_ROUTES];
 
 export const ALL_PAGE_DEFS: PageDef[] = LOCALES.flatMap((locale) => [
-  ...manifest.coreRoutes.map((route) => buildPage(route, locale, 'home' as PageKind)),
+  ...manifest.coreRoutes.map((route) => buildPage(route, locale, route === '' ? 'home' : 'core')),
   ...manifest.hubRoutes.map((route) => buildPage(route, locale, 'hub')),
   ...DETAIL_ROUTES.map((route) => buildPage(route, locale, 'detail')),
 ]).map((p) => (p.route === '' ? { ...p, kind: 'home' as PageKind } : p));

@@ -95,7 +95,7 @@ export const PAGE_NAMES: Record<Locale, PageNames> = {
     pc: 'Édition PC',
     trackers: 'Suivis de progression',
     database: 'Base de données',
-    guides: 'Guides',
+    guides: 'Guides et stratégies',
     'tools/money-per-hour': 'Calculateur de gain par heure & objectif d’achat',
     'tools/heist-splitter': 'Répartiteur de braquage & calcul de butin',
     'tools/cheat-pad': 'Pavé de codes (Annonce officielle Rockstar en attente)',
@@ -309,14 +309,14 @@ export const PAGE_NAMES: Record<Locale, PageNames> = {
 };
 
 export const DESC_TEMPLATE: Record<Locale, string> = {
-  en: '{name} — free GTA 6 {tagline}. Rockstar-official facts, transparent calculators and 8-language support.',
-  de: '{name} — kostenlose GTA 6 {tagline}. Offizielle Rockstar-Fakten, transparente Rechner und 8 Sprachen.',
-  fr: '{name} — outil GTA 6 gratuit : {tagline}. Faits officiels Rockstar, calculateurs transparents et 8 langues.',
-  es: '{name} — herramienta gratuita de GTA 6: {tagline}. Hechos oficiales de Rockstar, cálculos transparentes y 8 idiomas.',
-  it: '{name} — strumento GTA 6 gratuito: {tagline}. Fatti ufficiali Rockstar, calcoli trasparenti e 8 lingue.',
-  'pt-br': '{name} — ferramenta gratuita de GTA 6: {tagline}. Fatos oficiais da Rockstar, cálculos transparentes e 8 idiomas.',
-  ja: '{name} — 無料のGTA 6ユーティリティ：{tagline}。ロックスター公式事実、透明な計算式、8言語対応。',
-  ko: '{name} — 무료 GTA 6 유틸리티: {tagline}. 락스타 공식 사실, 투명한 계산, 8개 언어 지원.',
+  en: '{name} — GTA 6 tools. Official Rockstar facts and clear formulas.',
+  de: '{name} — GTA 6 Werkzeuge. Offizielle Rockstar-Fakten und klare Formeln.',
+  fr: '{name} — Outils GTA 6. Faits officiels Rockstar et calculs transparents.',
+  es: '{name} — Herramientas GTA 6. Hechos oficiales y cálculos claros.',
+  it: '{name} — Strumenti GTA 6. Fatti ufficiali e calcoli trasparenti.',
+  'pt-br': '{name} — Ferramentas GTA 6. Fatos oficiais e cálculos claros.',
+  ja: '{name} — GTA 6ツール。ロックスター公式事実と透明な計算。',
+  ko: '{name} — GTA 6 도구. 락스타 공식 사실과 투명한 계산.',
 };
 
 export const DETAIL_PREFIX: Record<Locale, { vehicle: string; cheat: string; property: string }> = {
