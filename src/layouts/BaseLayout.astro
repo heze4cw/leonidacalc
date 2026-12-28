@@ -74,6 +74,11 @@ const softwareSchema = {
   inLanguage: meta.htmlLang,
   description: t.siteDesc,
   isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
 };
 const s = STRINGS[page.locale];
 const isToolOrGuide = page.kind === 'core' && !isToolPage && (page.route.startsWith('tools/') || page.route.startsWith('guides/'));
@@ -92,6 +97,19 @@ const howToSchema = isToolOrGuide ? {
 schemas.push(websiteSchema, softwareSchema);
 if (!schemas.some((x) => x['@type'] === 'BreadcrumbList')) schemas.push(breadcrumbSchema);
 if (howToSchema) schemas.push(howToSchema);
+// Normalize all page JSON-LD: one WebSite per page and Google SoftwareApp required offers field
+const normalizedSchemas: Record<string, unknown>[] = [];
+let hasWebSite = false;
+for (const node of schemas) {
+  if (node['@type'] === 'WebSite') {
+    if (hasWebSite) continue;
+    hasWebSite = true;
+  }
+  if (node['@type'] === 'SoftwareApplication' && !node.offers) {
+    node.offers = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+  }
+  normalizedSchemas.push(node);
+}
 ---
 <!doctype html>
 <html lang={meta.htmlLang} dir={meta.dir} data-saved-label={t.saved} data-copied-label={t.copied} data-imported-label={t.importCode}>
@@ -109,7 +127,17 @@ if (howToSchema) schemas.push(howToSchema);
     <meta property="og:title" content={page.title} />
     <meta property="og:description" content={page.description} />
     <meta property="og:locale" content={meta.htmlLang} />
+    <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+    <meta property="og:image:secure_url" content={`${SITE_URL}/og-image.png`} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LeonidaCalc — GTA VI tools, calculators and database" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={page.title} />
+    <meta name="twitter:description" content={page.description} />
+    <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
+    <meta name="twitter:image:alt" content="LeonidaCalc — GTA VI tools, calculators and database" />
     <meta name="robots" content="index, follow" />
     <meta name="gta6-verified-patch" content={VERIFIED_PATCH} />
     <meta name="gta6-last-verified" content={LAST_VERIFIED} />
@@ -123,7 +151,7 @@ if (howToSchema) schemas.push(howToSchema);
       gtag('config', 'G-TTT5WZ517X');
     </script>
     <script is:inline set:html={`window.__LEONIDA_SEARCH__=${JSON.stringify(searchIndex).replace(/</g, '\\u003c')};`} />
-    <script type="application/ld+json" set:html={JSON.stringify([websiteSchema, ...schemas])} />
+    <script type="application/ld+json" set:html={JSON.stringify(normalizedSchemas)} />
   </head>
   <body class="antialiased selection:bg-[#00F0FF]/30 selection:text-white">
     <Header locale={page.locale} route={page.route} />

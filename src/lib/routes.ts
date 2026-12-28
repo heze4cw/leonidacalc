@@ -1,6 +1,6 @@
 import manifest from '../data/route-manifest.json';
 import { LOCALES, type Locale, localizedPath } from '../i18n/index';
-import { HOME_TITLE, PAGE_NAMES, DESC_TEMPLATE, DETAIL_PREFIX, type PageKey } from '../i18n/pages';
+import { HOME_TITLE, PAGE_NAMES, DESC_TEMPLATE, DESC_SHORT_TAIL, DETAIL_PREFIX, type PageKey } from '../i18n/pages';
 import { UI } from '../i18n/ui';
 import { officialVehicles as vehicles, officialProperties as properties, officialCheats as cheats } from './data';
 import { communityDetailByRoute, communityDetailIndex, type CommunityDetailEntry } from './community-detail';
@@ -86,9 +86,10 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
 
   const title = compactTitle(kind === 'home' ? HOME_TITLE[locale] : h1, locale);
 
-  const description = DESC_TEMPLATE[locale]
+  let description = DESC_TEMPLATE[locale]
     .replace('{name}', h1)
     .replace('{tagline}', UI[locale].brandTagline);
+  if (description.length > 175) description = `${h1} ${DESC_SHORT_TAIL[locale]}`;
 
   return {
     route,

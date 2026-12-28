@@ -317,14 +317,27 @@ export const PAGE_NAMES: Record<Locale, PageNames> = {
 };
 
 export const DESC_TEMPLATE: Record<Locale, string> = {
-  en: '{name} — GTA 6 tools. Official Rockstar facts and clear formulas.',
-  de: '{name} — GTA 6 Werkzeuge. Offizielle Rockstar-Fakten und klare Formeln.',
-  fr: '{name} — Outils GTA 6. Faits officiels Rockstar et calculs transparents.',
-  es: '{name} — Herramientas GTA 6. Hechos oficiales y cálculos claros.',
-  it: '{name} — Strumenti GTA 6. Fatti ufficiali e calcoli trasparenti.',
-  'pt-br': '{name} — Ferramentas GTA 6. Fatos oficiais e cálculos claros.',
-  ja: '{name} — GTA 6ツール。ロックスター公式事実と透明な計算。',
-  ko: '{name} — GTA 6 도구. 락스타 공식 사실과 투명한 계산.',
+  en: '{name} — free GTA VI tools with clear formulas, Rockstar-sourced facts and verification tiers in 8 languages.',
+  de: '{name} — kostenlose GTA-VI-Tools mit klaren Formeln, Rockstar-Quellen und Verifikationsstufen in 8 Sprachen.',
+  fr: '{name} — outils GTA VI gratuits avec formules claires, sources Rockstar et niveaux de vérification en 8 langues.',
+  es: '{name} — herramientas GTA VI gratis con fórmulas claras, fuentes Rockstar y niveles de verificación en 8 idiomas.',
+  it: '{name} — strumenti GTA VI gratuiti con formule chiare, fonti Rockstar e livelli di verifica in 8 lingue supportate.',
+  'pt-br': '{name} — ferramentas GTA VI gratuitas com fórmulas claras, fontes Rockstar e níveis de verificação em 8 idiomas.',
+  ja: '{name} — 計算式・出典・検証レベルを明示した無料のGTA 6ツールとデータベースです。ロックスター公式情報を基準に、コミュニティ実測値や推計値も区別して掲載する非公式ファンサイトで、8言語に対応しています。',
+  ko: '{name} — 계산식·출처·검증 단계를 명확히 표시하는 무료 GTA 6 도구와 데이터베이스입니다. 락스타 공식 정보를 기준으로 커뮤니티 실측값과 추정값을 구분해 수록하며, 8개 언어를 지원하는 비공식 팬 사이트입니다.',
+};
+
+// Compact suffix used when a page's own H1 is already long (e.g. localized home hub,
+// which includes the unofficial-fan disclaimer in the H1 itself).
+export const DESC_SHORT_TAIL: Record<Locale, string> = {
+  en: '— free calculators, clear formulas, Rockstar-sourced facts and 8 languages.',
+  de: '— kostenlose Rechner, klare Formeln, Rockstar-Quellen und 8 Sprachen.',
+  fr: '— calculateurs gratuits, formules claires, sources Rockstar et 8 langues.',
+  es: '— calculadoras gratis, fórmulas claras, fuentes Rockstar y 8 idiomas.',
+  it: '— calcolatrici gratuite, formule chiare, fonti Rockstar e 8 lingue.',
+  'pt-br': '— calculadoras gratuitas, fórmulas claras, fontes Rockstar e 8 idiomas.',
+  ja: '— 無料の計算ツール、透明な計算式、ロックスター公式情報、8言語対応。',
+  ko: '— 무료 계산기, 투명한 계산식, 락스타 공식 정보, 8개 언어 지원.',
 };
 
 export const DETAIL_PREFIX: Record<Locale, { vehicle: string; cheat: string; property: string }> = {

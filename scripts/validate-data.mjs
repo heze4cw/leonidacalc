@@ -284,6 +284,28 @@ for (const f of allHtml) {
   if (seenDescriptions.has(desc)) fail(`DUPLICATE DESCRIPTION ${r} == ${seenDescriptions.get(desc)}`);
   seenDescriptions.set(desc, r);
 
+  // Gate 13: Ahrefs/GSC technical hygiene (no CF email-obfuscation 404 links, complete OG, valid JSON-LD, descriptive length)
+  if (/cdn-cgi\/l\/email-protection|__cf_email__|email-decode\.min\.js/.test(html)) fail(`CF EMAIL OBFUSCATION LINK ${r}`);
+  for (const tag of ['og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:image']) {
+    if (!html.includes(`property="${tag}"`) && !html.includes(`name="${tag}"`)) fail(`MISSING ${tag} ${r}`);
+  }
+  const cjk = /[\u3040-\u30ff\uac00-\ud7af]/.test(desc);
+  const minDesc = cjk ? 95 : 105;
+  if (desc.length < minDesc || desc.length > 180) fail(`DESCRIPTION LENGTH ${desc.length} (${minDesc}-180) ${r}`);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  if (!ld) fail(`MISSING JSON-LD ${r}`);
+  else {
+    let nodes;
+    try { nodes = JSON.parse(ld); } catch { fail(`INVALID JSON-LD ${r}`); }
+    if (Array.isArray(nodes)) {
+      const types = nodes.map((n) => n['@type']);
+      if (types.filter((x) => x === 'WebSite').length !== 1) fail(`DUPLICATE/MISSING WebSite SCHEMA ${r}`);
+      const sw = nodes.find((n) => n['@type'] === 'SoftwareApplication');
+      if (!sw || !sw.offers?.price) fail(`SOFTWARE APPLICATION MISSING OFFERS ${r}`);
+      if (!types.includes('BreadcrumbList')) fail(`MISSING BREADCRUMB SCHEMA ${r}`);
+    } else fail(`JSON-LD NOT ARRAY ${r}`);
+  }
+
   // Gate 2 (per page)
   if (BLACK_BAR_RE.test(html)) fail(`BLACK/OVERLAY/EMPTY BAR ${r}`);
 
