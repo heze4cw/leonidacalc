@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/gen-redirects.mjs && astro build && node scripts/validate-data.mjs && node scripts/gate-automation.mjs",
+    "build": "node scripts/gen-redirects.mjs && astro build && node scripts/augment-machine-readability.mjs && node scripts/validate-data.mjs && node scripts/gate-automation.mjs",
     "validate": "node scripts/verify-tool-examples.mjs && node scripts/check-seo.mjs && node scripts/validate-data.mjs && node scripts/gate-automation.mjs",
     "preview": "astro preview",
     "astro": "astro"

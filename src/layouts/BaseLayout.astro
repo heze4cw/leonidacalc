@@ -46,6 +46,22 @@ if (channelHub) {
     })),
   });
 }
+const orgId = `${SITE_URL}/#organization`;
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': orgId,
+  name: 'LeonidaCalc',
+  url: SITE_URL,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/logo.png`,
+    width: 512,
+    height: 512,
+  },
+  description: t.siteDesc,
+  email: 'support@leonidacalc.com',
+};
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -53,6 +69,8 @@ const websiteSchema = {
   url: SITE_URL,
   inLanguage: meta.htmlLang,
   description: t.siteDesc,
+  publisher: { '@id': orgId },
+  dateModified: LAST_VERIFIED,
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -74,6 +92,8 @@ const softwareSchema = {
   inLanguage: meta.htmlLang,
   description: t.siteDesc,
   isAccessibleForFree: true,
+  publisher: { '@id': orgId },
+  dateModified: LAST_VERIFIED,
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -94,19 +114,25 @@ const howToSchema = isToolOrGuide ? {
     text,
   })),
 } : null;
-schemas.push(websiteSchema, softwareSchema);
+schemas.push(organizationSchema, websiteSchema, softwareSchema);
 if (!schemas.some((x) => x['@type'] === 'BreadcrumbList')) schemas.push(breadcrumbSchema);
 if (howToSchema) schemas.push(howToSchema);
-// Normalize all page JSON-LD: one WebSite per page and Google SoftwareApp required offers field
+// Normalize all page JSON-LD: one node per unique type, Google SoftwareApp offers,
+// Organization publisher linkage and machine-readable freshness (dateModified).
 const normalizedSchemas: Record<string, unknown>[] = [];
-let hasWebSite = false;
+const seenTypes = new Set<string>();
 for (const node of schemas) {
-  if (node['@type'] === 'WebSite') {
-    if (hasWebSite) continue;
-    hasWebSite = true;
-  }
-  if (node['@type'] === 'SoftwareApplication' && !node.offers) {
+  const ty = node['@type'] as string;
+  // Keep the first (most page-specific) node of each type; tool pages define their own
+  // SoftwareApplication / HowTo / FAQPage / BreadcrumbList before BaseLayout's generic ones.
+  if (ty !== 'ItemList' && ty !== 'Article' && seenTypes.has(ty)) continue;
+  seenTypes.add(ty);
+  if (ty === 'SoftwareApplication' && !node.offers) {
     node.offers = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+  }
+  if (ty === 'SoftwareApplication' || ty === 'HowTo' || ty === 'FAQPage') {
+    node.publisher = { '@id': orgId };
+    if (!node.dateModified) node.dateModified = LAST_VERIFIED;
   }
   normalizedSchemas.push(node);
 }
@@ -184,7 +210,7 @@ for (const node of schemas) {
             </p>
             <p class="text-[11px] text-[#64748B]">
               <a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{STRINGS[page.locale].methodologyLink}</a>
-              {' · '}{t.lastVerified}: {LAST_VERIFIED} · {localizedPatch(page.locale)}
+              {' · '}{t.lastVerified}: <time datetime={LAST_VERIFIED}>{LAST_VERIFIED}</time> · {localizedPatch(page.locale)}
             </p>
           </article>
           <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubFaqTitle}>
@@ -203,7 +229,7 @@ for (const node of schemas) {
         <p class="mt-4 text-[11px] leading-relaxed text-[#64748B]">
           {s.communityDataNote}
           {' '}<a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{s.methodologyLink}</a>
-          {' · '}{t.lastVerified}: {LAST_VERIFIED} · {localizedPatch(page.locale)}
+          {' · '}{t.lastVerified}: <time datetime={LAST_VERIFIED}>{LAST_VERIFIED}</time> · {localizedPatch(page.locale)}
         </p>
       )}
     </main>

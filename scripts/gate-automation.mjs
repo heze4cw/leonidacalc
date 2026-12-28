@@ -57,6 +57,7 @@ for (const gate of [
   ok('AUTO-03', wf.includes(gate), `workflow missing required gate: ${gate}`);
 }
 ok('AUTO-03', /"build":\s*"[^"]*validate-data\.mjs/.test(JSON.stringify(pkg)), 'npm run build must enforce validate-data.mjs');
+ok('AUTO-03', /"build":\s*"[^"]*augment-machine-readability\.mjs/.test(JSON.stringify(pkg)), 'npm run build must enforce machine-readability augmentation');
 
 // 4. Deployment order: gates -> build -> deploy -> online health check -> commit/push -> IndexNow.
 const idx = (needle) => wf.indexOf(needle);

@@ -304,10 +304,36 @@ for (const f of allHtml) {
     if (Array.isArray(nodes)) {
       const types = nodes.map((n) => n['@type']);
       if (types.filter((x) => x === 'WebSite').length !== 1) fail(`DUPLICATE/MISSING WebSite SCHEMA ${r}`);
+      if (types.filter((x) => x === 'SoftwareApplication').length !== 1) fail(`DUPLICATE/MISSING SoftwareApplication SCHEMA ${r}`);
+      if (types.filter((x) => x === 'Organization').length !== 1) fail(`DUPLICATE/MISSING Organization SCHEMA ${r}`);
+      if (types.filter((x) => x === 'ItemList').length !== 1) fail(`DUPLICATE/MISSING ItemList SCHEMA ${r}`);
       const sw = nodes.find((n) => n['@type'] === 'SoftwareApplication');
       if (!sw || !sw.offers?.price) fail(`SOFTWARE APPLICATION MISSING OFFERS ${r}`);
       if (!types.includes('BreadcrumbList')) fail(`MISSING BREADCRUMB SCHEMA ${r}`);
+      for (const ty of ['WebSite', 'SoftwareApplication', 'FAQPage']) {
+        const n = nodes.find((x) => x['@type'] === ty);
+        if (n && n.dateModified !== LAST_VERIFIED) fail(`MISSING FRESHNESS dateModified (${ty}) ${r}`);
+      }
+      const org = nodes.find((n) => n['@type'] === 'Organization');
+      if (org && (!org.logo?.url || !org['@id'])) fail(`INCOMPLETE Organization SCHEMA ${r}`);
+      const list = nodes.find((n) => n['@type'] === 'ItemList');
+      if (list) {
+        const bodyHtml = html.split('<body')[1] || '';
+        if (!Array.isArray(list.itemListElement) || list.itemListElement.length < 2) fail(`EMPTY ItemList SCHEMA ${r}`);
+        if (list.numberOfItems !== list.itemListElement.length) fail(`ItemList COUNT MISMATCH ${r}`);
+        for (const it of list.itemListElement) {
+          const p = String(it.url || '').replace(SITE, '');
+          if (!bodyHtml.includes(`href="${p}"`)) fail(`FABRICATED ItemList LINK ${p} ${r}`);
+        }
+      }
+      const isEditorial = /(?:^|\/)(?:guides\/|methodology\/|about\/)/.test('/' + r);
+      const art = nodes.find((n) => n['@type'] === 'Article');
+      if (isEditorial && (!art || art.dateModified !== LAST_VERIFIED || !art.author?.['@id'])) {
+        fail(`MISSING/INCOMPLETE Article SCHEMA ${r}`);
+      }
+      if (!isEditorial && art) fail(`UNEXPECTED Article SCHEMA ${r}`);
     } else fail(`JSON-LD NOT ARRAY ${r}`);
+  if (!html.includes(`<time datetime="${LAST_VERIFIED}">`)) fail(`MISSING SEMANTIC LAST VERIFIED DATE ${r}`);
   }
 
   // Gate 2 (per page)
