@@ -3,6 +3,7 @@ import { LOCALES, type Locale, localizedPath } from '../i18n/index';
 import { HOME_TITLE, PAGE_NAMES, DESC_TEMPLATE, DETAIL_PREFIX, type PageKey } from '../i18n/pages';
 import { UI } from '../i18n/ui';
 import { officialVehicles as vehicles, officialProperties as properties, officialCheats as cheats } from './data';
+import { communityDetailByRoute, communityDetailIndex, type CommunityDetailEntry } from './community-detail';
 import { eligibleDetailRoute } from './detail-gate';
 
 export type PageKind = 'home' | 'hub' | 'core' | 'detail';
@@ -16,13 +17,19 @@ export interface PageDef {
   kind: PageKind;
   detailType?: DetailType;
   detailId?: number;
+  detailCommunity?: CommunityDetailEntry;
   canonical: string;
   h1: string;
   title: string;
   description: string;
 }
 
-function detailFor(route: string): { type: DetailType; id: number } | null {
+function detailFor(route: string): { type: DetailType; id: number; community?: CommunityDetailEntry } | null {
+  const communityEntry = communityDetailByRoute(route);
+  if (communityEntry) {
+    const idx = communityDetailIndex(communityEntry.type, communityEntry.slug);
+    if (idx !== null) return { type: communityEntry.type, id: idx, community: communityEntry };
+  }
   const parts = route.split('/');
   if (parts[0] === 'database' && parts[1] === 'vehicles' && parts[2]) {
     const v = vehicles.find((x) => x.slug === parts[2]);
@@ -58,11 +65,13 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
   const slug = [...prefix, ...(route ? route.split('/') : [])];
   const detail = kind === 'detail' ? detailFor(route) : null;
   const detailName = detail
-    ? detail.type === 'vehicle'
-      ? vehicles.find((v) => v.id === detail.id)!.name
-      : detail.type === 'cheat'
-        ? cheats.find((c) => c.id === detail.id)!.slug.replace(/-/g, ' ')
-        : properties.find((p) => p.id === detail.id)!.name
+    ? detail.community
+      ? detail.community.name
+      : detail.type === 'vehicle'
+        ? vehicles.find((v) => v.id === detail.id)!.name
+        : detail.type === 'cheat'
+          ? cheats.find((c) => c.id === detail.id)!.slug.replace(/-/g, ' ')
+          : properties.find((p) => p.id === detail.id)!.name
     : '';
 
   let h1: string;
@@ -89,6 +98,7 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
     kind,
     detailType: detail?.type,
     detailId: detail?.id,
+    detailCommunity: detail?.community,
     canonical: `${manifest.siteUrl}${localizedPath(route, locale)}`,
     h1,
     title,

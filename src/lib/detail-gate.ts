@@ -15,6 +15,7 @@
 import { LOCALES, type Locale } from '../i18n/index';
 import { LOCALE_JSON } from './locale-json';
 import { officialVehicles as vehicles, officialProperties as properties } from './data';
+import { communityDetailByRoute } from './community-detail';
 
 export interface DetailCandidate {
   slug: string;
@@ -78,16 +79,25 @@ export function isDetailEligible(item: DetailCandidate, kind: 'vehicle' | 'prope
 export const ELIGIBLE_VEHICLES = vehicles.filter((v) => isDetailEligible(v, 'vehicle'));
 export const ELIGIBLE_PROPERTIES = properties.filter((p) => isDetailEligible(p, 'property'));
 
+function validCommunitySource(url: unknown): url is string {
+  return typeof url === 'string' && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(url);
+}
+
 export function eligibleDetailRoute(route: string): boolean {
+  // Community-verified / in-game tested detail pages: every entry carries a
+  // clickable source_url, verification_level and updated_at in community.json.
+  const communityEntry = communityDetailByRoute(route);
+  if (communityEntry) {
+    return validCommunitySource(communityEntry.source_url)
+      && (communityEntry.level === 'In-Game Tested' || communityEntry.level === 'Community Verified')
+      && validDate(communityEntry.updated_at);
+  }
   const parts = route.split('/');
   if (parts[0] === 'database' && parts[1] === 'vehicles' && parts[2]) {
     return ELIGIBLE_VEHICLES.some((v) => v.slug === parts[2]);
   }
   if (parts[0] === 'database' && parts[1] === 'properties-businesses' && parts[2]) {
     return ELIGIBLE_PROPERTIES.some((p) => p.slug === parts[2]);
-  }
-  if (parts[0] === 'tools' && parts[1] === 'cheat-pad' && parts[2]) {
-    return false; // No officially announced cheat codes.
   }
   return false;
 }

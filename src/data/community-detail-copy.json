@@ -1,0 +1,250 @@
+{
+  "en": {
+    "leadVehicle": "{name} is a {class} entry in the community in-game tested Leonida vehicle catalogue. Its handling, acceleration, off-road and economy figures below come from player testing, not from Rockstar-published tables.",
+    "leadCheat": "{name} is a community verified GTA VI cheat code with the documented in-game effect: {effect}. Codes are platform-specific sequences and may be locked until a story prerequisite is completed.",
+    "leadProperty": "{name} is an in-game tested garage or safehouse entry located in {area}. The listed acquisition cost and resale figures reflect player-recorded game economy data, not official Rockstar pricing.",
+    "statsTitle": "Measured in-game parameters",
+    "statsBody": "Every numeric value shown on this page is attributed to the linked community dataset and carries a verification level plus the date it was last checked. Values are displayed exactly as recorded so you can compare them against your own save file and report any patch-driven change.",
+    "calcTitle": "Personal planning calculator",
+    "calcBody": "Use your own hourly earnings to estimate how long the recorded purchase or registration cost takes to earn back. The hourly rate field is an editable model estimate for planning only; it is never presented as an official game payout.",
+    "peersTitle": "How this entry compares within its group",
+    "peersBody": "The links below point to other entries in the same category so you can compare rating spreads and economy costs without leaving the site. No rival site is compared or disparaged; every figure is a direct community observation.",
+    "sourceLabel": "Primary dataset",
+    "verifyNote": "This page is an unofficial fan reference. All recorded values are attributed to the clickable source above and were reviewed on the last verified date shown in the fact capsule.",
+    "faqVehicle": [
+      { "q": "Are the ratings for {name} officially published by Rockstar?", "a": "No. Rockstar has not released numeric vehicle statistics for GTA VI. The figures above are in-game tested community observations taken from the linked catalogue and labelled with that verification status." },
+      { "q": "Why do {name} economy values differ from my game version?", "a": "Patch updates, difficulty settings and game-mode rules can change registration costs or resale values. Check the last verified date above, then use the report data error link on the methodology page if your save shows a different value." },
+      { "q": "Can I rely on the {class} comparison for buying decisions?", "a": "The comparison is a planning aid based on player-recorded ratings. It is not a guaranteed performance ranking, because driving conditions, upgrades and personal preference affect how a vehicle feels in play." },
+      { "q": "Does this page claim any official PC requirement for {name}?", "a": "No. The PC edition has not been announced by Rockstar. This page documents in-game tested console data only and keeps all hardware and requirement claims clearly separated on the PC Edition channel." }
+    ],
+    "faqCheat": [
+      { "q": "Which platform does the code for {name} apply to?", "a": "Use the platform switcher to display the corresponding button sequence. The recorded sequence is community verified for the platform shown in the source dataset; always confirm it matches your controller layout before entering it." },
+      { "q": "Does entering {name} affect trophies or achievements?", "a": "Community testing indicates that activating cheats can disable or block trophy and achievement progress in the current session. Consult the cheats and trophies rules guide before using any code on a save you care about." },
+      { "q": "What does the unlock condition for {name} mean?", "a": "Some codes only become available after a specific story milestone or prerequisites are completed. The unlock note above is recorded from player testing; if a code fails, check story progress and retry from a safe location." },
+      { "q": "Is {name} an official Rockstar published cheat code?", "a": "No. Rockstar does not publish an official cheat list for GTA VI. This entry is community verified and linked to its source so you can cross-check the exact sequence and report any change after a patch." }
+    ],
+    "faqProperty": [
+      { "q": "Is the acquisition cost of {name} officially confirmed?", "a": "No. Rockstar has not published an official property price list for GTA VI. The amount recorded here is an in-game tested community observation from the linked source dataset." },
+      { "q": "How is the payback estimate on this page calculated?", "a": "Divide the recorded acquisition cost by your editable hourly earnings input. That input is a model estimate you control, so the resulting hours are a personal planning figure rather than a promise of in-game income." },
+      { "q": "Can ownership of {name} change after a title update?", "a": "Yes. Game updates can adjust prices, capacity or acquisition rules. The last verified date in the fact capsule tells you when this record was checked, and the methodology page explains how to report a correction." },
+      { "q": "Why is this entry listed under the community dataset?", "a": "Only locations named in Rockstar first-party material receive the official confirmation badge. This entry is documented from player testing, so it carries the in-game tested label and a direct source link instead." }
+    ]
+  },
+  "de": {
+    "leadVehicle": "{name} ist ein Eintrag aus der von der Community im Spiel getesteten Fahrzeugdatenbank für Leonida. Die Werte zu Fahrverhalten, Beschleunigung, Gelände und Wirtschaft stammen aus Spielertests, nicht aus veröffentlichten Rockstar-Tabellen.",
+    "leadCheat": "{name} ist ein von der Community verifizierter GTA-VI-Cheat-Code mit der dokumentierten Spielwirkung: {effect}. Die Tastenfolgen sind plattformabhängig und können erst nach einer Story-Voraussetzung freigeschaltet werden.",
+    "leadProperty": "{name} ist ein im Spiel getestetes Garagen- oder Safehouse-Objekt in {area}. Die aufgeführten Erwerbskosten und Wiederverkaufswerte stammen aus Spieleraufzeichnungen und sind keine offiziellen Rockstar-Preise.",
+    "statsTitle": "Im Spiel gemessene Parameter",
+    "statsBody": "Jeder auf dieser Seite angezeigte Zahlenwert ist der verlinkten Community-Quelle zugeordnet und trägt einen Verifizierungsstatus sowie das Datum der letzten Prüfung. Die Werte werden unverändert dargestellt, damit du sie mit deinem Spielstand vergleichen und patchbedingte Änderungen melden kannst.",
+    "calcTitle": "Persönlicher Planungsrechner",
+    "calcBody": "Mit deinem eigenen Stundenverdienst schätzt du, wie viele Spielstunden für die dokumentierte Kauf- oder Zulassungskosten nötig sind. Der Stundenlohn ist ein editierbarer Modellwert zur Planung und wird nie als offizielle Auszahlung ausgegeben.",
+    "peersTitle": "Einordnung innerhalb der Kategorie",
+    "peersBody": "Die folgenden Verweise führen zu weiteren Einträgen derselben Kategorie, damit du Bewertungsspannen und Kosten direkt vergleichen kannst. Es werden keine Konkurrenzseiten bewertet oder herabgesetzt; alle Angaben sind unmittelbare Community-Beobachtungen.",
+    "sourceLabel": "Primärer Datensatz",
+    "verifyNote": "Diese Seite ist ein inoffizielles Fan-Nachschlagewerk. Alle dokumentierten Werte sind der anklickbaren Quelle zugeordnet und wurden zum angezeigten Prüfdatum überprüft.",
+    "faqVehicle": [
+      { "q": "Sind die Werte für {name} offiziell von Rockstar veröffentlicht?", "a": "Nein. Rockstar hat für GTA VI keine numerischen Fahrzeugkennwerte veröffentlicht. Die obigen Werte sind im Spiel getestete Beobachtungen aus der verlinkten Datenbank und entsprechend gekennzeichnet." },
+      { "q": "Warum weichen die Kosten für {name} von meiner Spielversion ab?", "a": "Patches, Schwierigkeitsgrad und Spielmodus können Zulassungs- oder Verkaufspreise verändern. Prüfe das obige Prüfdatum und nutze den Fehler melden-Link auf der Methodik-Seite, falls dein Spielstand abweicht." },
+      { "q": "Taugt der Vergleich innerhalb der Klasse {class} für Kaufentscheidungen?", "a": "Der Vergleich ist eine Planungshilfe auf Basis aufgezeichneter Spielerbewertungen. Er ist keine garantierte Ranking-Reihenfolge, da Fahrbedingungen, Umbauten und persönlicher Geschmack das Fahrgefühl beeinflussen." },
+      { "q": "Behauptet diese Seite offizielle PC-Anforderungen für {name}?", "a": "Nein. Die PC-Version wurde von Rockstar nicht angekündigt. Diese Seite dokumentiert ausschließlich im Spiel getestete Konsolendaten; Hardware-Themen stehen getrennt im PC-Bereich." }
+    ],
+    "faqCheat": [
+      { "q": "Für welche Plattform gilt der Code für {name}?", "a": "Nutze den Plattform-Umschalter für die passende Tastenfolge. Die dokumentierte Folge ist für die in der Quelle angegebene Plattform verifiziert; prüfe vor der Eingabe dein Tastenlayout." },
+      { "q": "Beeinflusst {name} Trophäen oder Erfolge?", "a": "Spielertests deuten darauf hin, dass das Aktivieren von Cheats Trophäen- und Erfolgsfortschritt in der laufenden Sitzung sperren kann. Lies vorher den Ratgeber zu Cheats und Trophäen." },
+      { "q": "Was bedeutet die Freischaltbedingung bei {name}?", "a": "Manche Codes werden erst nach einem Story-Meilenstein verfügbar. Der Hinweis stammt aus Spielertests; falls der Code nicht reagiert, prüfe den Story-Fortschritt und versuche es an einem sicheren Ort erneut." },
+      { "q": "Ist {name} ein offiziell von Rockstar veröffentlichter Code?", "a": "Nein. Rockstar veröffentlicht keine offizielle Cheat-Liste für GTA VI. Dieser Eintrag ist Community-verifiziert und mit der Quelle verlinkt, damit du die Folge prüfen und Änderungen nach Patches melden kannst." }
+    ],
+    "faqProperty": [
+      { "q": "Ist der Erwerbspreis von {name} offiziell bestätigt?", "a": "Nein. Rockstar hat keine offizielle Preisliste für Immobilien in GTA VI veröffentlicht. Der Betrag ist eine im Spiel getestete Community-Beobachtung aus der verlinkten Quelle." },
+      { "q": "Wie wird die Amortisationsschätzung auf dieser Seite berechnet?", "a": "Teile den dokumentierten Erwerbspreis durch deinen editierbaren Stundenverdienst. Dieser Eingabewert ist eine Modellschätzung, daher sind die resultierenden Stunden eine persönliche Planungsgröße und keine garantierte Einnahme." },
+      { "q": "Kann sich der Besitz von {name} nach einem Update ändern?", "a": "Ja. Updates können Preise, Kapazität oder Erwerbsregeln anpassen. Das Prüfdatum in der Fakt-Kapsel zeigt die letzte Kontrolle; die Methodik-Seite erklärt, wie du eine Korrektur meldest." },
+      { "q": "Warum steht dieser Eintrag im Community-Datensatz?", "a": "Nur in Rockstar-Erstmaterialien genannte Orte erhalten das offizielle Bestätigungsabzeichen. Dieser Eintrag stammt aus Spielertests und trägt daher die Kennzeichnung Im Spiel getestet mit direkter Quelle." }
+    ]
+  },
+  "fr": {
+    "leadVehicle": "{name} figure dans le catalogue communautaire des véhicules de Leonida testés en jeu. Les valeurs de tenue de route, d’accélération, de tout-terrain et d’économie proviennent d’essais de joueurs, et non de tableaux publiés par Rockstar.",
+    "leadCheat": "{name} est un code de triche GTA VI vérifié par la communauté, avec l’effet documenté en jeu : {effect}. Les séquences de touches dépendent de la plateforme et peuvent rester verrouillées jusqu’à une étape de l’histoire.",
+    "leadProperty": "{name} est un garage ou une planque testé en jeu, situé dans {area}. Le coût d’acquisition et les valeurs de revente indiqués proviennent d’observations de joueurs et ne sont pas des tarifs officiels Rockstar.",
+    "statsTitle": "Paramètres mesurés en jeu",
+    "statsBody": "Chaque valeur numérique affichée ici est rattachée au jeu de données communautaire lié, avec son niveau de vérification et la date de dernière consultation. Les chiffres sont reproduits tels qu’enregistrés afin que tu puisses les comparer à ta propre sauvegarde et signaler toute variation liée à une mise à jour.",
+    "calcTitle": "Calculateur de planification personnel",
+    "calcBody": "Saisis ton gain horaire pour estimer le temps nécessaire à réunir le coût d’achat ou d’immatriculation documenté. Le taux horaire est une estimation de modèle modifiable, réservée à la planification, et jamais présentée comme un revenu officiel.",
+    "peersTitle": "Comparaison au sein de la catégorie",
+    "peersBody": "Les liens ci-dessous mènent à d’autres fiches de la même catégorie pour comparer les écarts de notes et de coûts sans quitter le site. Aucun site concurrent n’est comparé ni dénigré : chaque chiffre est une observation directe de la communauté.",
+    "sourceLabel": "Jeu de données principal",
+    "verifyNote": "Cette page est un guide non officiel pour les fans. Toutes les valeurs enregistrées sont attribuées à la source cliquable ci-dessus et ont été revues à la date de vérification indiquée dans le capsule factuelle.",
+    "faqVehicle": [
+      { "q": "Les valeurs de {name} sont-elles publiées officiellement par Rockstar ?", "a": "Non. Rockstar n’a publié aucune fiche chiffrée des véhicules de GTA VI. Les chiffres ci-dessus sont des observations testées en jeu, issues du catalogue lié et assorties de ce statut de vérification." },
+      { "q": "Pourquoi les coûts de {name} diffèrent-ils de ma version du jeu ?", "a": "Les correctifs, la difficulté et les règles de mode de jeu peuvent modifier les frais d’immatriculation ou de revente. Vérifie la date de dernière revue, puis signale une erreur via le lien de la page Méthodologie." },
+      { "q": "La comparaison de la catégorie {class} aide-t-elle à choisir un achat ?", "a": "Cette comparaison est une aide à la planification fondée sur des notes relevées par les joueurs. Ce n’est pas un classement garanti, car les conditions de conduite, les améliorations et les goûts personnels changent la sensation de jeu." },
+      { "q": "Cette page annonce-t-elle des configurations PC officielles pour {name} ?", "a": "Non. La version PC n’a pas été annoncée par Rockstar. Cette page ne documente que des données console testées en jeu ; les questions matérielles sont traitées séparément dans la rubrique PC." }
+    ],
+    "faqCheat": [
+      { "q": "À quelle plateforme s’applique le code de {name} ?", "a": "Utilise le sélecteur de plateforme pour afficher la séquence correspondante. La séquence enregistrée est vérifiée pour la plateforme indiquée par la source ; confirme toujours la disposition de tes touches avant la saisie." },
+      { "q": "L’utilisation de {name} affecte-t-elle les trophées ou succès ?", "a": "Les essais communautaires indiquent que l’activation de triches peut bloquer la progression des trophées et succès pendant la session en cours. Consulte le guide sur les triches et trophées avant d’utiliser un code." },
+      { "q": "Que signifie la condition de déblocage de {name} ?", "a": "Certains codes ne deviennent disponibles qu’après une étape précise de l’histoire. La note provient de tests de joueurs ; si le code ne fonctionne pas, vérifie ta progression et réessaie dans un lieu sûr." },
+      { "q": "{name} est-il un code officiel publié par Rockstar ?", "a": "Non. Rockstar ne publie pas de liste officielle de codes pour GTA VI. Cette fiche est vérifiée par la communauté et reliée à sa source pour que tu puisses contrôler la séquence et signaler tout changement après correctif." }
+    ],
+    "faqProperty": [
+      { "q": "Le prix d’acquisition de {name} est-il officiellement confirmé ?", "a": "Non. Rockstar n’a publié aucune liste officielle de prix immobiliers pour GTA VI. Le montant indiqué est une observation testée en jeu, issue du jeu de données lié." },
+      { "q": "Comment est calculée l’estimation de rentabilité de cette page ?", "a": "Divise le coût d’acquisition documenté par ton gain horaire modifiable. Ce gain étant une estimation de modèle que tu contrôles, le résultat en heures est une projection personnelle et non un revenu garanti." },
+      { "q": "La propriété de {name} peut-elle changer après une mise à jour ?", "a": "Oui. Une mise à jour peut ajuster les tarifs, la capacité ou les conditions d’acquisition. La date de vérification dans le capsule factuelle indique la dernière consultation, et la page Méthodologie explique comment signaler une correction." },
+      { "q": "Pourquoi cette fiche figure-t-elle dans le jeu de données communautaire ?", "a": "Seuls les lieux cités dans les documents officiels de Rockstar reçoivent le badge de confirmation officielle. Cette fiche repose sur des tests de joueurs et porte donc la mention Testé en jeu avec un lien source direct." }
+    ]
+  },
+  "es": {
+    "leadVehicle": "{name} forma parte del catálogo comunitario de vehículos de Leonida probados dentro del juego. Sus valores de manejo, aceleración, todoterreno y economía proceden de pruebas de jugadores, no de tablas publicadas por Rockstar.",
+    "leadCheat": "{name} es un código de truco de GTA VI verificado por la comunidad, con el efecto documentado en partida: {effect}. Las secuencias dependen de la plataforma y pueden estar bloqueadas hasta completar un requisito de la historia.",
+    "leadProperty": "{name} es un garaje o refugio probado en juego, ubicado en {area}. El costo de adquisición y los valores de reventa reflejan datos económicos registrados por jugadores, no precios oficiales de Rockstar.",
+    "statsTitle": "Parámetros medidos en juego",
+    "statsBody": "Cada cifra mostrada en esta página está vinculada al conjunto de datos comunitario indicado, con su nivel de verificación y la fecha de la última revisión. Los valores se muestran tal como fueron registrados para que puedas compararlos con tu partida y avisar de cualquier cambio tras un parche.",
+    "calcTitle": "Calculadora de planificación personal",
+    "calcBody": "Usa tus ganancias por hora para estimar cuánto tiempo se necesita para reunir el costo de compra o matrícula documentado. La tarifa por hora es una estimación de modelo editable solo para planificar y nunca se presenta como un pago oficial del juego.",
+    "peersTitle": "Comparación dentro de su categoría",
+    "peersBody": "Los enlaces siguientes llevan a otras fichas de la misma categoría para comparar rangos de calificación y costos sin salir del sitio. No se comparan ni desacreditan sitios rivales; cada cifra es una observación directa de la comunidad.",
+    "sourceLabel": "Conjunto de datos principal",
+    "verifyNote": "Esta página es una referencia comunitaria no oficial. Todos los valores registrados se atribuyen a la fuente clicable de arriba y se revisaron en la fecha de verificación indicada en la cápsula de datos.",
+    "faqVehicle": [
+      { "q": "¿Rockstar publicó oficialmente los datos de {name}?", "a": "No. Rockstar no ha publicado tablas numéricas de vehículos de GTA VI. Las cifras anteriores son observaciones probadas en juego, tomadas del catálogo enlazado y marcadas con ese estado de verificación." },
+      { "q": "¿Por qué los costos de {name} difieren de mi versión del juego?", "a": "Los parches, la dificultad y las reglas del modo de juego pueden modificar la matrícula o el valor de reventa. Revisa la fecha de verificación y usa el enlace para reportar errores en la página de Metodología." },
+      { "q": "¿Sirve la comparación de la clase {class} para decidir una compra?", "a": "Es una ayuda de planificación basada en calificaciones registradas por jugadores, no una clasificación garantizada. Las condiciones de conducción, las mejoras y el gusto personal influyen en cómo se siente el vehículo." },
+      { "q": "¿Esta página afirma requisitos oficiales de PC para {name}?", "a": "No. Rockstar no ha anunciado la edición de PC. Esta ficha documenta únicamente datos de consola probados en juego; los temas de hardware se tratan por separado en la sección de PC." }
+    ],
+    "faqCheat": [
+      { "q": "¿A qué plataforma corresponde el código de {name}?", "a": "Usa el selector de plataforma para mostrar la secuencia de botones correspondiente. La secuencia registrada está verificada para la plataforma indicada por la fuente; confirma siempre tu distribución de botones antes de ingresarla." },
+      { "q": "¿Usar {name} afecta trofeos o logros?", "a": "Las pruebas comunitarias indican que activar trucos puede bloquear el progreso de trofeos y logros durante la sesión actual. Consulta la guía de trucos y trofeos antes de usar cualquier código en una partida que te importe." },
+      { "q": "¿Qué significa la condición de desbloqueo de {name}?", "a": "Algunos códigos solo aparecen tras completar un hito de la historia. La nota proviene de pruebas de jugadores; si el código no responde, revisa tu progreso y vuelve a intentarlo en un lugar seguro." },
+      { "q": "¿{name} es un código oficial publicado por Rockstar?", "a": "No. Rockstar no publica una lista oficial de trucos de GTA VI. Esta ficha está verificada por la comunidad y enlazada a su fuente para que contrastes la secuencia y reportes cambios tras un parche." }
+    ],
+    "faqProperty": [
+      { "q": "¿El precio de {name} está confirmado oficialmente?", "a": "No. Rockstar no ha publicado una lista oficial de precios de propiedades de GTA VI. El importe registrado es una observación probada en juego, tomada del conjunto de datos enlazado." },
+      { "q": "¿Cómo se calcula la estimación de recuperación de esta página?", "a": "Divide el costo de adquisición documentado entre tus ganancias por hora editables. Ese valor es una estimación de modelo bajo tu control, por lo que las horas resultantes son una proyección personal y no un ingreso garantizado." },
+      { "q": "¿Puede cambiar la propiedad de {name} tras una actualización?", "a": "Sí. Una actualización puede ajustar precios, capacidad o reglas de adquisición. La fecha de verificación de la cápsula indica cuándo se revisó el registro, y la página de Metodología explica cómo enviar una corrección." },
+      { "q": "¿Por qué esta ficha figura en el conjunto de datos comunitario?", "a": "Solo los lugares nombrados en materiales de primera parte de Rockstar reciben la insignia de confirmación oficial. Esta ficha proviene de pruebas de jugadores y por eso lleva la etiqueta Probado en juego con enlace directo a la fuente." }
+    ]
+  },
+  "it": {
+    "leadVehicle": "{name} fa parte del catalogo comunitario dei veicoli di Leonida testati in gioco. I valori di guidabilità, accelerazione, fuoristrada ed economia derivano da prove dei giocatori, non da tabelle pubblicate da Rockstar.",
+    "leadCheat": "{name} è un codice cheat di GTA VI verificato dalla community, con l’effetto documentato in partita: {effect}. Le sequenze di tasti dipendono dalla piattaforma e possono sbloccarsi solo dopo un prerequisito della storia.",
+    "leadProperty": "{name} è un garage o un rifugio testato in gioco, situato in {area}. Il costo di acquisizione e i valori di rivendita riflettono dati economici registrati dai giocatori, non listini ufficiali Rockstar.",
+    "statsTitle": "Parametri misurati in gioco",
+    "statsBody": "Ogni valore numerico mostrato in questa pagina è collegato al dataset comunitario indicato, con il livello di verifica e la data dell’ultimo controllo. I numeri sono riportati così come registrati, così puoi confrontarli con il tuo salvataggio e segnalare eventuali variazioni dopo una patch.",
+    "calcTitle": "Calcolatore di pianificazione personale",
+    "calcBody": "Inserisci i tuoi guadagni orari per stimare quante ore servono a coprire il costo di acquisto o immatricolazione documentato. La tariffa oraria è una stima di modello modificabile, usata solo per pianificare e mai presentata come pagamento ufficiale.",
+    "peersTitle": "Confronto all’interno della categoria",
+    "peersBody": "I collegamenti seguenti portano ad altre schede della stessa categoria per confrontare fasce di valutazione e costi senza lasciare il sito. Non vengono confrontati né sminuiti siti concorrenti: ogni cifra è un’osservazione diretta della community.",
+    "sourceLabel": "Dataset principale",
+    "verifyNote": "Questa pagina è un riferimento non ufficiale per i fan. Tutti i valori registrati sono attribuiti alla fonte cliccabile sopra e sono stati controllati alla data di verifica indicata nella capsula dei fatti.",
+    "faqVehicle": [
+      { "q": "I dati di {name} sono pubblicati ufficialmente da Rockstar?", "a": "No. Rockstar non ha pubblicato tabelle numeriche dei veicoli di GTA VI. Le cifre sopra sono osservazioni testate in gioco, tratte dal catalogo collegato e contrassegnate con questo stato di verifica." },
+      { "q": "Perché i costi di {name} differiscono dalla mia versione del gioco?", "a": "Patch, difficoltà e regole della modalità possono modificare immatricolazione o rivendita. Controlla la data di verifica e usa il collegamento per segnalare errori nella pagina Metodologia." },
+      { "q": "Il confronto della classe {class} aiuta a scegliere un acquisto?", "a": "È un aiuto alla pianificazione basato su valutazioni registrate dai giocatori, non una classifica garantita. Condizioni di guida, potenziamenti e gusto personale cambiano la percezione del veicolo." },
+      { "q": "Questa pagina dichiara requisiti PC ufficiali per {name}?", "a": "No. Rockstar non ha annunciato l’edizione PC. La scheda documenta solo dati console testati in gioco; gli argomenti hardware sono trattati separatamente nella sezione PC." }
+    ],
+    "faqCheat": [
+      { "q": "A quale piattaforma si applica il codice di {name}?", "a": "Usa il selettore piattaforma per mostrare la sequenza di tasti corrispondente. La sequenza registrata è verificata per la piattaforma indicata dalla fonte; controlla sempre il layout dei tasti prima di inserirla." },
+      { "q": "Usare {name} influisce su trofei o obiettivi?", "a": "Le prove della community indicano che attivare cheat può bloccare i trofei e gli obiettivi nella sessione corrente. Consulta la guida su cheat e trofei prima di usare un codice in un salvataggio importante." },
+      { "q": "Cosa significa la condizione di sblocco di {name}?", "a": "Alcuni codici compaiono solo dopo un traguardo della storia. La nota deriva da prove dei giocatori; se il codice non funziona, verifica i progressi e riprova in un luogo sicuro." },
+      { "q": "{name} è un codice ufficiale pubblicato da Rockstar?", "a": "No. Rockstar non pubblica un elenco ufficiale di cheat per GTA VI. Questa scheda è verificata dalla community e collegata alla fonte, così puoi controllare la sequenza e segnalare cambiamenti dopo una patch." }
+    ],
+    "faqProperty": [
+      { "q": "Il prezzo di {name} è confermato ufficialmente?", "a": "No. Rockstar non ha pubblicato un listino ufficiale degli immobili di GTA VI. L’importo registrato è un’osservazione testata in gioco, tratta dal dataset collegato." },
+      { "q": "Come viene calcolata la stima di ritorno in questa pagina?", "a": "Dividi il costo di acquisizione documentato per i tuoi guadagni orari modificabili. Poiché quel valore è una stima di modello sotto il tuo controllo, le ore risultanti sono una proiezione personale e non un reddito garantito." },
+      { "q": "La proprietà di {name} può cambiare dopo un aggiornamento?", "a": "Sì. Un aggiornamento può modificare prezzi, capienza o regole di acquisizione. La data di verifica nella capsula indica l’ultimo controllo, e la pagina Metodologia spiega come inviare una correzione." },
+      { "q": "Perché questa scheda è nel dataset comunitario?", "a": "Solo i luoghi citati nei materiali ufficiali Rockstar ricevono il badge di conferma ufficiale. Questa scheda deriva da prove dei giocatori, quindi porta l’etichetta Testato in gioco con un link diretto alla fonte." }
+    ]
+  },
+  "pt-br": {
+    "leadVehicle": "{name} faz parte do catálogo comunitário de veículos de Leonida testados dentro do jogo. Os valores de direção, aceleração, off-road e economia vêm de testes de jogadores, não de tabelas publicadas pela Rockstar.",
+    "leadCheat": "{name} é um código de trapaça de GTA VI verificado pela comunidade, com o efeito documentado no jogo: {effect}. As sequências de botões variam por plataforma e podem ficar bloqueadas até uma etapa da história.",
+    "leadProperty": "{name} é uma garagem ou esconderijo testado no jogo, localizado em {area}. O custo de aquisição e os valores de revenda refletem dados econômicos registrados por jogadores, não preços oficiais da Rockstar.",
+    "statsTitle": "Parâmetros medidos no jogo",
+    "statsBody": "Cada número exibido nesta página está ligado ao conjunto de dados comunitário indicado, com seu nível de verificação e a data da última conferência. Os valores aparecem exatamente como registrados para que você compare com seu save e avise sobre mudanças causadas por atualizações.",
+    "calcTitle": "Calculadora de planejamento pessoal",
+    "calcBody": "Informe seus ganhos por hora para estimar quantas horas são necessárias para alcançar o custo de compra ou licenciamento documentado. A taxa horária é uma estimativa de modelo editável, usada apenas para planejamento, e nunca é apresentada como pagamento oficial.",
+    "peersTitle": "Comparação dentro da categoria",
+    "peersBody": "Os links abaixo levam a outras fichas da mesma categoria para comparar faixas de notas e custos sem sair do site. Nenhum site concorrente é comparado ou desacreditado; cada número é uma observação direta da comunidade.",
+    "sourceLabel": "Conjunto de dados principal",
+    "verifyNote": "Esta página é uma referência comunitária não oficial. Todos os valores registrados são atribuídos à fonte clicável acima e foram revisados na data de verificação mostrada na cápsula de fatos.",
+    "faqVehicle": [
+      { "q": "Os dados de {name} são publicados oficialmente pela Rockstar?", "a": "Não. A Rockstar não publicou tabelas numéricas de veículos de GTA VI. Os números acima são observações testadas no jogo, retiradas do catálogo vinculado e marcadas com esse status de verificação." },
+      { "q": "Por que os custos de {name} diferem da minha versão do jogo?", "a": "Patches, dificuldade e regras do modo de jogo podem alterar licenciamento ou valor de revenda. Confira a data de verificação e use o link para relatar erros na página de Metodologia." },
+      { "q": "A comparação da classe {class} ajuda na decisão de compra?", "a": "É uma ajuda de planejamento baseada em notas registradas por jogadores, não uma classificação garantida. Condições de direção, melhorias e gosto pessoal influenciam a sensação ao dirigir." },
+      { "q": "Esta página afirma requisitos oficiais de PC para {name}?", "a": "Não. A Rockstar não anunciou a edição de PC. Esta ficha documenta apenas dados de console testados no jogo; questões de hardware ficam separadas na seção PC." }
+    ],
+    "faqCheat": [
+      { "q": "A qual plataforma se aplica o código de {name}?", "a": "Use o seletor de plataforma para ver a sequência de botões correspondente. A sequência registrada é verificada para a plataforma indicada pela fonte; confirme sempre o layout dos botões antes de digitar." },
+      { "q": "Usar {name} afeta troféus ou conquistas?", "a": "Testes da comunidade indicam que ativar trapaças pode bloquear o progresso de troféus e conquistas na sessão atual. Consulte o guia de trapaças e troféus antes de usar qualquer código em um save importante." },
+      { "q": "O que significa a condição de desbloqueio de {name}?", "a": "Alguns códigos só ficam disponíveis após um marco da história. A nota vem de testes de jogadores; se o código não responder, verifique o progresso e tente novamente em local seguro." },
+      { "q": "{name} é um código oficial publicado pela Rockstar?", "a": "Não. A Rockstar não publica uma lista oficial de trapaças de GTA VI. Esta ficha é verificada pela comunidade e vinculada à fonte para que você confira a sequência e relate mudanças após patches." }
+    ],
+    "faqProperty": [
+      { "q": "O preço de {name} está confirmado oficialmente?", "a": "Não. A Rockstar não publicou uma tabela oficial de preços de imóveis de GTA VI. O valor registrado é uma observação testada no jogo, obtida do conjunto de dados vinculado." },
+      { "q": "Como é calculada a estimativa de retorno desta página?", "a": "Divida o custo de aquisição documentado pelos seus ganhos por hora editáveis. Como esse valor é uma estimativa de modelo sob seu controle, as horas resultantes são uma projeção pessoal e não uma renda garantida." },
+      { "q": "A propriedade de {name} pode mudar após uma atualização?", "a": "Sim. Atualizações podem ajustar preços, capacidade ou regras de aquisição. A data de verificação na cápsula mostra a última conferência, e a página de Metodologia explica como enviar uma correção." },
+      { "q": "Por que esta ficha está no conjunto de dados comunitário?", "a": "Somente locais citados em materiais oficiais da Rockstar recebem o selo de confirmação oficial. Esta ficha vem de testes de jogadores, por isso traz o rótulo Testado no jogo com link direto para a fonte." }
+    ]
+  },
+  "ja": {
+    "leadVehicle": "{name} は、ゲーム内で実測されたレオニダ州の車両カタログに収録されている {class} の一台です。操縦性・加速・オフロード・経済性の数値は Rockstar 公式表ではなく、プレイヤーによる実測記録です。",
+    "leadCheat": "{name} はコミュニティ検証済みの GTA VI チートコードで、記録されたゲーム内効果は「{effect}」です。入力順は機種ごとに異なり、物語の前提条件を満たすまで使えない場合があります。",
+    "leadProperty": "{name} は {area} に位置する、ゲーム内実測済みのガレージまたは隠れ家です。記載された取得費用と売却額はプレイヤーが記録したゲーム内経済の数値であり、Rockstar の公式価格ではありません。",
+    "statsTitle": "ゲーム内で測定された数値",
+    "statsBody": "このページの数値はすべてリンク先のコミュニティ資料に帰属し、検証区分と最終確認日が併記されています。記録された値をそのまま表示しているため、ご自身のセーブデータと照らし合わせ、差分があれば報告できます。",
+    "calcTitle": "個人用の計画ツール",
+    "calcBody": "ご自身の1時間あたりの収入を入力すると、記録された購入費または登録費を稼ぐのに必要な時間を見積もれます。時給は編集可能なモデル推定値であり、計画の補助であって公式の報酬ではありません。",
+    "peersTitle": "同カテゴリー内での位置づけ",
+    "peersBody": "以下のリンクから同じ区分の他の項目を開き、評価の幅や費用をサイト内で比較できます。他サイトとの比較や中傷は行わず、すべての数値はコミュニティによる直接の観測結果です。",
+    "sourceLabel": "基準となる資料",
+    "verifyNote": "本ページは非公式のファン向け索引です。記載値はすべて上のクリック可能な出典に帰属し、事実カプセルに表示された最終検証日時点で確認されています。",
+    "faqVehicle": [
+      { "q": "{name} の数値は Rockstar から公式発表されていますか？", "a": "いいえ。Rockstar は GTA VI の車両性能を数値で公表していません。上記の値はリンク先カタログに基づくゲーム内実測の観測値であり、対応する検証区分を付けています。" },
+      { "q": "{name} の費用が自分のゲーム版と違うのはなぜですか？", "a": "パッチ、難易度、ゲームモードの規則によって登録費や売却額が変わることがあります。上の確認日を確かめ、差がある場合は方法論ページの訂正報告リンクをご利用ください。" },
+      { "q": "{class} の比較は購入判断の参考になりますか？", "a": "プレイヤーが記録した評価にもとづく計画の補助であり、確定の順位表ではありません。走行条件、改造、好みによって実際の運転感覚は変わります。" },
+      { "q": "このページは {name} の公式 PC 要件を主張していますか？", "a": "いいえ。Rockstar は PC 版を発表していません。本ページはゲーム内実測の据置機データのみを扱い、ハードウェアに関する記述は PC 版チャンネルに分けています。" }
+    ],
+    "faqCheat": [
+      { "q": "{name} のコードはどの機種に対応しますか？", "a": "機種切替で該当するボタン順を表示してください。記録された入力順は出典に示された機種向けに検証されています。入力前に自分のボタン配置と一致するか確認してください。" },
+      { "q": "{name} を使うとトロフィーや実績に影響しますか？", "a": "コミュニティの検証では、チートを有効にすると現在のセッションのトロフィー・実績進行が無効になる可能性が示されています。大切なセーブで使う前にチートとトロフィーの解説を確認してください。" },
+      { "q": "{name} の解放条件とは何ですか？", "a": "一部のコードは物語の特定の節目を終えた後にのみ利用できます。記載はプレイヤー実測にもとづきます。入力しても反応しない場合は進行状況を確認し、安全な場所で再試行してください。" },
+      { "q": "{name} は Rockstar が公式に公開したコードですか？", "a": "いいえ。Rockstar は GTA VI の公式チート一覧を公表していません。本項目はコミュニティ検証済みで出典へのリンクを付けているため、入力順の照合やパッチ後の変更報告ができます。" }
+    ],
+    "faqProperty": [
+      { "q": "{name} の取得費は公式に確認されていますか？", "a": "いいえ。Rockstar は GTA VI の不動産価格表を公表していません。ここに記載された金額はリンク先資料にもとづくゲーム内実測の観測値です。" },
+      { "q": "このページの回収期間の見積もりはどう計算していますか？", "a": "記録された取得費を、編集可能な1時間あたりの収入で割っています。この時給はご自身で調整するモデル推定値なので、算出される時間は個人の計画目安であり確実な収益ではありません。" },
+      { "q": "アップデート後に {name} の所有条件は変わることがありますか？", "a": "はい。更新で価格・収容数・取得規則が変わる場合があります。事実カプセルの確認日が最終チェック時点を示し、方法論ページに訂正報告の案内があります。" },
+      { "q": "なぜこの項目はコミュニティ資料に掲載されているのですか？", "a": "Rockstar の一次資料で名称が確認された場所のみ公式確認バッジを付与しています。本項目はプレイヤー実測に基づくため、ゲーム内実測の表示と直接の出典リンクを付けています。" }
+    ]
+  },
+  "ko": {
+    "leadVehicle": "{name}은 게임 내 실측으로 검증된 레오니다 주 차량 목록의 {class} 분류에 속합니다. 조종성, 가속, 오프로드, 경제성 수치는 Rockstar 공식 표가 아니라 플레이어 실측 기록입니다.",
+    "leadCheat": "{name}은 커뮤니티 검증된 GTA VI 치트키이며 기록된 게임 내 효과는 '{effect}'입니다. 입력 순서는 플랫폼마다 다르며 스토리 선행 조건을 완료하기 전에는 잠길 수 있습니다.",
+    "leadProperty": "{name}은 {area}에 위치한 게임 내 실측 차고 또는 은신처입니다. 기재된 취득 비용과 판매 가격은 플레이어가 기록한 게임 경제 데이터이며 Rockstar 공식 가격이 아닙니다.",
+    "statsTitle": "게임 내 측정 항목",
+    "statsBody": "이 페이지의 모든 수치는 연결된 커뮤니티 자료에 귀속되며 검증 등급과 마지막 확인 날짜가 함께 표시됩니다. 기록된 값을 그대로 보여주므로 직접 세이브 데이터와 대조하고 패치로 인한 변경을 제보할 수 있습니다.",
+    "calcTitle": "개인 계획 계산기",
+    "calcBody": "본인의 시간당 수입을 입력하면 기록된 구매 또는 등록 비용을 마련하는 데 필요한 시간을 추정할 수 있습니다. 시간당 수입은 편집 가능한 모델 추정치로 계획용이며 공식 보상으로 제시되지 않습니다.",
+    "peersTitle": "같은 분류 내 비교",
+    "peersBody": "아래 링크는 같은 분류의 다른 항목으로 이동해 평점 범위와 비용을 사이트 내에서 비교할 수 있게 합니다. 경쟁 사이트와 비교하거나 비하하지 않으며 모든 수치는 커뮤니티의 직접 관찰 결과입니다.",
+    "sourceLabel": "기준 데이터셋",
+    "verifyNote": "이 페이지는 비공식 팬 참고 자료입니다. 모든 기록값은 위의 클릭 가능한 출처에 귀속되며 사실 캡슐에 표시된 최종 검증일을 기준으로 확인되었습니다.",
+    "faqVehicle": [
+      { "q": "{name}의 수치는 Rockstar가 공식 공개했나요?", "a": "아니요. Rockstar는 GTA VI 차량 성능 수치를 공개하지 않았습니다. 위 수치는 연결된 목록의 게임 내 실측 관찰값이며 해당 검증 등급이 표시되어 있습니다." },
+      { "q": "{name}의 비용이 제 게임 버전과 다른 이유는 무엇인가요?", "a": "패치, 난이도, 게임 모드 규칙에 따라 등록비나 판매가가 달라질 수 있습니다. 위 확인일을 살피고 차이가 있다면 방법론 페이지의 오류 제보 링크를 이용해 주세요." },
+      { "q": "{class} 분류 비교가 구매 판단에 도움이 되나요?", "a": "플레이어 기록 평점에 기반한 계획 참고용이며 확정 순위표가 아닙니다. 주행 조건, 튜닝, 개인 취향에 따라 실제 체감은 달라집니다." },
+      { "q": "이 페이지가 {name}의 공식 PC 사양을 주장하나요?", "a": "아니요. Rockstar는 PC 판을 발표하지 않았습니다. 이 페이지는 게임 내 실측 콘솔 데이터만 다루며 하드웨어 관련 내용은 PC 섹션에 분리되어 있습니다." }
+    ],
+    "faqCheat": [
+      { "q": "{name} 코드는 어떤 플랫폼에 적용되나요?", "a": "플랫폼 전환 버튼으로 해당 버튼 순서를 확인하세요. 기록된 입력 순서는 출처에 명시된 플랫폼 기준으로 검증되었으므로 입력 전에 자신의 버튼 배치를 확인하시기 바랍니다." },
+      { "q": "{name}을 사용하면 트로피나 업적에 영향이 있나요?", "a": "커뮤니티 실측에 따르면 치트를 활성화하면 현재 세션의 트로피·업적 진행이 막힐 수 있습니다. 소중한 세이브에서 사용하기 전에 치트와 트로피 안내를 확인하세요." },
+      { "q": "{name}의 해금 조건은 무엇을 의미하나요?", "a": "일부 코드는 스토리의 특정 단계를 완료한 뒤에만 사용할 수 있습니다. 기록은 플레이어 실측에 기반하며 입력이 반응하지 않으면 진행 상황을 확인한 뒤 안전한 장소에서 다시 시도하세요." },
+      { "q": "{name}은 Rockstar가 공식 공개한 코드인가요?", "a": "아니요. Rockstar는 GTA VI 공식 치트 목록을 공개하지 않습니다. 이 항목은 커뮤니티 검증을 거쳐 출처 링크가 붙어 있어 입력 순서를 대조하고 패치 후 변경을 제보할 수 있습니다." }
+    ],
+    "faqProperty": [
+      { "q": "{name}의 취득 비용은 공식 확인된 값인가요?", "a": "아니요. Rockstar는 GTA VI 부동산 가격표를 공개하지 않았습니다. 여기 기재된 금액은 연결된 자료에 기반한 게임 내 실측 관찰값입니다." },
+      { "q": "이 페이지의 회수 기간 추정은 어떻게 계산하나요?", "a": "기록된 취득 비용을 편집 가능한 시간당 수입으로 나눕니다. 이 시간당 수입은 사용자가 조절하는 모델 추정치이므로 도출된 시간은 개인 계획 참고용이며 보장된 수익이 아닙니다." },
+      { "q": "업데이트 이후 {name}의 소유 조건이 바뀔 수 있나요?", "a": "네. 업데이트로 가격, 수용 인원, 취득 규칙이 조정될 수 있습니다. 사실 캡슐의 확인일이 마지막 점검 시점을 나타내며 방법론 페이지에 정정 제보 안내가 있습니다." },
+      { "q": "왜 이 항목이 커뮤니티 데이터셋에 있나요?", "a": "Rockstar 1차 자료에 이름이 확인된 장소에만 공식 확인 배지가 붙습니다. 이 항목은 플레이어 실측에 기반하므로 게임 내 실측 표기와 직접 출처 링크를 제공합니다." }
+    ]
+  }
+}

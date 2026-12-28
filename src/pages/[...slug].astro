@@ -11,6 +11,7 @@ import GuideView from '../views/GuideView.astro';
 import TrustView from '../views/TrustView.astro';
 import MethodologyView from '../views/MethodologyView.astro';
 import DetailView from '../views/DetailView.astro';
+import CommunityDetailView from '../views/CommunityDetailView.astro';
 
 export function getStaticPaths() {
   // Anti-Thin Content generation gate: Pending / incomplete detail records never emit HTML.
@@ -24,7 +25,7 @@ const r = page.route;
 ---
 {page.kind === 'home' && <HomeView page={page} />}
 {page.kind === 'hub' && <HubView page={page} />}
-{page.kind === 'detail' && <DetailView page={page} />}
+{page.kind === 'detail' && (page.detailCommunity ? <CommunityDetailView page={page} /> : <DetailView page={page} />)}
 {page.kind === 'core' && (
   r.startsWith('tools/') ? <ToolView page={page} /> :
   r.startsWith('pc/') ? <PcView page={page} /> :
