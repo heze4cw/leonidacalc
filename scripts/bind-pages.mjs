@@ -113,9 +113,9 @@ async function main() {
     for (const domain of [DOMAIN, `www.${DOMAIN}`]) {
       try {
         const res = await cf(
-          `/accounts/${ACCOUNT}/pages/projects/${PROJECT}/domains/${encodeURIComponent(domain)}`,
-          'PUT',
-          {}
+          `/accounts/${ACCOUNT}/pages/projects/${PROJECT}/domains`,
+          'POST',
+          { name: domain }
         );
         console.log('Custom domain attached:', res.name || domain);
       } catch (err) {
