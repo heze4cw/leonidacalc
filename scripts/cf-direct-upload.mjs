@@ -1,9 +1,14 @@
 /**
- * Cloudflare Pages Direct Upload (zero dependencies, native fetch/FormData).
+ * Cloudflare Pages Direct Upload (two-phase, zero dependencies).
+ *
+ * Phase 1: upload every asset hash via POST /pages/assets/upload in small batches
+ *          using the short-lived JWT from /upload-token.
+ * Phase 2: create deployment with the manifest (plain string field) plus
+ *          _redirects / _headers as named file parts.
  *
  * Credentials are read ONLY from environment variables and never written to disk:
  *   CLOUDFLARE_EMAIL / CF_EMAIL
- *   CLOUDFLARE_API_KEY / CF_KEY       (Global API Key or scoped API Token via Bearer alternative)
+ *   CLOUDFLARE_API_KEY / CF_KEY
  *   CLOUDFLARE_ACCOUNT_ID / CF_ACCOUNT
  * Optional:
  *   CF_PAGES_PROJECT (default: leonidacalc)
@@ -14,13 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-let createBLAKE3;
-try {
-  ({ createBLAKE3 } = require('hash-wasm')); // npm i --no-save hash-wasm
-} catch {
-  console.error('Missing hash-wasm. Install with: npm i --no-save hash-wasm');
-  process.exit(1);
-}
+const { createBLAKE3 } = require('hash-wasm');
 
 const EMAIL = process.env.CLOUDFLARE_EMAIL || process.env.CF_EMAIL || '';
 const KEY = process.env.CLOUDFLARE_API_KEY || process.env.CF_KEY || '';
@@ -34,7 +33,6 @@ if (!KEY || !ACCOUNT || !fs.existsSync(DIST)) {
   console.error('Missing credentials/account or dist directory.');
   process.exit(1);
 }
-
 const headers = EMAIL
   ? { 'X-Auth-Email': EMAIL, 'X-Auth-Key': KEY }
   : { Authorization: `Bearer ${KEY}` };
@@ -48,13 +46,20 @@ function listFiles(dir, base = dir, out = []) {
   return out;
 }
 
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2', '.woff': 'font/woff',
+};
+
 async function main() {
   let files = listFiles(DIST);
   if (process.env.CF_EXCLUDE_REDIRECTS === '1') files = files.filter((f) => f !== '_redirects');
-  const manifest = {};
-  const form = new FormData();
   const hasher = await createBLAKE3();
-  const uploaded = new Set();
+  const manifest = {};
+  const assetByHash = new Map();
   for (const rel of files) {
     const buf = fs.readFileSync(path.join(DIST, rel));
     const ext = path.extname(rel).replace(/^\./, '');
@@ -62,15 +67,50 @@ async function main() {
     hasher.update(Buffer.from(buf.toString('base64') + ext));
     const assetId = hasher.digest('hex').slice(0, 32);
     manifest[`/${rel}`] = assetId;
-    if (!uploaded.has(assetId)) {
-      uploaded.add(assetId);
-      form.append(assetId, new Blob([buf]), assetId);
+    if (!assetByHash.has(assetId)) {
+      assetByHash.set(assetId, {
+        key: assetId,
+        base64: true,
+        value: buf.toString('base64'),
+        metadata: { contentType: MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream' },
+      });
     }
   }
+  const allAssets = [...assetByHash.values()];
+  console.log(`Manifest: ${files.length} paths, ${allAssets.length} unique assets (${(files.reduce((n, r) => n + fs.statSync(path.join(DIST, r)).size, 0) / 1048576).toFixed(1)} MB)`);
+
+  // Phase 1: upload asset hashes in small batches using short-lived JWT
+  const tokenRes = await fetch(`${API}/accounts/${ACCOUNT}/pages/projects/${PROJECT}/upload-token`, { headers });
+  const tokenJson = await tokenRes.json();
+  if (!tokenRes.ok || !tokenJson.success) throw new Error(`upload-token failed: ${JSON.stringify(tokenJson.errors || tokenJson)}`);
+  const jwt = tokenJson.result.jwt;
+  const authJwt = { Authorization: `Bearer ${jwt}` };
+
+  const BATCH = 20;
+  let uploaded = 0;
+  for (let i = 0; i < allAssets.length; i += BATCH) {
+    const chunk = allAssets.slice(i, i + BATCH);
+    const res = await fetch(`${API}/pages/assets/upload`, {
+      method: 'POST',
+      headers: { ...authJwt, 'Content-Type': 'application/json' },
+      body: JSON.stringify(chunk),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.success === false) throw new Error(`asset upload failed at batch ${i}: ${JSON.stringify(json.errors || json)}`);
+    const bad = json.result?.unsuccessful_keys || [];
+    if (bad.length) throw new Error(`asset upload rejected keys: ${bad.join(', ')}`);
+    uploaded += json.result?.successful_key_count || chunk.length;
+  }
+  console.log(`Assets uploaded: ${uploaded}/${allAssets.length}`);
+
+  // Phase 2: create deployment with manifest string + config file parts
+  const form = new FormData();
   form.append('manifest', JSON.stringify(manifest));
   form.append('branch', BRANCH);
-
-  console.log(`Uploading ${files.length} files (${(files.reduce((n, r) => n + fs.statSync(path.join(DIST, r)).size, 0) / 1048576).toFixed(1)} MB) to ${PROJECT}...`);
+  for (const cfg of ['_redirects', '_headers', '_routes.json']) {
+    const p = path.join(DIST, cfg);
+    if (fs.existsSync(p)) form.append(cfg, new Blob([fs.readFileSync(p)]), cfg);
+  }
   const res = await fetch(`${API}/accounts/${ACCOUNT}/pages/projects/${PROJECT}/deployments`, {
     method: 'POST',
     headers,
@@ -85,7 +125,6 @@ async function main() {
   console.log('DEPLOY ID:', d.id);
   console.log('URL:', d.url);
   console.log('ENVIRONMENT:', d.environment || 'production');
-  console.log('STATUS:', d.status);
 }
 
 main().catch((err) => {

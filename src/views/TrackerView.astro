@@ -4,6 +4,7 @@ import FactCapsule from '../components/FactCapsule.astro';
 import ProgressBar from '../components/ProgressBar.astro';
 import ShareExport from '../components/ShareExport.astro';
 import AdSlot from '../components/AdSlot.astro';
+import SourceLink from '../components/SourceLink.astro';
 import { UI } from '../i18n/ui';
 import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
@@ -22,12 +23,19 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
 const level: VerificationLevel = 'Community Verified';
 const badge = (lv: VerificationLevel = level) => levelLabel(lv, page.locale);
 const badgeClass = (lv: VerificationLevel = level) => LEVEL_BADGE[lv];
+const sourceUrls = [...new Set([
+  ...collectibles, ...chapters, ...trophies, ...moneyMethods, ...properties, ...mapPins,
+].map((x) => (x as { source_url?: string }).source_url).filter(Boolean))] as string[];
 ---
 <BaseLayout page={page}>
   <div class="space-y-4">
     <div>
       <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
       <p class="mt-2 text-sm leading-relaxed text-[#CBD5E1]">{S.communityDataNote} {S.ingameRatings}</p>
+      <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="text-[11px] text-[#94A3B8]">{S.dataAttribution}</span>
+        {sourceUrls.map((u) => <SourceLink url={u} />)}
+      </div>
     </div>
 
     <ProgressBar locale={page.locale} storageKey={`leonida-${route}`} />

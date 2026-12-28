@@ -12,7 +12,7 @@ export interface GearItem {
   query: string;
 }
 
-export type GearScenario = 'tools' | 'pc' | 'trackers' | 'database' | 'guides';
+export type GearScenario = 'tools' | 'loadout' | 'pc' | 'trackers' | 'database' | 'guides';
 
 export const GEAR: Record<GearScenario, GearItem[]> = {
   tools: [
@@ -22,6 +22,14 @@ export const GEAR: Record<GearScenario, GearItem[]> = {
     { title: 'Rechargeable Controller Battery Pack', specKey: 'battery', query: 'rechargeable controller battery pack' },
     { title: 'Ergonomic Wireless Controller', specKey: 'controller', query: 'ergonomic wireless gaming controller' },
     { title: 'Desk Cable Management Kit', specKey: 'cable', query: 'desk cable management tray kit' },
+  ],
+  loadout: [
+    { title: 'Wireless Gaming Mouse', specKey: 'mouse', query: 'wireless gaming mouse' },
+    { title: 'Compact Mechanical Keyboard', specKey: 'keyboard', query: 'compact mechanical gaming keyboard' },
+    { title: 'Wireless Gaming Headset', specKey: 'headset', query: 'wireless gaming headset low latency' },
+    { title: '27 Inch 1440p 165Hz Monitor', specKey: 'monitor', query: '27 inch 1440p 165Hz gaming monitor' },
+    { title: 'Large Gaming Desk Mat', specKey: 'deskmat', query: 'large gaming desk mat mousepad' },
+    { title: 'Ergonomic Wireless Controller', specKey: 'controller', query: 'ergonomic wireless gaming controller' },
   ],
   pc: [
     { title: 'RTX 5070 Ti Graphics Card', specKey: 'gpu', query: 'RTX 5070 Ti graphics card' },
@@ -267,6 +275,7 @@ export function gearSpec(locale: Locale, key: string): string {
 }
 
 export function scenarioForRoute(route: string): GearScenario {
+  if (route === 'tools/loadout-calculator') return 'loadout';
   if (route.startsWith('pc')) return 'pc';
   if (route.startsWith('trackers')) return 'trackers';
   if (route.startsWith('database')) return 'database';

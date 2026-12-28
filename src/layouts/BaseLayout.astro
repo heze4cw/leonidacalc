@@ -5,12 +5,13 @@ import Footer from '../components/Footer.astro';
 import BottomNav from '../components/BottomNav.astro';
 import AffiliateGearGrid from '../components/AffiliateGearGrid.astro';
 import { LOCALE_JSON } from '../lib/locale-json';
-import { hubEditorial, verificationSummary } from '../lib/fresh-copy';
+import { hubEditorial } from '../lib/fresh-copy';
 import { STRINGS } from '../lib/strings';
 import { LOCALE_META, hreflangList, localizedPath, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import type { PageDef } from '../lib/routes';
 import { PAGE_NAMES } from '../i18n/pages';
+import { community } from '../lib/data';
 import manifest from '../data/route-manifest.json';
 
 interface Props {
@@ -30,7 +31,10 @@ const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? [...jsonLd] : [jsonLd]) : [];
 const CHANNELS = ['tools', 'pc', 'trackers', 'database', 'guides'] as const;
 const channel = page.kind === 'core' ? CHANNELS.find((c) => page.route.startsWith(`${c}/`)) : undefined;
-const channelHub = channel ? hubEditorial(page.locale, channel) : null;
+const isToolPage = page.kind === 'core' && page.route.startsWith('tools/');
+// Hub pages render their own channel note and FAQ in HubView;
+// tool pages render their own tool-specific FAQ/HowTo in ToolShell.
+const channelHub = page.kind === 'core' && !isToolPage && channel ? hubEditorial(page.locale, channel) : null;
 if (channelHub) {
   schemas.push({
     '@context': 'https://schema.org',
@@ -50,6 +54,44 @@ const websiteSchema = {
   inLanguage: meta.htmlLang,
   description: t.siteDesc,
 };
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: page.route === ''
+    ? [{ '@type': 'ListItem', position: 1, name: 'LeonidaCalc', item: `${SITE_URL}${localizedPath('', page.locale)}` }]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'LeonidaCalc', item: `${SITE_URL}${localizedPath('', page.locale)}` },
+        { '@type': 'ListItem', position: 2, name: page.h1, item: page.canonical },
+      ],
+};
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'LeonidaCalc',
+  url: SITE_URL,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: meta.htmlLang,
+  description: t.siteDesc,
+  isAccessibleForFree: true,
+};
+const s = STRINGS[page.locale];
+const isToolOrGuide = page.kind === 'core' && !isToolPage && (page.route.startsWith('tools/') || page.route.startsWith('guides/'));
+const howToSchema = isToolOrGuide ? {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: page.h1,
+  description: page.description,
+  step: [s.howToStep1, s.howToStep2, s.howToStep3].map((text, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: text,
+    text,
+  })),
+} : null;
+schemas.push(websiteSchema, softwareSchema);
+if (!schemas.some((x) => x['@type'] === 'BreadcrumbList')) schemas.push(breadcrumbSchema);
+if (howToSchema) schemas.push(howToSchema);
 ---
 <!doctype html>
 <html lang={meta.htmlLang} dir={meta.dir} data-saved-label={t.saved} data-copied-label={t.copied} data-imported-label={t.importCode}>
@@ -87,16 +129,35 @@ const websiteSchema = {
     <Header locale={page.locale} route={page.route} />
     <main id="main" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pt-2 md:pt-6">
       <slot />
+      {page.kind === 'core' && !isToolPage && (
+        <section class="vc-card p-4 mt-6" aria-label={L.hubQuickLabel}>
+          <h2 class="text-sm font-bold text-[#00F0FF]">{L.hubQuickLabel}</h2>
+          <ol class="mt-2 grid grid-cols-1 md:grid-cols-3 gap-2 text-xs text-[#CBD5E1]">
+            {[s.howToStep1, s.howToStep2, s.howToStep3].map((step, i) => (
+              <li class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-2.5">
+                <span class="font-bold text-[#FF2A85] num">0{i + 1}</span> {step}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {channelHub && (
         <>
           <article class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubAnalysisTitle}>
-            <h2 class="text-sm font-bold text-[#00F0FF]">{L.hubAnalysisTitle}</h2>
-            {channelHub.sections.map((s, i) => (
+            {channelHub.sections.map((sec: { h: string; p: string }) => (
               <section class="space-y-1">
-                <h3 class="text-sm font-bold text-[#E5EEF7]"><span class="text-[#FF2A85] num">0{i + 1}</span> {s.h}</h3>
-                <p class="text-xs leading-relaxed text-[#94A3B8]">{s.p}</p>
+                <h2 class="text-sm font-bold text-[#00F0FF]">{sec.h}</h2>
+                <p class="text-xs leading-relaxed text-[#CBD5E1]">{sec.p}</p>
               </section>
             ))}
+            <p class="text-[11px] text-[#94A3B8]">
+              {STRINGS[page.locale].dataAttribution}: <span class="num">{community.vehicles.length} · {community.weapons.length} · {community.cheats.length} · {community.heists.length} · {community.collectibles.length}</span>
+              {' · '}{STRINGS[page.locale].pendingNote}
+            </p>
+            <p class="text-[11px] text-[#64748B]">
+              <a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{STRINGS[page.locale].methodologyLink}</a>
+              {' · '}{t.lastVerified}: {LAST_VERIFIED} · {VERIFIED_PATCH}
+            </p>
           </article>
           <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.hubFaqTitle}>
             <h2 class="text-sm font-bold text-[#00F0FF]">{L.hubFaqTitle}</h2>
@@ -110,16 +171,17 @@ const websiteSchema = {
         </>
       )}
       <AffiliateGearGrid locale={page.locale} route={page.route} />
-      <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.editorialDepth.title}>
-        <h2 class="text-sm font-bold text-[#00F0FF]">{L.editorialDepth.title}</h2>
-        <p class="text-xs leading-relaxed text-[#94A3B8]">{verificationSummary(page.locale)}</p>
-        <p class="text-xs leading-relaxed text-[#94A3B8]">{STRINGS[page.locale].communityDataNote}</p>
-      </section>
+      {!channelHub && (
+        <p class="mt-4 text-[11px] leading-relaxed text-[#64748B]">
+          {s.communityDataNote}
+          {' '}<a href={localizedPath('methodology', page.locale)} class="text-[#00F0FF] hover:underline">{s.methodologyLink}</a>
+          {' · '}{t.lastVerified}: {LAST_VERIFIED} · {VERIFIED_PATCH}
+        </p>
+      )}
     </main>
-    <!-- Ad container: static flow between main content and footer, no overlap, full-width prominent -->
-    <section id="leonida-ad-slot" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pb-6" aria-label={t.adLabel}>
+    <!-- Ad container: static flow between main content and footer; collapsed until the partner script actually renders an ad -->
+    <section id="leonida-ad-slot" class="mx-auto w-full max-w-[1380px] px-4 md:px-6 pb-6 hidden" aria-label={t.adLabel}>
       <div class="vc-card p-3 md:p-4">
-        <div class="mb-2 text-[10px] uppercase tracking-wider text-[#64748B]">{t.adLabel}</div>
         <script is:inline async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/3eb508e83b0862e19c2550d1e88c6282"></script>
         <div id="container-3eb508e83b0862e19c2550d1e88c6282"></div>
       </div>
@@ -128,13 +190,25 @@ const websiteSchema = {
           var slot = document.getElementById('leonida-ad-slot');
           var box = document.getElementById('container-3eb508e83b0862e19c2550d1e88c6282');
           if (!slot || !box) return;
+          var show = function () {
+            if (box.children.length > 0 || box.getBoundingClientRect().height > 0) {
+              slot.classList.remove('hidden');
+              return true;
+            }
+            return false;
+          };
+          if (show()) return;
+          if (window.MutationObserver) {
+            var mo = new MutationObserver(function () { if (show()) mo.disconnect(); });
+            mo.observe(box, { childList: true, subtree: true });
+          }
           var tries = 0;
           var check = function () {
-            if (box.children.length > 0 || box.getBoundingClientRect().height > 0) return;
-            if (++tries < 14) { setTimeout(check, 500); return; }
+            if (show()) return;
+            if (++tries < 10) { setTimeout(check, 400); return; }
             slot.style.display = 'none';
           };
-          setTimeout(check, 500);
+          setTimeout(check, 400);
         })();
       </script>
     </section>

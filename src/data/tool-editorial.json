@@ -1,0 +1,1674 @@
+{
+  "en": {
+    "tools/session-route-planner": {
+      "lead": "Plan a collectible or cash route and estimate stops, earnings and hourly rate for a session.",
+      "formula": "Active minutes = Session minutes × (1 − Travel buffer%); Stops = max(1, floor(Active ÷ 12)); Route cash = Stops × Stop value; Rate = Route cash ÷ Session minutes × 60.",
+      "assumptions": "Stop value, travel buffer and 12-minute stop interval are editable Model Estimate defaults. Real collectible totals come from In-Game Tested community data; no official spawn-timer table exists.",
+      "examples": [
+        {
+          "title": "60 min · Cash stops · 15% buffer",
+          "result": "4 stops · $20,000 · $20,000/h"
+        },
+        {
+          "title": "120 min · Shipwrecks · 10% buffer",
+          "result": "9 stops · $54,000 · $27,000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How are stops and route cash estimated?",
+          "a": "Travel buffer is removed from your session length, then each 12 active minutes equals one stop multiplied by the selected stop-value preset."
+        },
+        {
+          "q": "Are stop values verified in-game payouts?",
+          "a": "No. They are editable Model Estimate planning values; cross-check actual bank and shop payouts in the database."
+        },
+        {
+          "q": "Can I change the route loop?",
+          "a": "The displayed Vice City → Leonida Keys → Grassrivers loop is an example; adjust the minutes, route type and buffer to match your own route."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Track discovered pins across Leonida and export or share your progress locally in the browser.",
+      "formula": "Found count = number of checked pins stored in localStorage; layers filter pins by type. Schematic SVG map, not an in-game GPS.",
+      "assumptions": "Official region names are Official Confirmed from Rockstar; pin positions and categories are Community Verified reference markers. Progress never leaves your device unless you copy a share code or export JSON.",
+      "examples": [
+        {
+          "title": "Region layer · Vice City / Leonida Keys / Grassrivers",
+          "result": "Official region names + community reference pins"
+        },
+        {
+          "title": "Share code / JSON export",
+          "result": "Local backup and cross-device transfer"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this map an official in-game GPS map?",
+          "a": "No. It is a schematic fan-made SVG reference with official Leonida region names and community-verified location markers."
+        },
+        {
+          "q": "Where is my pin progress stored?",
+          "a": "Only in your browser localStorage. Use Share or Export JSON to back it up or move it to another device."
+        },
+        {
+          "q": "Can I filter by marker category?",
+          "a": "Yes. Use the layer selector to show all pins or a single category such as region or landmark."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Look up 61 community-verified D-pad cheat sequences for PS5 and Xbox Series X|S with unlock conditions.",
+      "formula": "No formula: each row lists the exact D-pad input sequence, its in-game effect and unlock condition, labeled Community Verified with source link.",
+      "assumptions": "Codes are compiled from public GTA VI community databases and in-game testing, reviewed 2026-12-28. Rockstar does not publish a cheat-code JSON. Enabling cheats disables saving, trophies and achievements for that session.",
+      "examples": [
+        {
+          "title": "$250,000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Finish the story to unlock · Community Verified"
+        },
+        {
+          "title": "61 codes · filter by category + pin favorites",
+          "result": "Saved locally in your browser"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Will using these codes disable trophies?",
+          "a": "Yes. Enabling a cheat disables saving, trophies and achievements for the rest of that session. Save a separate manual file first."
+        },
+        {
+          "q": "Are these codes published by Rockstar?",
+          "a": "No. Rockstar does not publish a cheat-code list; these 61 sequences are Community Verified and each card links to its source."
+        },
+        {
+          "q": "Do favorites leave my browser?",
+          "a": "No. Pinned favorites are stored in localStorage on your device only."
+        }
+      ]
+    },
+    "tools/money-per-hour": {
+      "lead": "Calculate how many hours and days it takes to reach a target cash amount from your current balance and hourly rate.",
+      "formula": "Hours = max(0, Target − Cash) ÷ Hourly rate; Days = Hours ÷ Play hours per day; Sessions = ceil(Hours ÷ 1.5).",
+      "assumptions": "Target, current cash, hourly rate and daily play time are editable Model Estimate inputs. No official Rockstar payout schedule is implied; compare real In-Game Tested bank payouts in the database.",
+      "examples": [
+        {
+          "title": "Target $250,000 · Cash $50,000 · Rate $25,000/h",
+          "result": "8.0 h · 4.0 days · 6 sessions"
+        },
+        {
+          "title": "Target $1,000,000 · Cash $50,000 · Rate $25,000/h",
+          "result": "38.0 h · 19.0 days · 26 sessions"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is Money Per Hour calculated?",
+          "a": "It divides the remaining cash gap (target minus current cash) by your editable hourly rate, then converts hours into days using your play hours per day and into sessions at 1.5 hours each."
+        },
+        {
+          "q": "Is the $25,000/hour default an official GTA VI income figure?",
+          "a": "No. It is an editable Model Estimate starting point. Verified in-game vault and shop payouts are listed separately in the database with In-Game Tested labels and source links."
+        },
+        {
+          "q": "Can I model a bank vault grind instead of a flat hourly rate?",
+          "a": "Yes. Enter the payout range from the Bank Vault & Shop Payouts table, subtract setup or travel time, and use the resulting hourly figure as the rate input."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Split a heist or vault payout across 1–4 players after setup costs and the host cut.",
+      "formula": "Net = Payout − Setup; Host cut = Net × Host%; Player share = (Net − Host cut) ÷ Crew size.",
+      "assumptions": "Payout, setup cost and host percentage are editable Model Estimate inputs. Real vault payout ranges come from In-Game Tested community data; crew split rules are not published by Rockstar.",
+      "examples": [
+        {
+          "title": "$1,000,000 payout · $15,000 setup · 25% host · 2 crew",
+          "result": "$369,375 per player"
+        },
+        {
+          "title": "$205,000 payout · $5,000 setup · 0% host · 4 crew",
+          "result": "$50,000 per player"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is the per-player share calculated?",
+          "a": "Setup cost is subtracted from the gross payout first, then the host percentage is taken from the net amount, and the remainder is divided evenly by the crew size."
+        },
+        {
+          "q": "Are the payout and host cut official Rockstar values?",
+          "a": "No. Payout ranges are In-Game Tested community figures; setup cost and host cut are editable Model Estimate parameters. Replace them with your observed run values."
+        },
+        {
+          "q": "Does the report card include my inputs?",
+          "a": "Yes. The report line shows gross payout, crew size, host amount and per-player share so you can copy it into a party chat or note."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Calculate total weapon and attachment cost plus an estimated DPS for your GTA VI loadout.",
+      "formula": "Total cost = base weapon + secondary + Σ attachment prices; DPS = damage rating × 10 × (RPM ÷ 60) × Π(attachment DPS modifiers).",
+      "assumptions": "Base weapon prices and 0–10 damage ratings are In-Game Tested (linked to source). Fire rate, attachment prices and attachment DPS modifiers are editable Model Estimate assumptions, because Rockstar does not publish fire-rate or attachment multiplier tables. Reload time, headshots and range falloff are not included.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Suppressor + Extended Mag (600 RPM)",
+          "result": "$29,525 · 584 DPS · 1.2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Heavy Barrel + AP Ammo (90 RPM)",
+          "result": "$28,850 · 145 DPS · 1.2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "How is DPS calculated in this tool?",
+          "a": "Damage rating from the in-game menu (0–10) is scaled by 10, multiplied by the editable fire rate divided by 60, then multiplied by the selected attachment modifiers. Reload downtime is excluded."
+        },
+        {
+          "q": "Are attachment prices official GTA VI prices?",
+          "a": "No. Base weapon prices are In-Game Tested community data; attachment prices, RPM and attachment modifiers are editable Model Estimate inputs shown with their verification level."
+        },
+        {
+          "q": "Why does the calculator start with a sample loadout?",
+          "a": "So the result panel shows a real non-zero example immediately. Press Load Example or Reset to restore the ADB FRA + Suppressor + Extended Mag preset."
+        },
+        {
+          "q": "Does this include headshot or range multipliers?",
+          "a": "No. Headshot, range falloff and reload time are excluded because Rockstar does not publish those coefficients; adjust the RPM and damage inputs to model your own observed results."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Estimate the total cost and performance gain of tuning a vehicle before spending in-game cash.",
+      "formula": "Total tuning cost = Σ selected part level prices; Performance gain = Σ selected level gains; Hours = Total ÷ Hourly rate.",
+      "assumptions": "Vehicle list uses In-Game Tested catalog entries; part prices, performance gains and hourly rate are editable Model Estimate parameters. Rockstar does not publish a tuning cost table.",
+      "examples": [
+        {
+          "title": "Engine LV 3 + Brakes LV 2 + Suspension LV 1",
+          "result": "$62,000 · +18.8% · 2.5 h"
+        },
+        {
+          "title": "Visual LV 2 + Armor LV 1",
+          "result": "$29,000 · +1.2% · 1.2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Where do the tuning prices come from?",
+          "a": "They are Model Estimate defaults for budgeting only. Rockstar does not publish official tuning prices, so use the level selectors to match what you observe in the in-game mod shop."
+        },
+        {
+          "q": "What does performance gain measure?",
+          "a": "It is a relative planning index summed from the selected upgrade levels, not a verified in-game acceleration or top-speed increase."
+        },
+        {
+          "q": "Does the vehicle choice affect the tuning cost?",
+          "a": "The vehicle field selects the catalog entry for reference; the cost and gain come from the chosen tuning levels, which you can adjust independently."
+        }
+      ]
+    }
+  },
+  "de": {
+    "tools/session-route-planner": {
+      "lead": "Plane eine Sammel- oder Geldroute und schätze Haltepunkte, Erlös und Stundenrate einer Sitzung.",
+      "formula": "Aktive Minuten = Sitzungsminuten × (1 − Fahrtpuffer%); Halte = max(1, abrunden(Aktive ÷ 12)); Routengeld = Halte × Haltewert; Rate = Routengeld ÷ Minuten × 60.",
+      "assumptions": "Haltewert, Fahrtpuffer und 12-Minuten-Abstand sind editierbare Modellschätzungen. Echte Sammelmengen stammen aus Im Spiel getesteten Community-Daten; eine offizielle Spawn-Tabelle gibt es nicht.",
+      "examples": [
+        {
+          "title": "60 Min · Geldhalte · 15 % Puffer",
+          "result": "4 Stopps · 20.000 $ · 20.000 $/h"
+        },
+        {
+          "title": "120 Min · Schiffswracks · 10 % Puffer",
+          "result": "9 Stopps · 54.000 $ · 27.000 $/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie werden Halte und Routengeld geschätzt?",
+          "a": "Der Fahrtpuffer wird von der Sitzungszeit abgezogen; je 12 aktive Minuten entspricht einem Halt multipliziert mit dem gewählten Haltewert."
+        },
+        {
+          "q": "Sind Haltewerte verifizierte Auszahlungen?",
+          "a": "Nein. Es sind editierbare Modellschätzungen; prüfen Sie echte Ausbeuten in der Datenbank."
+        },
+        {
+          "q": "Kann ich die Route anpassen?",
+          "a": "Ja. Die angezeigte Route Vice City → Leonida Keys → Grassrivers ist ein Beispiel; passen Sie Minuten, Typ und Puffer an."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Verfolge entdeckte Marker in Leonida und exportiere oder teile den Fortschritt lokal im Browser.",
+      "formula": "Gefundene Marker = Anzahl abgehakter Punkte in localStorage; Ebenen filtern nach Markertyp. Schematische SVG-Karte, kein Spiel-GPS.",
+      "assumptions": "Offizielle Regionsnamen sind offiziell bestätigt; Positionen und Kategorien der Marker sind Community-verifiziert. Der Fortschritt verlässt das Gerät nur bei aktivem Teilen oder Export.",
+      "examples": [
+        {
+          "title": "Regionsebene · Vice City / Leonida Keys / Grassrivers",
+          "result": "Offizielle Regionsnamen + Community-Marker"
+        },
+        {
+          "title": "Freigabecode / JSON-Export",
+          "result": "Lokale Sicherung und Gerätewechsel"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist das eine offizielle Spielkarte?",
+          "a": "Nein. Es ist eine schematische Fan-SVG mit offiziellen Regionsnamen und Community-verifizierten Markern."
+        },
+        {
+          "q": "Wo wird mein Fortschritt gespeichert?",
+          "a": "Nur im lokalen localStorage. Nutzen Sie Teilen oder JSON-Export für eine Sicherung."
+        },
+        {
+          "q": "Kann ich nach Kategorie filtern?",
+          "a": "Ja. Über die Ebenenauswahl lassen sich alle Marker oder einzelne Typen anzeigen."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Schlage 61 community-verifizierte Steuerkreuz-Codes für PS5 und Xbox Series X|S mit Freischaltbedingungen nach.",
+      "formula": "Keine Formel: jede Zeile listet die exakte Steuerkreuz-Folge, Wirkung und Freischaltbedingung, gekennzeichnet als Community-verifiziert mit Quellenlink.",
+      "assumptions": "Codes stammen aus öffentlichen GTA-6-Community-Datenbanken und Spielertests, geprüft am 2026-12-28. Rockstar veröffentlicht keine Code-Liste. Ein Cheat deaktiviert Speichern, Trophäen und Erfolge der Sitzung.",
+      "examples": [
+        {
+          "title": "250.000 $ · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Story beenden zum Freischalten · Community-verifiziert"
+        },
+        {
+          "title": "61 Codes · Kategoriefilter + Favoriten",
+          "result": "Lokal im Browser gespeichert"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Deaktivieren Codes Trophäen?",
+          "a": "Ja. Ein Cheat deaktiviert Speichern, Trophäen und Erfolge für den Rest der Sitzung. Legen Sie vorher einen manuellen Speicherstand an."
+        },
+        {
+          "q": "Sind die Codes von Rockstar veröffentlicht?",
+          "a": "Nein. Rockstar veröffentlicht keine Liste; diese 61 Folgen sind Community-verifiziert und verlinken die Quelle."
+        },
+        {
+          "q": "Bleiben Favoriten auf meinem Gerät?",
+          "a": "Ja. Angeheftete Favoriten werden nur im localStorage gespeichert."
+        }
+      ]
+    },
+    "tools/money-per-hour": {
+      "lead": "Berechne, wie viele Stunden und Tage du bis zu einem Zielbetrag brauchst – aus aktuellem Guthaben und Stundenrate.",
+      "formula": "Stunden = max(0, Ziel − Guthaben) ÷ Stundenrate; Tage = Stunden ÷ Spielstunden pro Tag; Sitzungen = aufrunden(Stunden ÷ 1,5).",
+      "assumptions": "Ziel, Guthaben, Stundenrate und tägliche Spielzeit sind editierbare Modellschätzungen. Es wird keine offizielle Rockstar-Auszahlungstabelle behauptet; vergleiche geprüfte Bankausbeuten in der Datenbank.",
+      "examples": [
+        {
+          "title": "Ziel 250.000 $ · Guthaben 50.000 $ · Rate 25.000 $/h",
+          "result": "8,0 h · 4,0 Tage · 6 Sitzungen"
+        },
+        {
+          "title": "Ziel 1.000.000 $ · Guthaben 50.000 $ · Rate 25.000 $/h",
+          "result": "38,0 h · 19,0 Tage · 26 Sitzungen"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie wird Geld pro Stunde berechnet?",
+          "a": "Die fehlende Differenz (Ziel minus Guthaben) wird durch die editierbare Stundenrate geteilt, dann in Tage und Sitzungen à 1,5 Stunden umgerechnet."
+        },
+        {
+          "q": "Ist die Standardrate von 25.000 $/h ein offizieller Wert?",
+          "a": "Nein. Sie ist eine editierbare Modellschätzung. Geprüfte Spielausbeuten stehen getrennt mit Im Spiel getestet und Quellenlink in der Datenbank."
+        },
+        {
+          "q": "Kann ich einen Bank-Tresor-Lauf modellieren?",
+          "a": "Ja. Übernimm die Ausbeutenspanne aus der Tresortabelle, ziehe Rüst- und Fahrtzeit ab und nutze das Ergebnis als Stundenrate."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Teile eine Heist- oder Tresorausbeute auf 1–4 Spieler auf – nach Vorbereitungskosten und Gasgeber-Anteil.",
+      "formula": "Netto = Ausbeute − Kosten; Gasgeber = Netto × Anteil%; Spieleranteil = (Netto − Gasgeber) ÷ Teamgröße.",
+      "assumptions": "Ausbeute, Vorbereitungskosten und Gasgeber-Anteil sind editierbare Modellschätzungen. Echte Tresorspannen stammen aus Community-Tests; Rockstar veröffentlicht keine Aufteilungsregeln.",
+      "examples": [
+        {
+          "title": "1.000.000 $ · 15.000 $ Kosten · 25 % Gasgeber · 2 Spieler",
+          "result": "369.375 $ pro Spieler"
+        },
+        {
+          "title": "205.000 $ · 5.000 $ Kosten · 0 % Gasgeber · 4 Spieler",
+          "result": "50.000 $ pro Spieler"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie wird der Spieleranteil berechnet?",
+          "a": "Zuerst werden die Vorbereitungskosten abgezogen, dann der Gasgeber-Anteil vom Nettobetrag, und der Rest wird gleichmäßig durch die Teamgröße geteilt."
+        },
+        {
+          "q": "Sind Ausbeute und Gasgeber-Anteil offiziell?",
+          "a": "Nein. Ausbeutenspannen sind im Spiel getestete Community-Werte; Kosten und Anteil sind editierbare Modellschätzungen."
+        },
+        {
+          "q": "Enthält der Bericht meine Eingaben?",
+          "a": "Ja. Die Berichtszeile zeigt Bruttoausbeute, Teamgröße, Gasgeberbetrag und Spieleranteil zum Kopieren."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Berechne Gesamtkosten und geschätzten DPS für deine Waffen- und Aufsatzkombination.",
+      "formula": "Gesamt = Hauptwaffe + Nebenwaffe + Σ Aufsatzpreise; DPS = Schadenswert × 10 × (RPM ÷ 60) × Π(Aufsatz-Modifikatoren).",
+      "assumptions": "Waffenpreise und 0–10-Schadenswerte sind Im Spiel getestet und verlinkt. Feuerrate, Aufsatzpreise und DPS-Modifikatoren sind editierbare Modellschätzungen, da Rockstar keine solchen Tabellen veröffentlicht. Nachladezeit, Kopfschuss und Reichweite sind nicht enthalten.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Schalldämpfer + Erweitertes Magazin (600 RPM)",
+          "result": "29.525 $ · 584 DPS · 1,2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Schwerer Lauf + Panzerbrechende Munition (90 RPM)",
+          "result": "28.850 $ · 145 DPS · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Wie wird DPS in diesem Rechner berechnet?",
+          "a": "Der Menü-Schadenswert (0–10) wird mit 10 multipliziert, mit der editierbaren Feuerrate geteilt durch 60 und mit den Aufsatz-Modifikatoren verknüpft. Nachladezeit ist ausgeschlossen."
+        },
+        {
+          "q": "Sind Aufsatzpreise offizielle GTA-6-Preise?",
+          "a": "Nein. Basiswaffenpreise stammen aus Im Spiel getesteten Community-Daten; Aufsatzpreise, RPM und Modifikatoren sind editierbare Modellschätzungen mit Kennzeichnung."
+        },
+        {
+          "q": "Warum startet der Rechner mit einem Beispiel?",
+          "a": "Damit sofort ein nicht-null Ergebnis sichtbar ist. Mit Beispiel laden oder Zurücksetzen stellst du die ADB-FRA-Vorgabe wieder her."
+        },
+        {
+          "q": "Sind Kopfschuss- oder Reichweitenmultiplikatoren enthalten?",
+          "a": "Nein, da Rockstar keine solchen Koeffizienten veröffentlicht. Passe Feuerrate und Schadenswert an deine Beobachtungen an."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Schätze Kosten und Leistungszuwachs eines Fahrzeug-Tunings vor dem Kauf im Spiel.",
+      "formula": "Gesamt = Σ Preise der gewählten Stufen; Zuwachs = Σ Stufenwerte; Stunden = Gesamt ÷ Stundenrate.",
+      "assumptions": "Fahrzeugliste basiert auf im Spiel getesteten Einträgen; Teilepreise, Zuwachs und Stundenrate sind editierbare Modellschätzungen. Rockstar veröffentlicht keine Tuning-Preistabelle.",
+      "examples": [
+        {
+          "title": "Motor LV 3 + Bremsen LV 2 + Federung LV 1",
+          "result": "62.000 $ · +18,8 % · 2,5 h"
+        },
+        {
+          "title": "Optik LV 2 + Panzerung LV 1",
+          "result": "29.000 $ · +1,2 % · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Woher stammen die Tuning-Preise?",
+          "a": "Sie sind Modellschätzungen zur Budgetplanung. Rockstar veröffentlicht keine offiziellen Tuning-Preise; passe die Stufen an deine Beobachtungen im Werkstattmenü an."
+        },
+        {
+          "q": "Was bedeutet Leistungszuwachs?",
+          "a": "Ein relativer Planungsindex aus den gewählten Stufen, kein verifizierter Beschleunigungs- oder Höchstgeschwindigkeitsgewinn."
+        },
+        {
+          "q": "Beeinflusst die Fahrzeugwahl die Kosten?",
+          "a": "Die Fahrzeugauswahl dient als Referenz; Kosten und Zuwachs ergeben sich aus den gewählten Tuning-Stufen."
+        }
+      ]
+    }
+  },
+  "fr": {
+    "tools/session-route-planner": {
+      "lead": "Planifiez un parcours de collectibles ou d’argent et estimez arrêts, gains et taux horaire.",
+      "formula": "Minutes actives = Minutes × (1 − Marge déplacement%); Arrêts = max(1, arrondi inférieur(Actives ÷ 12)); Gains = Arrêts × Valeur arrêt; Taux = Gains ÷ Minutes × 60.",
+      "assumptions": "Valeur d’arrêt, marge et intervalle de 12 minutes sont des estimations de modèle modifiables. Les totaux réels viennent de données Testé en jeu ; aucune table officielle d’apparition n’existe.",
+      "examples": [
+        {
+          "title": "60 min · Arrêts cash · 15 % marge",
+          "result": "4 arrêts · 20 000 $ · 20 000 $/h"
+        },
+        {
+          "title": "120 min · Épaves · 10 % marge",
+          "result": "9 arrêts · 54 000 $ · 27 000 $/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment les arrêts et gains sont-ils estimés ?",
+          "a": "La marge de déplacement est retirée, puis chaque tranche de 12 minutes actives compte pour un arrêt multiplié par la valeur choisie."
+        },
+        {
+          "q": "Les valeurs d’arrêt sont-elles vérifiées ?",
+          "a": "Non. Ce sont des estimations modifiables ; recoupez les butins réels dans la base."
+        },
+        {
+          "q": "Puis-je modifier la boucle ?",
+          "a": "Oui. Vice City → Leonida Keys → Grassrivers est un exemple ; ajustez minutes, type et marge."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Suivez les repères découverts à Leonida et exportez ou partagez votre progression localement.",
+      "formula": "Repères trouvés = nombre de points cochés dans localStorage ; les calques filtrent par type. Carte SVG schématique, pas un GPS du jeu.",
+      "assumptions": "Noms de régions officiels Confirmé officiellement ; positions et catégories Vérifié par la communauté. La progression ne quitte l’appareil qu’en cas de partage ou export volontaire.",
+      "examples": [
+        {
+          "title": "Calque régions · Vice City / Leonida Keys / Grassrivers",
+          "result": "Noms officiels + repères communautaires"
+        },
+        {
+          "title": "Code de partage / export JSON",
+          "result": "Sauvegarde locale et transfert"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Est-ce une carte officielle du jeu ?",
+          "a": "Non. C’est une SVG schématique de fans avec noms officiels et repères vérifiés par la communauté."
+        },
+        {
+          "q": "Où est stockée ma progression ?",
+          "a": "Uniquement dans le localStorage du navigateur. Utilisez Partager ou Exporter JSON."
+        },
+        {
+          "q": "Puis-je filtrer par catégorie ?",
+          "a": "Oui via le sélecteur de calques."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Consultez 61 séquences vérifiées par la communauté pour PS5 et Xbox Series X|S avec conditions de déblocage.",
+      "formula": "Aucune formule : chaque ligne donne la séquence exacte, son effet et sa condition, étiquetée Vérifié par la communauté avec source cliquable.",
+      "assumptions": "Codes compilés depuis des bases communautaires publiques et tests en jeu, vérifiés le 2026-12-28. Rockstar ne publie pas de liste de codes. Une triche désactive sauvegarde, trophées et succès pour la session.",
+      "examples": [
+        {
+          "title": "250 000 $ · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Terminer l’histoire · Vérifié par la communauté"
+        },
+        {
+          "title": "61 codes · filtre + favoris",
+          "result": "Enregistrés localement"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Les codes désactivent-ils les trophées ?",
+          "a": "Oui. Sauvegardez manuellement avant toute saisie."
+        },
+        {
+          "q": "Ces codes sont-ils officiels ?",
+          "a": "Non. Rockstar ne publie pas de liste ; les 61 séquences sont vérifiées par la communauté et sourcées."
+        },
+        {
+          "q": "Mes favoris restent-ils sur mon appareil ?",
+          "a": "Oui, dans le localStorage uniquement."
+        }
+      ]
+    },
+    "tools/money-per-hour": {
+      "lead": "Calculez le nombre d’heures et de jours nécessaires pour atteindre un objectif de cash à partir de votre solde et de votre taux horaire.",
+      "formula": "Heures = max(0, Objectif − Cash) ÷ Taux horaire ; Jours = Heures ÷ Heures de jeu par jour ; Sessions = arrondi supérieur(Heures ÷ 1,5).",
+      "assumptions": "Objectif, cash, taux horaire et temps de jeu quotidien sont des estimations de modèle modifiables. Aucun barème officiel Rockstar n’est impliqué ; comparez les butins Testé en jeu dans la base.",
+      "examples": [
+        {
+          "title": "Objectif 250 000 $ · Cash 50 000 $ · Taux 25 000 $/h",
+          "result": "8,0 h · 4,0 jours · 6 séances"
+        },
+        {
+          "title": "Objectif 1 000 000 $ · Cash 50 000 $ · Taux 25 000 $/h",
+          "result": "38,0 h · 19,0 jours · 26 séances"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment est calculé l’argent par heure ?",
+          "a": "L’écart restant (objectif moins cash) est divisé par le taux horaire modifiable, puis converti en jours et en sessions de 1,5 heure."
+        },
+        {
+          "q": "Le défaut de 25 000 $/h est-il un chiffre officiel ?",
+          "a": "Non. C’est une estimation de modèle modifiable. Les butins réels figurent séparément avec la mention Testé en jeu et des sources cliquables."
+        },
+        {
+          "q": "Puis-je modéliser un braquage de coffre ?",
+          "a": "Oui. Saisissez la plage de butin de la base, déduisez le temps de préparation et utilisez le taux horaire obtenu."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Répartissez un butin de braquage ou de coffre entre 1 et 4 joueurs après frais et part de l’hôte.",
+      "formula": "Net = Butin − Frais ; Part hôte = Net × % hôte ; Part joueur = (Net − Part hôte) ÷ Taille de l’équipe.",
+      "assumptions": "Butin, frais et pourcentage de l’hôte sont des estimations de modèle modifiables. Les plages réelles viennent de tests communautaires ; Rockstar ne publie pas de règles de partage.",
+      "examples": [
+        {
+          "title": "1 000 000 $ · 15 000 $ frais · 25 % hôte · 2 joueurs",
+          "result": "369 375 $ par joueur"
+        },
+        {
+          "title": "205 000 $ · 5 000 $ frais · 0 % hôte · 4 joueurs",
+          "result": "50 000 $ par joueur"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment la part par joueur est-elle calculée ?",
+          "a": "Les frais sont d’abord déduits, puis le pourcentage de l’hôte est pris sur le net, et le reste est divisé par la taille de l’équipe."
+        },
+        {
+          "q": "Le butin et la part de l’hôte sont-ils officiels ?",
+          "a": "Non. Les plages de butin sont testées en jeu ; frais et pourcentage sont des estimations de modèle modifiables."
+        },
+        {
+          "q": "Le rapport inclut-il mes valeurs ?",
+          "a": "Oui. La ligne de rapport affiche butin brut, équipe, part de l’hôte et part par joueur."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Calculez le coût total de vos armes et accessoires ainsi qu’un DPS estimé pour votre équipement.",
+      "formula": "Total = arme principale + secondaire + Σ prix accessoires ; DPS = dégâts × 10 × (RPM ÷ 60) × Π(modificateurs accessoires).",
+      "assumptions": "Prix d’armes et notes de dégâts 0–10 sont Testé en jeu avec source. Cadence, prix et modificateurs d’accessoires sont des estimations de modèle modifiables, Rockstar ne publiant pas ces tableaux. Rechargement, tirs à la tête et portée sont exclus.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Silencieux + Chargeur étendu (600 RPM)",
+          "result": "29 525 $ · 584 DPS · 1,2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Canon lourd + Munitions perforantes (90 RPM)",
+          "result": "28 850 $ · 145 DPS · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Comment le DPS est-il calculé ?",
+          "a": "La note de dégâts du menu (0–10) est multipliée par 10, par la cadence modifiable divisée par 60, puis par les modificateurs d’accessoires. Le temps de rechargement est exclu."
+        },
+        {
+          "q": "Les prix des accessoires sont-ils officiels ?",
+          "a": "Non. Les prix d’armes de base sont Testé en jeu ; accessoires, RPM et modificateurs sont des estimations de modèle modifiables et étiquetées."
+        },
+        {
+          "q": "Pourquoi un exemple est-il préchargé ?",
+          "a": "Pour afficher immédiatement un résultat non nul. Les boutons Charger l’exemple et Réinitialisation restaurent le preset ADB FRA."
+        },
+        {
+          "q": "Inclut-il les multiplicateurs de tir à la tête ou de portée ?",
+          "a": "Non, Rockstar ne publiant pas ces coefficients. Ajustez RPM et dégâts selon vos observations."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Estimez le coût total et le gain de performance d’un tuning de véhicule avant de dépenser en jeu.",
+      "formula": "Coût total = Σ prix des niveaux choisis ; Gain = Σ valeurs des niveaux ; Heures = Total ÷ Taux horaire.",
+      "assumptions": "Liste de véhicules issue de données testées en jeu ; prix des pièces, gains et taux horaire sont des estimations de modèle modifiables. Rockstar ne publie pas de tableau de tuning.",
+      "examples": [
+        {
+          "title": "Moteur NV 3 + Freins NV 2 + Suspension NV 1",
+          "result": "62 000 $ · +18,8 % · 2,5 h"
+        },
+        {
+          "title": "Visuel NV 2 + Blindage NV 1",
+          "result": "29 000 $ · +1,2 % · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "D’où viennent les prix de tuning ?",
+          "a": "Ce sont des estimations de modèle pour budgétiser. Ajustez les niveaux selon le menu de l’atelier en jeu."
+        },
+        {
+          "q": "Que mesure le gain de performance ?",
+          "a": "Un indice de planification relatif, pas une accélération ou vitesse maximale vérifiée."
+        },
+        {
+          "q": "Le choix du véhicule change-t-il le coût ?",
+          "a": "Le véhicule sert de référence ; le coût et le gain dépendent des niveaux de tuning choisis."
+        }
+      ]
+    }
+  },
+  "es": {
+    "tools/session-route-planner": {
+      "lead": "Planifica una ruta de coleccionables o dinero y estima paradas, ingresos y tarifa por hora.",
+      "formula": "Minutos activos = Minutos × (1 − Margen de trayecto%); Paradas = máx(1, entero(Minutos activos ÷ 12)); Dinero = Paradas × Valor parada; Tarifa = Dinero ÷ Minutos × 60.",
+      "assumptions": "Valor de parada, margen e intervalo de 12 minutos son estimaciones editables. Los totales reales vienen de datos Probado en juego; no existe tabla oficial de apariciones.",
+      "examples": [
+        {
+          "title": "60 min · Paradas de efectivo · 15 % margen",
+          "result": "4 paradas · $20.000 · $20.000/h"
+        },
+        {
+          "title": "120 min · Naufragios · 10 % margen",
+          "result": "9 paradas · $54.000 · $27.000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se estiman paradas e ingresos?",
+          "a": "Se descuenta el margen de trayecto y cada 12 minutos activos equivalen a una parada por el valor elegido."
+        },
+        {
+          "q": "¿Son oficiales los valores de parada?",
+          "a": "No. Son estimaciones editables; contrasta los botines reales en la base."
+        },
+        {
+          "q": "¿Puedo cambiar el circuito?",
+          "a": "Sí. Vice City → Leonida Keys → Grassrivers es un ejemplo; ajusta minutos, tipo y margen."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Marca los puntos descubiertos de Leonida y exporta o comparte tu progreso localmente.",
+      "formula": "Puntos encontrados = número de marcadores marcados en localStorage; las capas filtran por tipo. Mapa SVG esquemático, no GPS del juego.",
+      "assumptions": "Nombres de regiones Confirmado oficialmente; posiciones y categorías Verificado por la comunidad. El progreso no sale del dispositivo salvo copia o exportación voluntaria.",
+      "examples": [
+        {
+          "title": "Capa regiones · Vice City / Leonida Keys / Grassrivers",
+          "result": "Nombres oficiales + marcadores comunitarios"
+        },
+        {
+          "title": "Código de compartición / JSON",
+          "result": "Copia local y transferencia"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Es un mapa oficial del juego?",
+          "a": "No. Es un SVG esquemático de fans con nombres oficiales y marcadores verificados por la comunidad."
+        },
+        {
+          "q": "¿Dónde se guarda mi progreso?",
+          "a": "Solo en localStorage. Usa Compartir o Exportar JSON para respaldarlo."
+        },
+        {
+          "q": "¿Puedo filtrar por categoría?",
+          "a": "Sí, con el selector de capas."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Consulta 61 secuencias verificadas por la comunidad para PS5 y Xbox Series X|S con requisitos.",
+      "formula": "Sin fórmula: cada fila indica la secuencia exacta, efecto y requisito, etiquetada Verificado por la comunidad con fuente clicable.",
+      "assumptions": "Códigos compilados de bases comunitarias y pruebas en juego, revisados el 2026-12-28. Rockstar no publica listas de códigos. Un truco desactiva guardado, trofeos y logros de la sesión.",
+      "examples": [
+        {
+          "title": "$250.000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Terminar la historia · Verificado por la comunidad"
+        },
+        {
+          "title": "61 códigos · filtro + favoritos",
+          "result": "Guardados localmente"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Los códigos desactivan trofeos?",
+          "a": "Sí. Haz una partida guardada manual antes de introducirlos."
+        },
+        {
+          "q": "¿Son códigos oficiales?",
+          "a": "No. Rockstar no publica listas; las 61 secuencias están verificadas y enlazadas a su fuente."
+        },
+        {
+          "q": "¿Se guardan mis favoritos?",
+          "a": "Sí, solo en localStorage de tu navegador."
+        }
+      ]
+    },
+    "tools/money-per-hour": {
+      "lead": "Calcula cuántas horas y días necesitas para alcanzar un objetivo de dinero desde tu saldo y tu tarifa por hora.",
+      "formula": "Horas = máx(0, Objetivo − Efectivo) ÷ Tarifa/h; Días = Horas ÷ Horas de juego al día; Sesiones = techo(Horas ÷ 1,5).",
+      "assumptions": "Objetivo, efectivo, tarifa y horas diarias son entradas editables de estimación del modelo. No se implica ningún barème oficial de Rockstar; compara los botines Probado en juego de la base.",
+      "examples": [
+        {
+          "title": "Objetivo $250.000 · Efectivo $50.000 · Tarifa $25.000/h",
+          "result": "8,0 h · 4,0 días · 6 sesiones"
+        },
+        {
+          "title": "Objetivo $1.000.000 · Efectivo $50.000 · Tarifa $25.000/h",
+          "result": "38,0 h · 19,0 días · 26 sesiones"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se calcula el dinero por hora?",
+          "a": "Divide la diferencia restante (objetivo menos efectivo) entre tu tarifa por hora editable y convierte el resultado en días y sesiones de 1,5 horas."
+        },
+        {
+          "q": "¿Es $25.000/h una cifra oficial de GTA VI?",
+          "a": "No. Es una estimación editable. Los botines reales aparecen por separado con la etiqueta Probado en juego y fuentes clicables."
+        },
+        {
+          "q": "¿Puedo modelar un atraco a bóveda?",
+          "a": "Sí. Toma la franja de botín de la base, resta el tiempo de preparación y usa el resultado como tarifa horaria."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Reparte un botín de golpe o bóveda entre 1 y 4 jugadores tras costes y parte del anfitrión.",
+      "formula": "Neto = Botín − Costes; Parte anfitrión = Neto × %; Parte jugador = (Neto − Parte anfitrión) ÷ Jugadores.",
+      "assumptions": "Botín, costes y porcentaje del anfitrión son estimaciones editables. Las franjas reales vienen de pruebas comunitarias; Rockstar no publica reglas de reparto.",
+      "examples": [
+        {
+          "title": "$1.000.000 · $15.000 costes · 25 % anfitrión · 2 jugadores",
+          "result": "$369.375 por jugador"
+        },
+        {
+          "title": "$205.000 · $5.000 costes · 0 % anfitrión · 4 jugadores",
+          "result": "$50.000 por jugador"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se calcula la parte de cada jugador?",
+          "a": "Primero se restan los costes, luego se aplica el porcentaje del anfitrión sobre el neto y el resto se divide entre los jugadores."
+        },
+        {
+          "q": "¿Son oficiales el botín y la parte del anfitrión?",
+          "a": "No. Las franjas de botín están probadas en juego; costes y porcentaje son estimaciones editables."
+        },
+        {
+          "q": "¿Incluye el informe mis valores?",
+          "a": "Sí. La línea muestra botín bruto, jugadores, parte del anfitrión y parte por jugador."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Calcula el coste total de armas y accesorios más un DPS estimado para tu equipo.",
+      "formula": "Total = arma principal + secundaria + Σ accesorios; DPS = daño × 10 × (RPM ÷ 60) × Π(modificadores).",
+      "assumptions": "Precios de armas y notas de daño 0–10 son Probado en juego con fuente. Cadencia, precios y modificadores de accesorios son estimaciones editables porque Rockstar no publica esas tablas. Se excluyen recarga, disparos a la cabeza y distancia.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Supresor + Cargador extendido (600 RPM)",
+          "result": "$29.525 · 584 DPS · 1,2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Cañón pesado + Munición perforante (90 RPM)",
+          "result": "$28.850 · 145 DPS · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Cómo se calcula el DPS?",
+          "a": "La nota de daño del menú (0–10) se multiplica por 10, por la cadencia editable dividida entre 60 y por los modificadores de accesorios. Se excluye el tiempo de recarga."
+        },
+        {
+          "q": "¿Son oficiales los precios de accesorios?",
+          "a": "No. Las armas base son Probado en juego; accesorios, RPM y modificadores son estimaciones editables etiquetadas."
+        },
+        {
+          "q": "¿Por qué empieza con un ejemplo?",
+          "a": "Para mostrar un resultado no nulo al instante. Los botones Cargar ejemplo y Reiniciar restauran el preset ADB FRA."
+        },
+        {
+          "q": "¿Incluye multiplicadores de cabeza o distancia?",
+          "a": "No, Rockstar no publica esos coeficientes. Ajusta RPM y daño según tus observaciones."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Estima el coste total y la ganancia de rendimiento de tunear un vehículo antes de gastar en juego.",
+      "formula": "Coste total = Σ precios de niveles; Ganancia = Σ valores de niveles; Horas = Total ÷ Tarifa/h.",
+      "assumptions": "Lista de vehículos de datos probados en juego; precios, ganancias y tarifa son estimaciones editables. Rockstar no publica tabla de tuning.",
+      "examples": [
+        {
+          "title": "Motor NV 3 + Frenos NV 2 + Suspensión NV 1",
+          "result": "$62.000 · +18,8 % · 2,5 h"
+        },
+        {
+          "title": "Visual NV 2 + Blindaje NV 1",
+          "result": "$29.000 · +1,2 % · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿De dónde salen los precios de tuning?",
+          "a": "Son estimaciones de modelo para presupuestar. Ajusta los niveles a lo que veas en el taller del juego."
+        },
+        {
+          "q": "¿Qué mide la ganancia de rendimiento?",
+          "a": "Un índice relativo de planificación, no una aceleración o velocidad máxima verificada."
+        },
+        {
+          "q": "¿Afecta el vehículo al coste?",
+          "a": "El vehículo sirve de referencia; coste y ganancia dependen de los niveles elegidos."
+        }
+      ]
+    }
+  },
+  "it": {
+    "tools/money-per-hour": {
+      "lead": "Calcola quante ore e giorni servono per raggiungere un obiettivo di denaro partendo dal saldo e dalla tariffa oraria.",
+      "formula": "Ore = max(0, Obiettivo − Contanti) ÷ Tariffa oraria; Giorni = Ore ÷ Ore di gioco al giorno; Sessioni = arrotonda per eccesso(Ore ÷ 1,5).",
+      "assumptions": "Obiettivo, contanti, tariffa e ore giornaliere sono input modificabili di stima del modello. Non implica alcuna tabella ufficiale Rockstar; confronta i bottini Testato in gioco nel database.",
+      "examples": [
+        {
+          "title": "Obiettivo $250.000 · Contanti $50.000 · Tariffa $25.000/h",
+          "result": "8,0 h · 4,0 giorni · 6 sessioni"
+        },
+        {
+          "title": "Obiettivo $1.000.000 · Contanti $50.000 · Tariffa $25.000/h",
+          "result": "38,0 h · 19,0 giorni · 26 sessioni"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Come viene calcolato il denaro all’ora?",
+          "a": "La differenza rimanente (obiettivo meno contanti) è divisa per la tariffa oraria modificabile, poi convertita in giorni e sessioni da 1,5 ore."
+        },
+        {
+          "q": "I $25.000/h predefiniti sono un dato ufficiale?",
+          "a": "No. È una stima del modello modificabile. I bottini reali sono mostrati separatamente con l’etichetta Testato in gioco e fonti cliccabili."
+        },
+        {
+          "q": "Posso modellare un colpo in banca?",
+          "a": "Sì. Inserisci la fascia di bottino dal database, sottrai il tempo di preparazione e usa il risultato come tariffa oraria."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Dividi un bottino di colpo o cassaforte tra 1 e 4 giocatori dopo costi e quota dell’ospite.",
+      "formula": "Netto = Bottino − Costi; Quota ospite = Netto × %; Quota giocatore = (Netto − Quota ospite) ÷ Giocatori.",
+      "assumptions": "Bottino, costi e percentuale dell’ospite sono stime modificabili. Le fasce reali derivano da test comunitari; Rockstar non pubblica regole di divisione.",
+      "examples": [
+        {
+          "title": "$1.000.000 · $15.000 costi · 25 % ospite · 2 giocatori",
+          "result": "$369.375 a giocatore"
+        },
+        {
+          "title": "$205.000 · $5.000 costi · 0 % ospite · 4 giocatori",
+          "result": "$50.000 a giocatore"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Come si calcola la quota per giocatore?",
+          "a": "Prima si sottraggono i costi, poi si applica la percentuale dell’ospite sul netto e il resto si divide per il numero di giocatori."
+        },
+        {
+          "q": "Bottino e quota ospite sono ufficiali?",
+          "a": "No. Le fasce di bottino sono testate in gioco; costi e percentuale sono stime del modello modificabili."
+        },
+        {
+          "q": "Il report include i miei valori?",
+          "a": "Sì. La riga mostra bottino lordo, giocatori, quota ospite e quota per giocatore."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Calcola il costo totale di armi e accessori più un DPS stimato per il tuo equipaggiamento.",
+      "formula": "Totale = arma principale + secondaria + Σ accessori; DPS = danno × 10 × (RPM ÷ 60) × Π(modificatori).",
+      "assumptions": "Prezzi e valutazioni danno 0–10 sono Testato in gioco con fonte. Cadenza, prezzi e modificatori degli accessori sono stime del modello modificabili perché Rockstar non pubblica queste tabelle. Ricarica, colpi alla testa e portata sono esclusi.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Soppressore + Caricatore esteso (600 RPM)",
+          "result": "$29.525 · 584 DPS · 1,2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Canna pesante + Munizioni perforanti (90 RPM)",
+          "result": "$28.850 · 145 DPS · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Come si calcola il DPS?",
+          "a": "Il valore danno del menu (0–10) è moltiplicato per 10, per la cadenza modificabile divisa per 60 e per i modificatori degli accessori. Il tempo di ricarica è escluso."
+        },
+        {
+          "q": "I prezzi degli accessori sono ufficiali?",
+          "a": "No. Le armi base sono Testato in gioco; accessori, RPM e modificatori sono stime del modello modificabili ed etichettate."
+        },
+        {
+          "q": "Perché parte da un esempio?",
+          "a": "Per mostrare subito un risultato non nullo. I pulsanti Carica esempio e Ripristina riportano il preset ADB FRA."
+        },
+        {
+          "q": "Include moltiplicatori per testa o distanza?",
+          "a": "No, Rockstar non pubblica tali coefficienti. Adatta RPM e danno alle tue osservazioni."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Stima costo totale e guadagno di prestazioni di un tuning prima di spendere in gioco.",
+      "formula": "Costo totale = Σ prezzi livelli; Guadagno = Σ valori livelli; Ore = Totale ÷ Tariffa oraria.",
+      "assumptions": "Elenco veicoli da dati testati in gioco; prezzi, guadagni e tariffa sono stime del modello modificabili. Rockstar non pubblica tabelle di tuning.",
+      "examples": [
+        {
+          "title": "Motore LV 3 + Freni LV 2 + Sospensioni LV 1",
+          "result": "$62.000 · +18,8 % · 2,5 h"
+        },
+        {
+          "title": "Visivo LV 2 + Corazzatura LV 1",
+          "result": "$29.000 · +1,2 % · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Da dove arrivano i prezzi di tuning?",
+          "a": "Sono stime del modello per la pianificazione. Adatta i livelli a quanto osservi nell’officina di gioco."
+        },
+        {
+          "q": "Che cosa misura il guadagno di prestazioni?",
+          "a": "Un indice relativo di pianificazione, non un incremento verificato di accelerazione o velocità."
+        },
+        {
+          "q": "La scelta del veicolo cambia il costo?",
+          "a": "Il veicolo è di riferimento; costo e guadagno dipendono dai livelli di tuning scelti."
+        }
+      ]
+    },
+    "tools/session-route-planner": {
+      "lead": "Pianifica un percorso di collezionabili o denaro e stima tappe, ricavi e tariffa oraria.",
+      "formula": "Minuti attivi = Minuti × (1 − Margine spostamento%); Tappe = max(1, intero(Minuti attivi ÷ 12)); Ricavi = Tappe × Valore tappa; Tariffa = Ricavi ÷ Minuti × 60.",
+      "assumptions": "Valore tappa, margine e intervallo di 12 minuti sono stime di modello modificabili. I totali reali derivano da dati Testato in gioco; non esiste una tabella ufficiale degli spawn.",
+      "examples": [
+        {
+          "title": "60 min · Tappe contanti · 15 % margine",
+          "result": "4 tappe · $20.000 · $20.000/h"
+        },
+        {
+          "title": "120 min · Relitti · 10 % margine",
+          "result": "9 tappe · $54.000 · $27.000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Come si stimano tappe e ricavi?",
+          "a": "Si sottrae il margine di spostamento; ogni 12 minuti attivi corrisponde a una tappa moltiplicata per il valore scelto."
+        },
+        {
+          "q": "I valori delle tappe sono pagamenti verificati?",
+          "a": "No. Sono stime modificabili; verifica i bottini reali nel database."
+        },
+        {
+          "q": "Posso cambiare il percorso?",
+          "a": "Sì. Vice City → Leonida Keys → Grassrivers è un esempio; regola minuti, tipo e margine."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Segna i punti scoperti a Leonida ed esporta o condividi i progressi localmente nel browser.",
+      "formula": "Punti trovati = conteggio dei segnaposto spuntati in localStorage; i livelli filtrano per tipo. Mappa SVG schematica, non GPS di gioco.",
+      "assumptions": "Nomi delle regioni Confermato ufficialmente; posizioni e categorie Verificato dalla community. I progressi restano sul dispositivo salvo condivisione o export volontario.",
+      "examples": [
+        {
+          "title": "Livello regioni · Vice City / Leonida Keys / Grassrivers",
+          "result": "Nomi ufficiali + segnaposto community"
+        },
+        {
+          "title": "Codice di condivisione / export JSON",
+          "result": "Backup locale e trasferimento"
+        }
+      ],
+      "faq": [
+        {
+          "q": "È una mappa ufficiale del gioco?",
+          "a": "No. È una SVG schematica fan-made con nomi ufficiali e segnaposto verificati dalla community."
+        },
+        {
+          "q": "Dove sono salvati i progressi?",
+          "a": "Solo nel localStorage del browser. Usa Condividi o Esporta JSON per il backup."
+        },
+        {
+          "q": "Posso filtrare per categoria?",
+          "a": "Sì, con il selettore dei livelli."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Consulta 61 sequenze verificate dalla community per PS5 e Xbox Series X|S con requisiti di sblocco.",
+      "formula": "Nessuna formula: ogni riga riporta la sequenza esatta, l’effetto e il requisito, etichettata Verificato dalla community con fonte cliccabile.",
+      "assumptions": "Codici compilati da database community pubblici e test in gioco, verificati il 2026-12-28. Rockstar non pubblica elenchi di codici. Un codice disabilita salvataggio, trofei e obiettivi per la sessione.",
+      "examples": [
+        {
+          "title": "$250.000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Completa la storia · Verificato dalla community"
+        },
+        {
+          "title": "61 codici · filtro categorie + preferiti",
+          "result": "Salvati localmente"
+        }
+      ],
+      "faq": [
+        {
+          "q": "I codici disabilitano i trofei?",
+          "a": "Sì. Crea un salvataggio manuale prima di inserirli."
+        },
+        {
+          "q": "Sono codici ufficiali Rockstar?",
+          "a": "No. Rockstar non pubblica liste; le 61 sequenze sono verificate dalla community e collegate alla fonte."
+        },
+        {
+          "q": "I preferiti restano sul mio dispositivo?",
+          "a": "Sì, solo nel localStorage del browser."
+        }
+      ]
+    }
+  },
+  "pt-br": {
+    "tools/money-per-hour": {
+      "lead": "Calcule quantas horas e dias são necessários para alcançar uma meta de dinheiro a partir do saldo e da taxa por hora.",
+      "formula": "Horas = máx(0, Meta − Caixa) ÷ Taxa/h; Dias = Horas ÷ Horas de jogo por dia; Sessões = arredondar para cima(Horas ÷ 1,5).",
+      "assumptions": "Meta, caixa, taxa e horas diárias são entradas editáveis de estimativa do modelo. Não implica tabela oficial da Rockstar; compare os pagamentos Testado no jogo no banco de dados.",
+      "examples": [
+        {
+          "title": "Meta $250.000 · Caixa $50.000 · Taxa $25.000/h",
+          "result": "8,0 h · 4,0 dias · 6 sessões"
+        },
+        {
+          "title": "Meta $1.000.000 · Caixa $50.000 · Taxa $25.000/h",
+          "result": "38,0 h · 19,0 dias · 26 sessões"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como é calculado o dinheiro por hora?",
+          "a": "A diferença restante (meta menos caixa) é dividida pela taxa por hora editável e convertida em dias e sessões de 1,5 hora."
+        },
+        {
+          "q": "A taxa padrão de $25.000/h é oficial?",
+          "a": "Não. É uma estimativa editável. Os pagamentos reais aparecem separadamente com a etiqueta Testado no jogo e fontes clicáveis."
+        },
+        {
+          "q": "Posso modelar um assalto a cofre?",
+          "a": "Sim. Use a faixa de pagamento do banco de dados, subtraia o tempo de preparo e utilize o resultado como taxa horária."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "Divida um pagamento de assalto ou cofre entre 1 e 4 jogadores após custos e parte do anfitrião.",
+      "formula": "Líquido = Pagamento − Custos; Parte anfitrião = Líquido × %; Parte jogador = (Líquido − Parte anfitrião) ÷ Jogadores.",
+      "assumptions": "Pagamento, custos e percentual do anfitrião são estimativas editáveis. As faixas reais vêm de testes comunitários; a Rockstar não publica regras de divisão.",
+      "examples": [
+        {
+          "title": "$1.000.000 · $15.000 custos · 25 % anfitrião · 2 jogadores",
+          "result": "$369.375 por jogador"
+        },
+        {
+          "title": "$205.000 · $5.000 custos · 0 % anfitrião · 4 jogadores",
+          "result": "$50.000 por jogador"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como é calculada a parte de cada jogador?",
+          "a": "Primeiro os custos são subtraídos, depois aplica-se o percentual do anfitrião sobre o líquido e o restante é dividido pelo número de jogadores."
+        },
+        {
+          "q": "Pagamento e parte do anfitrião são oficiais?",
+          "a": "Não. As faixas são testadas no jogo; custos e percentual são estimativas editáveis."
+        },
+        {
+          "q": "O relatório inclui meus valores?",
+          "a": "Sim. A linha mostra pagamento bruto, jogadores, parte do anfitrião e parte por jogador."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "Calcule o custo total de armas e acessórios mais um DPS estimado para seu equipamento.",
+      "formula": "Total = arma principal + secundária + Σ acessórios; DPS = dano × 10 × (RPM ÷ 60) × Π(modificadores).",
+      "assumptions": "Preços e notas de dano 0–10 são Testado no jogo com fonte. Cadência, preços e modificadores de acessórios são estimativas editáveis porque a Rockstar não publica essas tabelas. Recarga, tiro na cabeça e distância são excluídos.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + Supressor + Carregador estendido (600 RPM)",
+          "result": "$29.525 · 584 DPS · 1,2 h"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + Cano pesado + Munição perfurante (90 RPM)",
+          "result": "$28.850 · 145 DPS · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como o DPS é calculado?",
+          "a": "A nota de dano do menu (0–10) é multiplicada por 10, pela cadência editável dividida por 60 e pelos modificadores de acessórios. O tempo de recarga é excluído."
+        },
+        {
+          "q": "Os preços dos acessórios são oficiais?",
+          "a": "Não. Armas base são Testado no jogo; acessórios, RPM e modificadores são estimativas editáveis e identificadas."
+        },
+        {
+          "q": "Por que começa com um exemplo?",
+          "a": "Para mostrar imediatamente um resultado diferente de zero. Os botões Carregar exemplo e Redefinir restauram o preset ADB FRA."
+        },
+        {
+          "q": "Inclui multiplicadores de cabeça ou distância?",
+          "a": "Não, a Rockstar não publica esses coeficientes. Ajuste RPM e dano conforme suas observações."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "Estime o custo total e o ganho de desempenho de tuning de um veículo antes de gastar no jogo.",
+      "formula": "Custo total = Σ preços dos níveis; Ganho = Σ valores dos níveis; Horas = Total ÷ Taxa/h.",
+      "assumptions": "Lista de veículos de dados testados no jogo; preços, ganhos e taxa são estimativas editáveis. A Rockstar não publica tabela de tuning.",
+      "examples": [
+        {
+          "title": "Motor NV 3 + Freios NV 2 + Suspensão NV 1",
+          "result": "$62.000 · +18,8 % · 2,5 h"
+        },
+        {
+          "title": "Visual NV 2 + Blindagem NV 1",
+          "result": "$29.000 · +1,2 % · 1,2 h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "De onde vêm os preços de tuning?",
+          "a": "São estimativas do modelo para orçamento. Ajuste os níveis ao que observar na oficina do jogo."
+        },
+        {
+          "q": "O que mede o ganho de desempenho?",
+          "a": "Um índice relativo de planejamento, não um aumento verificado de aceleração ou velocidade máxima."
+        },
+        {
+          "q": "O veículo altera o custo?",
+          "a": "O veículo serve de referência; custo e ganho dependem dos níveis de tuning escolhidos."
+        }
+      ]
+    },
+    "tools/session-route-planner": {
+      "lead": "Planeje uma rota de colecionáveis ou dinheiro e estime paradas, ganhos e taxa por hora.",
+      "formula": "Minutos ativos = Minutos × (1 − Margem de deslocamento%); Paradas = máx(1, inteiro(Ativos ÷ 12)); Ganhos = Paradas × Valor parada; Taxa = Ganhos ÷ Minutos × 60.",
+      "assumptions": "Valor de parada, margem e intervalo de 12 minutos são estimativas editáveis. Os totais reais vêm de dados Testado no jogo; não existe tabela oficial de aparição.",
+      "examples": [
+        {
+          "title": "60 min · Paradas de dinheiro · 15 % margem",
+          "result": "4 paradas · $20.000 · $20.000/h"
+        },
+        {
+          "title": "120 min · Naufrágios · 10 % margem",
+          "result": "9 paradas · $54.000 · $27.000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Como paradas e ganhos são estimados?",
+          "a": "A margem é descontada e cada 12 minutos ativos equivalem a uma parada pelo valor escolhido."
+        },
+        {
+          "q": "Os valores de parada são pagamentos verificados?",
+          "a": "Não. São estimativas editáveis; confira os pagamentos reais no banco de dados."
+        },
+        {
+          "q": "Posso alterar o circuito?",
+          "a": "Sim. Vice City → Leonida Keys → Grassrivers é um exemplo; ajuste minutos, tipo e margem."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "Marque os pontos descobertos em Leonida e exporte ou compartilhe o progresso localmente.",
+      "formula": "Pontos encontrados = marcadores marcados em localStorage; camadas filtram por tipo. Mapa SVG esquemático, não GPS do jogo.",
+      "assumptions": "Nomes de regiões Confirmado oficialmente; posições e categorias Verificado pela comunidade. O progresso só sai do dispositivo com compartilhamento ou export explícito.",
+      "examples": [
+        {
+          "title": "Camada regiões · Vice City / Leonida Keys / Grassrivers",
+          "result": "Nomes oficiais + marcadores comunitários"
+        },
+        {
+          "title": "Código de compartilhamento / JSON",
+          "result": "Backup local e transferência"
+        }
+      ],
+      "faq": [
+        {
+          "q": "É um mapa oficial do jogo?",
+          "a": "Não. É uma SVG esquemática de fãs com nomes oficiais e marcadores verificados pela comunidade."
+        },
+        {
+          "q": "Onde fica salvo meu progresso?",
+          "a": "Apenas no localStorage do navegador. Use Compartilhar ou Exportar JSON."
+        },
+        {
+          "q": "Posso filtrar por categoria?",
+          "a": "Sim, pelo seletor de camadas."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "Consulte 61 sequências verificadas pela comunidade para PS5 e Xbox Series X|S com requisitos.",
+      "formula": "Sem fórmula: cada linha traz a sequência exata, efeito e requisito, rotulada Verificado pela comunidade com fonte clicável.",
+      "assumptions": "Códigos compilados de bancos comunitários públicos e testes no jogo, revisados em 2026-12-28. A Rockstar não publica listas de códigos. Um truque desativa salvamento, troféus e conquistas da sessão.",
+      "examples": [
+        {
+          "title": "$250.000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "Concluir a história · Verificado pela comunidade"
+        },
+        {
+          "title": "61 códigos · filtro + favoritos",
+          "result": "Salvos localmente"
+        }
+      ],
+      "faq": [
+        {
+          "q": "Os códigos desativam troféus?",
+          "a": "Sim. Faça um salvamento manual antes de inserir."
+        },
+        {
+          "q": "São códigos oficiais da Rockstar?",
+          "a": "Não. A Rockstar não publica listas; as 61 sequências são verificadas e vinculadas à fonte."
+        },
+        {
+          "q": "Meus favoritos ficam no dispositivo?",
+          "a": "Sim, apenas no localStorage do navegador."
+        }
+      ]
+    }
+  },
+  "ja": {
+    "tools/money-per-hour": {
+      "lead": "現在の所持金と時給から、目標金額までに必要な時間と日数を計算します。",
+      "formula": "必要時間 = max(0, 目標 − 所持金) ÷ 時給; 日数 = 時間 ÷ 1日のプレイ時間; 周回数 = 切り上げ(時間 ÷ 1,5)。",
+      "assumptions": "目標・所持金・時給・1日のプレイ時間はすべて編集可能なモデル推定値です。Rockstar公式の報酬表を示すものではありません。ゲーム内実測の銀行報酬はデータベースで照合してください。",
+      "examples": [
+        {
+          "title": "目標 $250,000 · 所持 $50,000 · 時給 $25,000",
+          "result": "8.0 時間 · 4.0 日 · 6 セッション"
+        },
+        {
+          "title": "目標 $1,000,000 · 所持 $50,000 · 時給 $25,000",
+          "result": "38.0 時間 · 19.0 日 · 26 セッション"
+        }
+      ],
+      "faq": [
+        {
+          "q": "時間当たり収益はどう計算されますか？",
+          "a": "目標から所持金を引いた残額を編集可能な時給で割り、1日のプレイ時間と1回1,5時間の周回に換算します。"
+        },
+        {
+          "q": "$25,000/時の初期値は公式数値ですか？",
+          "a": "いいえ。編集可能なモデル推定値です。実測の報酬は「ゲーム内実測」として出典リンク付きで別掲載しています。"
+        },
+        {
+          "q": "銀行金庫の周回を模擬できますか？",
+          "a": "はい。データベースの報酬範囲を入力し、準備時間を差し引いた実効時給を使ってください。"
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "準備費用とホスト取り分を差し引いた上で、強奪・金庫の報酬を1〜4人で分配します。",
+      "formula": "純額 = 報酬 − 費用; ホスト取り分 = 純額 × ホスト%; 1人あたり = (純額 − ホスト取り分) ÷ 人数。",
+      "assumptions": "報酬・費用・ホスト割合は編集可能なモデル推定値です。実測の報酬範囲はコミュニティデータに基づき、Rockstarは分配規則を発表していません。",
+      "examples": [
+        {
+          "title": "$1,000,000 · 費用 $15,000 · ホスト 25% · 2人",
+          "result": "1人あたり $369,375"
+        },
+        {
+          "title": "$205,000 · 費用 $5,000 · ホスト 0% · 4人",
+          "result": "1人あたり $50,000"
+        }
+      ],
+      "faq": [
+        {
+          "q": "1人あたりの取り分はどう算出されますか？",
+          "a": "総額から準備費用を引き、純額からホスト割合を差し引いて、残りを人数で均等に割ります。"
+        },
+        {
+          "q": "報酬とホスト割合は公式ですか？",
+          "a": "いいえ。報酬範囲はゲーム内実測、費用と割合は編集可能なモデル推定値です。"
+        },
+        {
+          "q": "レポートに入力値が含まれますか？",
+          "a": "はい。総額・人数・ホスト取り分・1人あたりをコピー可能な形で表示します。"
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "武器とアタッチメントの合計費用と、推定DPSを計算します。",
+      "formula": "合計 = 主武器 + 副武器 + Σアタッチメント価格; DPS = ダメージ評価 × 10 × (RPM ÷ 60) × Π(アタッチメント倍率)。",
+      "assumptions": "武器価格と0〜10のダメージ評価は出典付きの「ゲーム内実測」です。発射速度・アタッチメント価格・DPS倍率は、Rockstarが公式表を公表していないため編集可能なモデル推定値です。リロード・ヘッドショット・距離減衰は含みません。",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + サプレッサー + 拡張マガジン (600 RPM)",
+          "result": "$29,525 · 584 DPS · 1.2 時間"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + ヘビーバレル + 徹甲弾 (90 RPM)",
+          "result": "$28,850 · 145 DPS · 1.2 時間"
+        }
+      ],
+      "faq": [
+        {
+          "q": "このツールのDPSはどう計算されますか？",
+          "a": "メニュー表示のダメージ評価(0〜10)に10を掛け、編集可能な発射速度を60で割った値、さらにアタッチメント倍率を掛けます。リロード時間は除外しています。"
+        },
+        {
+          "q": "アタッチメント価格は公式ですか？",
+          "a": "いいえ。武器本体はゲーム内実測、アタッチメント価格・RPM・倍率は検証レベルを明記した編集可能なモデル推定値です。"
+        },
+        {
+          "q": "なぜ初期状態にサンプルが入っているのですか？",
+          "a": "0以外の実例をすぐ表示するためです。「例を読み込む」「リセット」でADB FRAのプリセットに戻せます。"
+        },
+        {
+          "q": "ヘッドショットや距離の倍率は含まれますか？",
+          "a": "いいえ。Rockstarが係数を公表していないためです。RPMやダメージを実測値に合わせて調整してください。"
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "車両チューニングの合計費用と性能ゲインを、ゲーム内で支払う前に試算します。",
+      "formula": "合計費用 = Σ選択パーツ価格; 性能ゲイン = Σ選択レベル値; 必要時間 = 合計 ÷ 時給。",
+      "assumptions": "車両一覧はゲーム内実測データ、パーツ価格・ゲイン・時給は編集可能なモデル推定値です。Rockstarはチューニング価格表を公表していません。",
+      "examples": [
+        {
+          "title": "エンジン LV 3 + ブレーキ LV 2 + サスペンション LV 1",
+          "result": "$62,000 · +18.8% · 2.5 時間"
+        },
+        {
+          "title": "ビジュアル LV 2 + 装甲 LV 1",
+          "result": "$29,000 · +1.2% · 1.2 時間"
+        }
+      ],
+      "faq": [
+        {
+          "q": "チューニング価格の出典は？",
+          "a": "予算計画用のモデル推定値です。ゲーム内カスタムショップの表示に合わせてレベルを調整してください。"
+        },
+        {
+          "q": "性能ゲインは何を表しますか？",
+          "a": "選択レベルから算出した相対的な計画指標であり、実測の加速や最高速の向上ではありません。"
+        },
+        {
+          "q": "車両選択は費用に影響しますか？",
+          "a": "車両は参照用で、費用とゲインは選択したチューニングレベルから決まります。"
+        }
+      ]
+    },
+    "tools/session-route-planner": {
+      "lead": "収集品・金策ルートを計画し、周回数・収益・時給を試算します。",
+      "formula": "実動時間 = セッション時間 × (1 − 移動バッファ%); 停止数 = max(1, 切り捨て(実動 ÷ 12)); 収益 = 停止数 × 1停止あたり価値; 時給 = 収益 ÷ 時間 × 60。",
+      "assumptions": "1停止あたり価値・移動バッファ・12分間隔は編集可能なモデル推定値です。実在の収集品総数は「ゲーム内実測」 community データに基づき、公式の出現間隔表は存在しません。",
+      "examples": [
+        {
+          "title": "60分・現金停止・バッファ15%",
+          "result": "4 箇所 · $20,000 · $20,000/h"
+        },
+        {
+          "title": "120分・沈船・バッファ10%",
+          "result": "9 箇所 · $54,000 · $27,000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "停止数とルート収益はどう算出されますか？",
+          "a": "移動バッファを差し引いた実動時間を12分ごとに分割し、選択した1停止あたり価値を掛けます。"
+        },
+        {
+          "q": "停止あたり価値は実測報酬ですか？",
+          "a": "いいえ。編集可能なモデル推定値です。実測の銀行・店舗報酬はデータベースで照合してください。"
+        },
+        {
+          "q": "ルートを変更できますか？",
+          "a": "はい。表示の Vice City → Leonida Keys → Grassrivers は例であり、時間・種別・バッファを調整できます。"
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "レオニダで発見したピンを記録し、進捗をブラウザ内でエクスポート・共有できます。",
+      "formula": "発見数 = localStorage に保存されたチェック済みピン数。レイヤーで種類を絞り込み可能。模式図SVGでありゲーム内GPSではありません。",
+      "assumptions": "地域名は「公式確認済み」、ピン位置と分類は「コミュニティ検証済み」の参考情報です。共有コードやJSON書き出しを明示しない限り端末外へ送信されません。",
+      "examples": [
+        {
+          "title": "地域レイヤー · Vice City / Leonida Keys / Grassrivers",
+          "result": "公式地名 + コミュニティ参照ピン"
+        },
+        {
+          "title": "共有コード / JSON書き出し",
+          "result": "ローカル保管と端末間移行"
+        }
+      ],
+      "faq": [
+        {
+          "q": "公式のゲーム内マップですか？",
+          "a": "いいえ。公式レオニダ地名とコミュニティ検証ピンを载せたファン制作の模式図SVGです。"
+        },
+        {
+          "q": "進捗はどこに保存されますか？",
+          "a": "ブラウザのlocalStorageのみです。バックアップには共有またはJSON書き出しを使ってください。"
+        },
+        {
+          "q": "種類で絞り込めますか？",
+          "a": "はい。レイヤー選択で全体または個別カテゴリを表示できます。"
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "PS5・Xbox Series X|S向けにコミュニティ検証済みの61件の十字キーコードと解放条件を検索できます。",
+      "formula": "計算式なし：各行に正確な十字キー入力、効果、解放条件を「コミュニティ検証済み」と出典リンク付きで掲載します。",
+      "assumptions": "コードは公開コミュニティDBとゲーム内実測から収集し2026-12-28に確認しました。Rockstarはコード表を発表していません。チートを有効にするとそのセッション中は保存・トロフィー・実績が無効になります。",
+      "examples": [
+        {
+          "title": "$250,000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "ストーリー完了で解放 · コミュニティ検証済み"
+        },
+        {
+          "title": "61件 · カテゴリ絞り込み + お気に入り",
+          "result": "ブラウザ内に保存"
+        }
+      ],
+      "faq": [
+        {
+          "q": "コードでトロフィーは無効になりますか？",
+          "a": "はい。入力前に別の手動セーブを作成してください。"
+        },
+        {
+          "q": "Rockstar公式のコードですか？",
+          "a": "いいえ。Rockstarは一覧を公表しておらず、61件はコミュニティ検証済みで出典にリンクしています。"
+        },
+        {
+          "q": "お気に入りは端末に残りますか？",
+          "a": "はい。localStorageのみに保存されます。"
+        }
+      ]
+    }
+  },
+  "ko": {
+    "tools/money-per-hour": {
+      "lead": "현재 보유 현금과 시간당 수익으로 목표 금액까지 필요한 시간과 일수를 계산합니다.",
+      "formula": "필요 시간 = max(0, 목표 − 보유) ÷ 시간당 수익; 일수 = 시간 ÷ 일일 플레이 시간; 세션 = 올림(시간 ÷ 1,5).",
+      "assumptions": "목표·보유·시간당 수익·일일 플레이 시간은 모두 편집 가능한 모델 추정치입니다. Rockstar 공식 보상표를 의미하지 않으며, 게임 내 실측 은행 보상은 데이터베이스에서 확인하세요.",
+      "examples": [
+        {
+          "title": "목표 $250,000 · 보유 $50,000 · 시급 $25,000",
+          "result": "8.0 시간 · 4.0 일 · 6 세션"
+        },
+        {
+          "title": "목표 $1,000,000 · 보유 $50,000 · 시급 $25,000",
+          "result": "38.0 시간 · 19.0 일 · 26 세션"
+        }
+      ],
+      "faq": [
+        {
+          "q": "시간당 수익은 어떻게 계산하나요?",
+          "a": "목표에서 보유를 뺀 잔액을 편집 가능한 시간당 수익으로 나누고, 일일 플레이 시간과 1회 1,5시간 세션으로 환산합니다."
+        },
+        {
+          "q": "$25,000/시간 기본값은 공식 수치인가요?",
+          "a": "아니요. 편집 가능한 모델 추정치이며, 실제 보상은 「게임 내 실측」으로 출처 링크와 함께 별도 표시됩니다."
+        },
+        {
+          "q": "은행 금고 반복을 모델링할 수 있나요?",
+          "a": "네. 데이터베이스의 보상 범위를 입력하고 준비 시간을 뺀 실효 시급을 사용하세요."
+        }
+      ]
+    },
+    "tools/heist-splitter": {
+      "lead": "준비 비용과 호스트 몫을 제외한 강탈·금고 보상을 1~4명에게 분배합니다.",
+      "formula": "순액 = 보상 − 비용; 호스트 몫 = 순액 × 호스트%; 1인당 = (순액 − 호스트 몫) ÷ 인원.",
+      "assumptions": "보상·비용·호스트 비율은 편집 가능한 모델 추정치입니다. 실제 보상 범위는 커뮤니티 실측이며 Rockstar는 분배 규칙을 공개하지 않습니다.",
+      "examples": [
+        {
+          "title": "$1,000,000 · 비용 $15,000 · 호스트 25% · 2명",
+          "result": "1인당 $369,375"
+        },
+        {
+          "title": "$205,000 · 비용 $5,000 · 호스트 0% · 4명",
+          "result": "1인당 $50,000"
+        }
+      ],
+      "faq": [
+        {
+          "q": "1인당 몫은 어떻게 계산하나요?",
+          "a": "총액에서 준비 비용을 먼저 빼고, 순액에서 호스트 비율을 제외한 나머지를 인원수로 균등 분할합니다."
+        },
+        {
+          "q": "보상과 호스트 몫이 공식인가요?",
+          "a": "아니요. 보상 범위는 게임 내 실측이며 비용과 비율은 편집 가능한 모델 추정치입니다."
+        },
+        {
+          "q": "보고서에 입력값이 포함되나요?",
+          "a": "네. 총액·인원·호스트 몫·1인당 몫을 복사할 수 있게 표시합니다."
+        }
+      ]
+    },
+    "tools/loadout-calculator": {
+      "lead": "무기와 부착물의 총 비용과 예상 DPS를 계산합니다.",
+      "formula": "합계 = 주무기 + 보조무기 + Σ 부착물 가격; DPS = 데미지 평가 × 10 × (RPM ÷ 60) × Π(부착물 배율).",
+      "assumptions": "무기 가격과 0~10 데미지 평가는 출처가 연결된 「게임 내 실측」입니다. 발사 속도·부착물 가격·DPS 배율은 Rockstar가 공식 표를 공개하지 않아 편집 가능한 모델 추정치입니다. 재장전·헤드샷·거리 감쇠는 제외됩니다.",
+      "examples": [
+        {
+          "title": "ADB FRA + Vom Feuer VF5 + 소음기 + 확장 탄창 (600 RPM)",
+          "result": "$29,525 · 584 DPS · 1.2시간"
+        },
+        {
+          "title": "Mason & Keen Longshot + Vom Feuer VF5 + 무거운 총열 + 관통 탄약 (90 RPM)",
+          "result": "$28,850 · 145 DPS · 1.2시간"
+        }
+      ],
+      "faq": [
+        {
+          "q": "이 도구의 DPS는 어떻게 계산되나요?",
+          "a": "메뉴 데미지 평가(0~10)에 10을 곱하고, 편집 가능한 분당 발사 수를 60으로 나눈 값과 부착물 배율을 곱합니다. 재장전 시간은 제외됩니다."
+        },
+        {
+          "q": "부착물 가격은 공식인가요?",
+          "a": "아니요. 기본 무기는 게임 내 실측이며 부착물 가격·RPM·배율은 검증 단계가 표시된 편집 가능한 모델 추정치입니다."
+        },
+        {
+          "q": "왜 처음에 예시가 들어 있나요?",
+          "a": "0이 아닌 실제 결과를 즉시 보여주기 위해서입니다. 「예시 불러오기」「초기화」로 ADB FRA 프리셋을 복원할 수 있습니다."
+        },
+        {
+          "q": "헤드샷이나 거리 배율이 포함되나요?",
+          "a": "아니요. Rockstar가 계수를 공개하지 않으므로 RPM과 데미지를 직접 관찰값에 맞춰 조정하세요."
+        }
+      ]
+    },
+    "tools/tuning-cost-calculator": {
+      "lead": "게임 내 지출 전에 차량 튜닝의 총 비용과 성능 이득을 추정합니다.",
+      "formula": "총 비용 = Σ 선택 부품 가격; 성능 이득 = Σ 선택 레벨 값; 필요 시간 = 합계 ÷ 시간당 수익.",
+      "assumptions": "차량 목록은 게임 내 실측 데이터이며 부품 가격·이득·시간당 수익은 편집 가능한 모델 추정치입니다. Rockstar는 튜닝 가격표를 공개하지 않습니다.",
+      "examples": [
+        {
+          "title": "엔진 LV 3 + 브레이크 LV 2 + 서스펜션 LV 1",
+          "result": "$62,000 · +18.8% · 2.5시간"
+        },
+        {
+          "title": "비주얼 LV 2 + 장갑 LV 1",
+          "result": "$29,000 · +1.2% · 1.2시간"
+        }
+      ],
+      "faq": [
+        {
+          "q": "튜닝 가격의 출처는 어디인가요?",
+          "a": "예산 계획용 모델 추정치입니다. 게임 내 정비소 표시에 맞춰 레벨을 조정하세요."
+        },
+        {
+          "q": "성능 이득은 무엇을 의미하나요?",
+          "a": "선택 레벨로 계산한 상대적 계획 지표이며 검증된 가속이나 최고속도 증가가 아닙니다."
+        },
+        {
+          "q": "차량 선택이 비용에 영향을 주나요?",
+          "a": "차량은 참고용이며 비용과 이득은 선택한 튜닝 레벨로 결정됩니다."
+        }
+      ]
+    },
+    "tools/session-route-planner": {
+      "lead": "수집품·현금 루트를 계획하고 세션당 정지 횟수·수익·시간당 수익을 추정합니다.",
+      "formula": "활동 시간 = 세션 시간 × (1 − 이동 버퍼%); 정지 = max(1, 내림(활동 ÷ 12)); 수익 = 정지 × 정지당 가치; 시급 = 수익 ÷ 시간 × 60.",
+      "assumptions": "정지당 가치·이동 버퍼·12분 간격은 편집 가능한 모델 추정치입니다. 실제 수집품 총수는 「게임 내 실측」 커뮤니티 데이터이며 공식 스폰 표는 없습니다.",
+      "examples": [
+        {
+          "title": "60분 · 현금 정지 · 버퍼 15%",
+          "result": "4 곳 · $20,000 · $20,000/h"
+        },
+        {
+          "title": "120분 · 난파선 · 버퍼 10%",
+          "result": "9 곳 · $54,000 · $27,000/h"
+        }
+      ],
+      "faq": [
+        {
+          "q": "정지 횟수와 루트 수익은 어떻게 추정하나요?",
+          "a": "이동 버퍼를 뺀 활동 시간을 12분 단위로 나누고 선택한 정지당 가치를 곱합니다."
+        },
+        {
+          "q": "정지당 가치가 검증된 보상인가요?",
+          "a": "아니요. 편집 가능한 모델 추정치이며 실제 보상은 데이터베이스에서 교차 확인하세요."
+        },
+        {
+          "q": "루트를 바꿀 수 있나요?",
+          "a": "네. Vice City → Leonida Keys → Grassrivers는 예시이며 시간·유형·버퍼를 조정할 수 있습니다."
+        }
+      ]
+    },
+    "tools/leonida-atlas": {
+      "lead": "레오니다에서 발견한 핀을 기록하고 진행 상황을 브라우저에서 내보내거나 공유하세요.",
+      "formula": "발견 수 = localStorage에 저장된 체크 핀 수. 레이어로 유형 필터. 개략 SVG 지도이며 게임 내 GPS가 아닙니다.",
+      "assumptions": "지역명은 「공식 확인됨」, 핀 위치와 분류는 「커뮤니티 검증됨」 참고 표식입니다. 공유 코드나 JSON 내보내기를 직접 실행하지 않으면 기기 밖으로 나가지 않습니다.",
+      "examples": [
+        {
+          "title": "지역 레이어 · Vice City / Leonida Keys / Grassrivers",
+          "result": "공식 지명 + 커뮤니티 참고 핀"
+        },
+        {
+          "title": "공유 코드 / JSON 내보내기",
+          "result": "로컬 백업 및 기기 이동"
+        }
+      ],
+      "faq": [
+        {
+          "q": "공식 게임 내 지도인가요?",
+          "a": "아니요. 공식 레오니다 지명과 커뮤니티 검증 핀을 담은 팬 제작 개략 SVG입니다."
+        },
+        {
+          "q": "진행 상황은 어디에 저장되나요?",
+          "a": "브라우저 localStorage에만 저장되며 공유 또는 JSON 내보내기로 백업할 수 있습니다."
+        },
+        {
+          "q": "분류별 필터가 있나요?",
+          "a": "네. 레이어 선택으로 전체 또는 개별 유형을 볼 수 있습니다."
+        }
+      ]
+    },
+    "tools/cheat-pad": {
+      "lead": "PS5·Xbox Series X|S용 커뮤니티 검증 십자키 치트코드 61개와 해금 조건을 검색합니다.",
+      "formula": "계산식 없음: 각 행에 정확한 방향키 입력, 효과, 해금 조건을 「커뮤니티 검증됨」 및 출처 링크와 함께 표시합니다.",
+      "assumptions": "코드는 공개 커뮤니티 DB와 게임 내 실측에서 수집해 2026-12-28에 확인했습니다. Rockstar는 코드 목록을 공개하지 않습니다. 치트 사용 시 해당 세션의 저장·트로피·업적이 비활성화됩니다.",
+      "examples": [
+        {
+          "title": "$250,000 · ↑ → ↓ ← ↑ ← ↓ →",
+          "result": "스토리 완료 후 해금 · 커뮤니티 검증됨"
+        },
+        {
+          "title": "61개 · 분류 필터 + 즐겨찾기",
+          "result": "브라우저 로컬 저장"
+        }
+      ],
+      "faq": [
+        {
+          "q": "코드 사용 시 트로피가 비활성화되나요?",
+          "a": "네. 입력 전에 별도 수동 세이브를 만들어 두세요."
+        },
+        {
+          "q": "Rockstar 공식 코드인가요?",
+          "a": "아니요. Rockstar는 목록을 공개하지 않으며 61개는 커뮤니티 검증 후 출처에 연결되어 있습니다."
+        },
+        {
+          "q": "즐겨찾기가 기기에 남나요?",
+          "a": "네. 브라우저 localStorage에만 저장됩니다."
+        }
+      ]
+    }
+  }
+}

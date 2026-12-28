@@ -1,20 +1,23 @@
 ---
 import ToolShell from '../../components/ToolShell.astro';
 import ShareExport from '../../components/ShareExport.astro';
+import SourceLink from '../../components/SourceLink.astro';
 import { UI } from '../../i18n/ui';
 import { LOCALE_JSON } from '../../lib/locale-json';
 import { STRINGS } from '../../lib/strings';
 import { LAST_VERIFIED } from '../../i18n/index';
 import { cheats } from '../../lib/data';
+import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
 const S = STRINGS[page.locale];
+const E = toolEditorial(page.locale, page.route);
 const categories = ['All', 'Player', 'Combat', 'Vehicles', 'Environment', 'Visual'] as const;
 ---
-<ToolShell page={page} level="Community Verified" note={`${S.communityDataNote} ${S.dataAttribution} gta6pocket.com, games.gg.`} facts={[
+<ToolShell page={page} level="Community Verified" note={`${S.communityDataNote} ${S.dataAttribution} gta6pocket.com, games.gg.`} editorial={E} facts={[
   { label: t.cheatsCount, value: `${cheats.length}` },
   { label: t.status, value: 'Community Verified' },
   { label: t.ps5, value: 'L1 + R1' },
@@ -76,6 +79,7 @@ const categories = ['All', 'Player', 'Combat', 'Vehicles', 'Environment', 'Visua
           </div>
           <div class="rounded border border-[#00F0FF]/30 bg-[#0B1220] px-2 py-1.5 text-base font-bold tracking-widest text-[#00F0FF] num">{c.code}</div>
           <div class="text-[11px] text-[#94A3B8]"><span class="font-semibold text-[#FF2A85]">{t.unlockChallenge}:</span> {c.unlock}</div>
+          <SourceLink url={c.source_url} />
         </article>
       ))}
     </div>

@@ -48,6 +48,8 @@ function compactTitle(h1: string, locale: Locale): string {
   if (base.length > maxBase) {
     base = base.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
   }
+  // Never leave a dangling ampersand or connector after truncation (e.g. "Équipement & | LeonidaCalc").
+  base = base.replace(/[\s&]+$/g, '').replace(/[·:：\-–—,，]+$/g, '').trim();
   return `${base}${suffix}`;
 }
 

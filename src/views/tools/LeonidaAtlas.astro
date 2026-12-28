@@ -5,21 +5,23 @@ import { LOCALE_JSON } from '../../lib/locale-json';
 import { REGIONS } from '../../i18n/lexicon';
 import { tr } from '../../i18n/table';
 import { officialFacts, mapPins } from '../../lib/data';
+import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
+const E = toolEditorial(page.locale, page.route);
 const layers = ['region', 'landmark'] as const;
 const layerLabel = (l: string) => l === 'region' ? t.region : t.foundPins;
 ---
-<ToolShell page={page} level="Community Verified" note={L.communityDataNote} facts={[
+<ToolShell page={page} level="Community Verified" note={L.communityDataNote} editorial={E} facts={[
   { label: t.foundPins, value: `${mapPins.length}` },
   { label: t.region, value: `${officialFacts.regions.length}` },
   { label: t.formula, value: 'SVG 1000×800 · localStorage' },
   { label: t.status, value: L.officialConfirmed },
 ]}>
-  <div class="vc-card p-4 space-y-3">
+  <div slot="controls" class="vc-card p-4 space-y-3">
     <div class="flex flex-wrap items-center gap-2">
       <label class="vc-label !mb-0" for="atlas-layer">{t.showPins}</label>
       <select id="atlas-layer" class="vc-input !w-auto min-w-[160px] !py-1.5 !text-xs" data-atlas-layer>
@@ -65,6 +67,7 @@ const layerLabel = (l: string) => l === 'region' ? t.region : t.foundPins;
     <div class="vc-card vc-glow p-5 space-y-3">
       <div class="text-xs text-[#94A3B8]">{t.foundPins}</div>
       <div class="text-3xl font-extrabold num text-[#00F0FF]" data-atlas-found>0 / {mapPins.length}</div>
+      <div class="rounded-lg border border-[#00F0FF]/25 bg-[#00F0FF]/5 p-2.5 text-xs num text-[#E5EEF7]">{mapPins.length} {t.showPins} · {officialFacts.regions.length} {t.region}</div>
       <div class="space-y-2 text-xs">
         {layers.map((l) => (
           <div class="flex items-center justify-between">

@@ -40,7 +40,8 @@
     "about",
     "privacy-policy",
     "terms",
-    "disclaimer"
+    "disclaimer",
+    "methodology"
   ],
   "hubRoutes": [
     "tools",

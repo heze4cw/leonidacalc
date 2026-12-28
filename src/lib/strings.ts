@@ -46,6 +46,17 @@ export interface PlayerStrings {
   dataAttribution: string;
   allCodes: string;
   noMatch: string;
+  oldToNew: string;
+  relatedContent: string;
+  featuredData: string;
+  viewSource: string;
+  reportError: string;
+  methodologyLink: string;
+  pcBoundary: string;
+  pcCommandsFramework: string;
+  howToStep1: string;
+  howToStep2: string;
+  howToStep3: string;
 }
 
 const EN: PlayerStrings = {
@@ -92,6 +103,17 @@ const EN: PlayerStrings = {
   example: 'Example',
   dataAttribution: 'Community data sourced and cross-checked from',
   allCodes: 'All codes',
+    relatedContent: 'Related tools & data',
+  featuredData: 'Featured in-game data',
+  viewSource: 'Source',
+  reportError: 'Report data error',
+  methodologyLink: 'Methodology & changelog',
+  pcBoundary: 'Official console baseline: PlayStation 5 / Xbox Series X|S, 30 FPS target, 212 GB max install. The PC edition is unannounced (Pending) — this page is a planning framework and hardware estimate, not official PC requirements.',
+  pcCommandsFramework: 'No PC console commands are published or implemented. This section is a console settings reference and a placeholder framework for future PC command documentation.',
+  howToStep1: 'Open the tool and review the clearly labeled inputs.',
+  howToStep2: 'Enter your own values or start from editable Model Estimate defaults.',
+  howToStep3: 'Read the live result and cross-check source-attributed data below.',
+  oldToNew: 'Old value → New value',
   noMatch: 'No matching entries',
 };
 
@@ -111,7 +133,18 @@ const DE: PlayerStrings = {
   storyChapters: 'Storykapitel & Missionen', moneyMethods: 'Geldverdienstmethoden', pcStatusTitle: 'PC-Veröffentlichungsstatus',
   pcConsoleBaseline: 'Konsolen-Basis (offiziell)', pcEstimateTitle: 'PC-Hardware- & Einstellungs-Schätzer', pcModTitle: 'PC-Mod-Planer',
   pcCommandsTitle: 'Konsolen-Leistung & Einstellungen', pcTrackerTitle: 'PC-Release-Tracker', example: 'Beispiel',
-  dataAttribution: 'Community-Datenquellen und Kreuzprüfung:', allCodes: 'Alle Codes', noMatch: 'Keine Treffer',
+  dataAttribution: 'Community-Datenquellen und Kreuzprüfung:', allCodes: 'Alle Codes',   relatedContent: 'Passende Rechner & Daten',
+  featuredData: 'Ausgewählte Spielwerte',
+  viewSource: 'Quelle',
+  reportError: 'Datenfehler melden',
+  methodologyLink: 'Methodik & Änderungsverlauf',
+  pcBoundary: 'Offizielle Konsolen-Basis: PlayStation 5 / Xbox Series X|S, 30 FPS Ziel, maximal 212 GB Installationsgröße. Die PC-Edition ist nicht angekündigt (Ausstehend) — diese Seite ist ein Planungsrahmen und eine Hardware-Schätzung, keine offiziellen PC-Anforderungen.',
+  pcCommandsFramework: 'Für PC wurden keine Konsolenbefehle veröffentlicht oder umgesetzt. Dieser Abschnitt ist eine Konsolen-Einstellungsreferenz und ein Platzhalter-Rahmen für künftige PC-Befehlsdokumentation.',
+  howToStep1: 'Öffne das Werkzeug und prüfe die klar gekennzeichneten Eingaben.',
+  howToStep2: 'Gib eigene Werte ein oder nutze editierbare Modellschätzungen als Startpunkt.',
+  howToStep3: 'Lies das Live-Ergebnis und gleiche die unten quellenbasierte Daten ab.',
+  oldToNew: 'Alter Wert → Neuer Wert',
+  noMatch: 'Keine Treffer',
 };
 
 const FR: PlayerStrings = {
@@ -130,7 +163,18 @@ const FR: PlayerStrings = {
   storyChapters: 'Chapitres et missions', moneyMethods: 'Moyens de gagner de l’argent', pcStatusTitle: 'Statut de la version PC',
   pcConsoleBaseline: 'Base console (officielle)', pcEstimateTitle: 'Estimateur PC matériel & réglages', pcModTitle: 'Planificateur de mods PC',
   pcCommandsTitle: 'Performances et réglages console', pcTrackerTitle: 'Suivi de sortie PC', example: 'Exemple',
-  dataAttribution: 'Données communautaires compilées et vérifiées depuis', allCodes: 'Tous les codes', noMatch: 'Aucun résultat',
+  dataAttribution: 'Données communautaires compilées et vérifiées depuis', allCodes: 'Tous les codes',   relatedContent: 'Outils et données associés',
+  featuredData: 'Valeurs en jeu à la une',
+  viewSource: 'Source',
+  reportError: 'Signaler une erreur de données',
+  methodologyLink: 'Méthodologie et journal des modifications',
+  pcBoundary: 'Base console officielle : PlayStation 5 / Xbox Series X|S, objectif 30 FPS, 212 Go maximum. L’édition PC n’est pas annoncée (En attente) — cette page est un cadre de planification et une estimation matérielle, pas des configurations PC officielles.',
+  pcCommandsFramework: 'Aucune commande console PC n’est publiée ni implémentée. Cette section est une référence des réglages console et un cadre provisoire pour une future documentation des commandes PC.',
+  howToStep1: 'Ouvrez l’outil et vérifiez les champs clairement étiquetés.',
+  howToStep2: 'Saisissez vos propres valeurs ou partez d’estimations de modèle modifiables.',
+  howToStep3: 'Lisez le résultat en direct et recoupez les données sourcées ci-dessous.',
+  oldToNew: 'Ancienne valeur → Nouvelle valeur',
+  noMatch: 'Aucun résultat',
 };
 
 const ES: PlayerStrings = {
@@ -149,7 +193,18 @@ const ES: PlayerStrings = {
   storyChapters: 'Capítulos y misiones', moneyMethods: 'Formas de ganar dinero', pcStatusTitle: 'Estado de la versión PC',
   pcConsoleBaseline: 'Base en consola (oficial)', pcEstimateTitle: 'Estimador de hardware y ajustes PC', pcModTitle: 'Planificador de mods PC',
   pcCommandsTitle: 'Rendimiento y ajustes en consola', pcTrackerTitle: 'Seguimiento de lanzamiento PC', example: 'Ejemplo',
-  dataAttribution: 'Datos comunitarios compilados y contrastados desde', allCodes: 'Todos los códigos', noMatch: 'Sin coincidencias',
+  dataAttribution: 'Datos comunitarios compilados y contrastados desde', allCodes: 'Todos los códigos',   relatedContent: 'Herramientas y datos relacionados',
+  featuredData: 'Datos destacados en juego',
+  viewSource: 'Fuente',
+  reportError: 'Informar de un error de datos',
+  methodologyLink: 'Metodología y registro de cambios',
+  pcBoundary: 'Base oficial de consola: PlayStation 5 / Xbox Series X|S, objetivo de 30 FPS y 212 GB máximos. La edición PC no está anunciada (Pendiente): esta página es un marco de planificación y una estimación de hardware, no requisitos oficiales de PC.',
+  pcCommandsFramework: 'No se han publicado ni implementado comandos de consola para PC. Esta sección es una referencia de ajustes de consola y un marco provisional para futura documentación de comandos PC.',
+  howToStep1: 'Abre la herramienta y revisa los campos claramente etiquetados.',
+  howToStep2: 'Introduce tus propios valores o parte de estimaciones de modelo editables.',
+  howToStep3: 'Lee el resultado en directo y contrasta los datos con fuente más abajo.',
+  oldToNew: 'Valor anterior → Valor nuevo',
+  noMatch: 'Sin coincidencias',
 };
 
 const IT: PlayerStrings = {
@@ -168,7 +223,18 @@ const IT: PlayerStrings = {
   storyChapters: 'Capitoli e missioni', moneyMethods: 'Modi per guadagnare', pcStatusTitle: 'Stato della versione PC',
   pcConsoleBaseline: 'Base console (ufficiale)', pcEstimateTitle: 'Stimatore hardware e impostazioni PC', pcModTitle: 'Pianificatore mod PC',
   pcCommandsTitle: 'Prestazioni e impostazioni console', pcTrackerTitle: 'Tracker uscita PC', example: 'Esempio',
-  dataAttribution: 'Dati community compilati e verificati da', allCodes: 'Tutti i codici', noMatch: 'Nessun risultato',
+  dataAttribution: 'Dati community compilati e verificati da', allCodes: 'Tutti i codici',   relatedContent: 'Strumenti e dati correlati',
+  featuredData: 'Dati in gioco in evidenza',
+  viewSource: 'Fonte',
+  reportError: 'Segnala un errore nei dati',
+  methodologyLink: 'Metodologia e registro modifiche',
+  pcBoundary: 'Base ufficiale console: PlayStation 5 / Xbox Series X|S, obiettivo 30 FPS, massimo 212 GB. L’edizione PC non è annunciata (In attesa): questa pagina è un quadro di pianificazione e una stima hardware, non requisiti PC ufficiali.',
+  pcCommandsFramework: 'Nessun comando console PC è stato pubblicato o implementato. Questa sezione è un riferimento alle impostazioni console e un quadro provvisorio per la futura documentazione dei comandi PC.',
+  howToStep1: 'Apri lo strumento e controlla i campi chiaramente etichettati.',
+  howToStep2: 'Inserisci i tuoi valori o parti da stime di modello modificabili.',
+  howToStep3: 'Leggi il risultato in tempo reale e confronta i dati con fonte qui sotto.',
+  oldToNew: 'Valore precedente → Nuovo valore',
+  noMatch: 'Nessun risultato',
 };
 
 const PTBR: PlayerStrings = {
@@ -187,7 +253,18 @@ const PTBR: PlayerStrings = {
   storyChapters: 'Capítulos e missões', moneyMethods: 'Formas de ganhar dinheiro', pcStatusTitle: 'Status da versão PC',
   pcConsoleBaseline: 'Base de console (oficial)', pcEstimateTitle: 'Estimador de hardware e ajustes PC', pcModTitle: 'Planejador de mods PC',
   pcCommandsTitle: 'Desempenho e ajustes de console', pcTrackerTitle: 'Rastreador de lançamento PC', example: 'Exemplo',
-  dataAttribution: 'Dados comunitários compilados e conferidos em', allCodes: 'Todos os códigos', noMatch: 'Nenhum resultado',
+  dataAttribution: 'Dados comunitários compilados e conferidos em', allCodes: 'Todos os códigos',   relatedContent: 'Ferramentas e dados relacionados',
+  featuredData: 'Dados do jogo em destaque',
+  viewSource: 'Fonte',
+  reportError: 'Reportar erro de dados',
+  methodologyLink: 'Metodologia e registro de alterações',
+  pcBoundary: 'Base oficial de console: PlayStation 5 / Xbox Series X|S, meta de 30 FPS e 212 GB máximos. A edição PC não foi anunciada (Pendente) — esta página é um quadro de planejamento e uma estimativa de hardware, não requisitos oficiais de PC.',
+  pcCommandsFramework: 'Nenhum comando de console para PC foi publicado ou implementado. Esta seção é uma referência de ajustes de console e um quadro provisório para futura documentação de comandos de PC.',
+  howToStep1: 'Abra a ferramenta e confira os campos claramente identificados.',
+  howToStep2: 'Insira seus próprios valores ou comece com estimativas de modelo editáveis.',
+  howToStep3: 'Leia o resultado ao vivo e confira os dados com fonte abaixo.',
+  oldToNew: 'Valor anterior → Novo valor',
+  noMatch: 'Nenhum resultado',
 };
 
 const JA: PlayerStrings = {
@@ -206,7 +283,18 @@ const JA: PlayerStrings = {
   storyChapters: 'ストーリー構成とミッション数', moneyMethods: '稼ぎ方一覧', pcStatusTitle: 'PC 版の状況',
   pcConsoleBaseline: '据置機の基準値（公式）', pcEstimateTitle: 'PC  hardware・設定推定ツール', pcModTitle: 'PC Mod 準備プランナー',
   pcCommandsTitle: '据置機の性能・設定リファレンス', pcTrackerTitle: 'PC 発売トラッカー', example: '例',
-  dataAttribution: 'コミュニティデータの照合元:', allCodes: '全コード', noMatch: '該当なし',
+  dataAttribution: 'コミュニティデータの照合元:', allCodes: '全コード',   relatedContent: '関連ツールとデータ',
+  featuredData: '注目のゲーム内データ',
+  viewSource: '出典',
+  reportError: 'データ誤記を報告',
+  methodologyLink: '検証方法と更新履歴',
+  pcBoundary: '公式据置機基準：PlayStation 5 / Xbox Series X|S、30FPS目標、最大212GB。PC版は未発表（発表待ち）で、このページは計画用の枠組みとハードウェア推定であり、公式PC要件ではありません。',
+  pcCommandsFramework: 'PC向けコンソールコマンドは発表も実装もされていません。この節は据置機の設定リファレンスであり、将来のPCコマンド文書のための仮枠組みです。',
+  howToStep1: 'ツールを開き、明示された入力項目を確認します。',
+  howToStep2: '自分の数値を入力するか、編集可能なモデル推定値から始めます。',
+  howToStep3: 'リアルタイム結果を読み、下の出典付きデータと照合します。',
+  oldToNew: '変更前 → 変更後',
+  noMatch: '該当なし',
 };
 
 const KO: PlayerStrings = {
@@ -225,7 +313,18 @@ const KO: PlayerStrings = {
   storyChapters: '스토리 챕터 및 미션 수', moneyMethods: '돈 버는 방법', pcStatusTitle: 'PC 버전 상태',
   pcConsoleBaseline: '콘솔 기준값 (공식)', pcEstimateTitle: 'PC 하드웨어·설정 추정기', pcModTitle: 'PC 모드 준비 플래너',
   pcCommandsTitle: '콘솔 성능·설정 레퍼런스', pcTrackerTitle: 'PC 출시 트래커', example: '예시',
-  dataAttribution: '커뮤니티 데이터 출처 및 교차 검증:', allCodes: '전체 코드', noMatch: '일치 항목 없음',
+  dataAttribution: '커뮤니티 데이터 출처 및 교차 검증:', allCodes: '전체 코드',   relatedContent: '관련 도구 및 데이터',
+  featuredData: '주요 게임 내 데이터',
+  viewSource: '출처',
+  reportError: '데이터 오류 제보',
+  methodologyLink: '검증 방법 및 변경 이력',
+  pcBoundary: '공식 콘솔 기준: PlayStation 5 / Xbox Series X|S, 30FPS 목표, 최대 212GB. PC 판은 공식 발표 대기이며, 이 페이지는 계획 프레임워크와 하드웨어 추정치로 공식 PC 사양이 아닙니다.',
+  pcCommandsFramework: 'PC용 콘솔 명령은 공개되거나 구현된 것이 없습니다. 이 섹션은 콘솔 설정 레퍼런스이며 향후 PC 명령 문서를 위한 임시 틀입니다.',
+  howToStep1: '도구를 열고 명확히 표시된 입력 항목을 확인합니다.',
+  howToStep2: '직접 입력하거나 편집 가능한 모델 추정치에서 시작합니다.',
+  howToStep3: '실시간 결과를 읽고 아래 출처 표시 데이터와 교차 확인합니다.',
+  oldToNew: '변경 전 → 변경 후',
+  noMatch: '일치 항목 없음',
 };
 
 export const STRINGS: Record<Locale, PlayerStrings> = {

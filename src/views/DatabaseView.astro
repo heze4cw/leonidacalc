@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FactCapsule from '../components/FactCapsule.astro';
 import AdSlot from '../components/AdSlot.astro';
+import SourceLink from '../components/SourceLink.astro';
 import { UI } from '../i18n/ui';
-import { VEHICLE_CLASSES, PROPERTY_TYPES, WILDLIFE_TYPES, REGIONS } from '../i18n/lexicon';
+import { VEHICLE_CLASSES, WEAPON_CLASSES, PROPERTY_TYPES, WILDLIFE_TYPES, REGIONS } from '../i18n/lexicon';
 import { tr } from '../i18n/table';
 import { localizedPath, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
@@ -63,7 +64,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
               {topSpeedsTested.map((v, i) => (
                 <tr>
                   <td class="num font-bold text-[#FF2A85]">{i + 1}</td>
-                  <td class="font-semibold text-[#E5EEF7]">{v.name}</td>
+                  <td class="font-semibold text-[#E5EEF7]">{v.name}<SourceLink url={v.source_url} /></td>
                   <td class="num font-bold text-[#00F0FF]">{fmt(v.speedKmh)}</td>
                   <td class="num">{fmt(v.speedMph)}</td>
                   <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE[v.verification_level]]}>{levelLabel(v.verification_level, page.locale)}</span></td>
@@ -87,7 +88,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
         {route === 'database/weapons' && (
           <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-class>
             <option value="">{t.all}</option>
-            {weaponClasses.map((c) => <option value={c}>{c}</option>)}
+            {weaponClasses.map((c) => <option value={c}>{tr(WEAPON_CLASSES, c, page.locale) || c}</option>)}
           </select>
         )}
         {route === 'database/properties-businesses' && (
@@ -120,7 +121,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
                   <tr data-search={`${v.name} ${v.class || ''}`} data-class={v.class || ''} data-name={v.name}
                       data-speed={v.speed ?? -1} data-acceleration={v.acceleration ?? -1} data-handling={v.handling ?? -1}
                       data-sellprice={v.sellPrice ?? -1} data-registration={v.registrationCost ?? -1}>
-                    <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{v.name}</td>
+                    <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{v.name}<SourceLink url={v.source_url} /></td>
                     <td class="text-[#94A3B8] text-xs">{tr(VEHICLE_CLASSES, v.class, page.locale) || v.class || '—'}</td>
                     <td class="num font-bold text-[#00F0FF]">{pct(v.speed)}</td>
                     <td class="num">{pct(v.acceleration)}</td>
@@ -156,8 +157,8 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
                 <tr data-search={`${w.name} ${w.class || ''}`} data-class={w.class || ''} data-name={w.name}
                     data-damage={w.damage ?? -1} data-accuracy={w.accuracy ?? -1} data-handling={w.handling ?? -1}
                     data-range={w.range ?? -1} data-price={w.price ?? -1}>
-                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{w.name}</td>
-                  <td class="text-[#94A3B8] text-xs">{w.class || '—'}</td>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{w.name}<SourceLink url={w.source_url} /></td>
+                  <td class="text-[#94A3B8] text-xs">{tr(WEAPON_CLASSES, w.class, page.locale) || w.class || '—'}</td>
                   <td class="num font-bold text-[#00F0FF]">{pct(w.damage)}</td>
                   <td class="num">{pct(w.accuracy)}</td>
                   <td class="num">{pct(w.handling)}</td>
@@ -184,7 +185,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
             <tbody>
               {properties.map((p) => (
                 <tr data-search={`${p.name} ${p.kind} ${p.area}`} data-type={p.kind} data-name={p.name} data-price={p.price ?? -1}>
-                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{p.name}</td>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{p.name}<SourceLink url={p.source_url} /></td>
                   <td class="text-[#94A3B8] text-xs">{p.kind}</td>
                   <td class="text-xs">{p.area}</td>
                   <td class="num font-bold text-[#00F0FF]">${fmt(p.price)}</td>
@@ -220,7 +221,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
             <tbody>
               {radio.map((r) => (
                 <tr data-search={`${r.name} ${r.genre} ${r.hosts}`} data-name={r.name} data-songs={r.songs ?? -1}>
-                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{r.name}</td>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{r.name}<SourceLink url={r.source_url} /></td>
                   <td class="text-[#94A3B8] text-xs">{r.genre}</td>
                   <td class="num font-bold text-[#00F0FF]">{fmt(r.songs)}</td>
                   <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['Community Verified']]}>{levelLabel('Community Verified', page.locale)}</span></td>
@@ -273,7 +274,7 @@ const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0
             <tbody>
               {heists.slice(0, 12).map((h) => (
                 <tr>
-                  <td class="font-semibold text-[#E5EEF7]">{h.name}</td>
+                  <td class="font-semibold text-[#E5EEF7]">{h.name}<SourceLink url={h.source_url} /></td>
                   <td class="text-xs text-[#94A3B8]">{h.kind}</td>
                   <td class="num font-bold text-[#00F0FF]">{h.payText}</td>
                   <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>

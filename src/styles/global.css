@@ -186,9 +186,7 @@ body {
 }
 .vc-bottom-nav a.is-active, .vc-bottom-nav a:hover { color: var(--vc-cyan); }
 
-/* AdSense zero-CLS containers */
-.vc-ad-250 { min-height: 250px; }
-.vc-ad-90 { min-height: 90px; }
+/* Related content modules replaced the former fixed-height blank ad reservations. */
 
 /* Keycap badges */
 .vc-key {

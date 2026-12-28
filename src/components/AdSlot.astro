@@ -1,6 +1,83 @@
 ---
-interface Props { size?: '250' | '90'; label: string; }
-const { size = '250', label } = Astro.props;
+/**
+ * Compact contextual content module (Related tools + featured in-game data).
+ * Replaces the former fixed-height empty dark ad reservation that rendered as a
+ * large blank rectangle on every page. The real ad script remains in BaseLayout
+ * between main content and footer, and stays hidden until it actually renders.
+ */
+import { LOCALES, localizedPath, routeWithoutLocale, type Locale } from '../i18n/index';
+import { PAGE_NAMES } from '../i18n/pages';
+import { STRINGS } from '../lib/strings';
+import { community } from '../lib/data';
+
+interface Props { size?: '250' | '90'; label?: string; }
+const pathname = Astro.url.pathname || '/';
+const parsed = routeWithoutLocale(pathname.replace(/^\/+|\/+$/g, ''));
+const locale: Locale = (LOCALES as readonly string[]).includes(parsed.locale) ? parsed.locale : 'en';
+const route = parsed.key;
+const S = STRINGS[locale];
+const channel = (route.split('/')[0] || 'home') as 'home' | 'tools' | 'pc' | 'trackers' | 'database' | 'guides';
+
+const RELATED: Record<typeof channel, string[]> = {
+  home: ['tools/money-per-hour', 'trackers/collectibles', 'database/vehicles', 'pc/settings-optimizer'],
+  tools: ['tools/heist-splitter', 'tools/loadout-calculator', 'tools/cheat-pad', 'database/weapons'],
+  pc: ['pc/settings-optimizer', 'pc/release-specs-tracker', 'pc/mod-conflict-planner', 'pc/console-commands'],
+  trackers: ['trackers/100-percent-checklist', 'trackers/story-strangers', 'trackers/trophies-achievements', 'trackers/collectibles'],
+  database: ['database/vehicles', 'database/weapons', 'database/properties-businesses', 'database/radio-stations'],
+  guides: ['guides/fastest-ways-to-make-money', 'guides/map-regions-overview', 'guides/cheats-trophies-rules', 'database/vehicles'],
+};
+
+const FACTS: Record<typeof channel, { label: string; value: string }[]> = {
+  home: [
+    { label: S.topSpeedLeaderboard, value: `${community.topSpeedsTested[0].speedMph} mph · ${community.topSpeedsTested[0].name}` },
+    { label: S.bankPayouts, value: `${community.heists[0].payText} · ${community.heists[0].name}` },
+  ],
+  tools: [
+    { label: S.allCodes, value: `${community.cheats.length} · ${community.cheats[0].name} ${community.cheats[0].code}` },
+    { label: S.moneyMethods, value: `${community.moneyMethods.length} · ${community.heists[0].payText} · ${community.heists[0].name}` },
+  ],
+  pc: [
+    { label: S.pcConsoleBaseline, value: '30 FPS · 212 GB · PS5 / Xbox Series X|S' },
+    { label: S.topSpeedLeaderboard, value: `${community.topSpeedsTested[0].speedMph} mph · ${community.topSpeedsTested[0].name}` },
+  ],
+  trackers: [
+    { label: S.storyChapters, value: `${community.chapters.length} · ${community.chapters.reduce((n, c) => n + c.mainMissions, 0)}` },
+    { label: S.collectibleTotals, value: `${community.collectibles.length} · ${community.collectibles[0].totalInGame}` },
+  ],
+  database: [
+    { label: S.topSpeedLeaderboard, value: `${community.topSpeedsTested[0].speedMph} mph · ${community.topSpeedsTested[0].name}` },
+    { label: S.bankPayouts, value: `${community.heists[0].payText} · ${community.heists[0].name}` },
+  ],
+  guides: [
+    { label: S.garagePrices, value: `${community.properties.length} · ${community.properties[0].name} (${community.properties[0].acquisition})` },
+    { label: S.collectibleTotals, value: `${community.collectibles.length} · ${community.collectibles[0].totalInGame}` },
+  ],
+};
+
+const items = RELATED[channel].map((r) => ({
+  route: r,
+  name: PAGE_NAMES[locale][r as keyof typeof PAGE_NAMES] || r,
+  href: localizedPath(r, locale),
+}));
+const facts = FACTS[channel];
 ---
-<!-- AdSense Slot: fixed-height zero-CLS reservation (no visible placeholder text) -->
-<aside class:list={['vc-card border-dashed bg-[#0B1220]/60', size === '250' ? 'vc-ad-250' : 'vc-ad-90']} aria-label={label}></aside>
+<section class="vc-card p-4 mt-6" data-related-module data-context={channel} aria-label={S.relatedContent}>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <h2 class="text-sm font-bold text-[#00F0FF]">{S.relatedContent}</h2>
+    <a href={localizedPath(channel === 'home' ? '' : channel, locale)} class="text-[11px] font-semibold text-[#FF2A85] hover:underline">→</a>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+    {items.map((it) => (
+      <a href={it.href} class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-2.5 text-xs font-semibold text-[#E5EEF7] hover:border-[#00F0FF] hover:text-[#00F0FF] transition-colors">
+        {it.name}
+      </a>
+    ))}
+  </div>
+  <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2">
+    {facts.map((f) => (
+      <div class="rounded-lg border border-[#1F2937]/80 bg-[#0B1220]/70 px-3 py-2 text-[11px] leading-relaxed">
+        <span class="font-bold text-[#94A3B8]">{f.label}: </span><span class="num text-[#E5EEF7]">{f.value}</span>
+      </div>
+    ))}
+  </div>
+</section>

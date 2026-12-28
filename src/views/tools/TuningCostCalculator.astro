@@ -5,11 +5,14 @@ import { LOCALE_JSON } from '../../lib/locale-json';
 import { VEHICLE_CLASSES } from '../../i18n/lexicon';
 import { tr } from '../../i18n/table';
 import { vehicles, sim } from '../../lib/data';
+import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
+const E = toolEditorial(page.locale, page.route);
+const rate = sim('defaultHourlyRate');
 const tuneRows = [
   { key: 'engineTune', opts: [
     { price: 0, gain: 0, label: '0' },
@@ -38,14 +41,19 @@ const tuneRows = [
     { price: sim('tuneVisual'), gain: 0, label: '2' },
   ] },
 ];
+const PRESET_LEVELS = ['3', '2', '1', '0', '0'];
+const initialTotal = tuneRows.reduce((n, row, i) => n + (row.opts.find((o) => o.label === PRESET_LEVELS[i])?.price || 0), 0);
+const initialGain = tuneRows.reduce((n, row, i) => n + (row.opts.find((o) => o.label === PRESET_LEVELS[i])?.gain || 0), 0);
+const initialHours = rate > 0 ? initialTotal / rate : 0;
+const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 ---
-<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} editorial={E} dataRate={rate} facts={[
   { label: t.rows, value: `${vehicles.length}` },
   { label: t.formula, value: 'Σ Tuning Parts' },
   { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },
   { label: t.status, value: L.modelEstimate },
 ]}>
-  <div class="vc-card p-4 space-y-4">
+  <div slot="controls" class="vc-card p-4 space-y-4">
     <div>
       <label class="vc-label" for="tc-base">{t.vehicleBase}</label>
       <select id="tc-base" class="vc-input">
@@ -56,7 +64,7 @@ const tuneRows = [
       <div>
         <label class="vc-label" for={`tc-${i}`}>{t[row.key as keyof typeof t]}</label>
         <select id={`tc-${i}`} class="vc-input" data-tune-sel>
-          {row.opts.map((o) => <option value={o.label} data-price={o.price} data-gain={o.gain}>{o.label === '0' ? '—' : `LV ${o.label} · $${o.price.toLocaleString('en-US')}`}</option>)}
+          {row.opts.map((o) => <option value={o.label} selected={o.label === PRESET_LEVELS[i]} data-price={o.price} data-gain={o.gain}>{o.label === '0' ? '—' : `LV ${o.label} · $${o.price.toLocaleString('en-US')}`}</option>)}
         </select>
       </div>
     ))}
@@ -66,17 +74,17 @@ const tuneRows = [
     <div class="vc-card vc-glow p-5 space-y-4">
       <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
         <div class="text-xs text-[#94A3B8]">{t.tuningTotal}</div>
-        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>$0</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>${fmt(initialTotal)}</div>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.performanceGain}</div>
-          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-gain>+0%</div>
-          <div class="vc-bar-track mt-2"><div class="vc-bar-fill" data-out-bar style="width:0%"></div></div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-gain>+{initialGain.toFixed(1)}%</div>
+          <div class="vc-bar-track mt-2"><div class="vc-bar-fill" data-out-bar style={`width:${Math.min(100, initialGain)}%`}></div></div>
         </div>
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.hoursNeeded}</div>
-          <div class="mt-1 text-lg font-bold num" data-out-hours>0</div>
+          <div class="mt-1 text-lg font-bold num" data-out-hours>{initialHours.toFixed(1)}</div>
         </div>
       </div>
     </div>

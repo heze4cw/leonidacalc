@@ -1,0 +1,13 @@
+---
+/** Compact clickable source attribution for a single dataset row. */
+interface Props { url?: string; }
+const { url } = Astro.props;
+let host = '';
+if (url) {
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { host = ''; }
+}
+---
+{url && host && (
+  <a href={url} target="_blank" rel="nofollow noopener" title={url}
+     class="mt-0.5 block text-[10px] font-normal text-[#00F0FF]/80 hover:text-[#00F0FF] hover:underline">↗ {host}</a>
+)}

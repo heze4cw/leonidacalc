@@ -1,6 +1,68 @@
 {
   "verification_level": "Official Confirmed",
-  "source": "Rockstar Games first-party updates — validated by scripts/validate-and-sync.mjs",
+  "source": "Rockstar Games first-party updates and community source links — validated by scripts/validate-and-sync.mjs and scripts/validate-data.mjs",
   "lastVerified": "2026-12-28",
-  "entries": []
+  "entries": [
+    {
+      "date": "2026-12-28",
+      "route": "site-wide",
+      "field": "Verification taxonomy",
+      "old_value": "Pending Official Rockstar Announcement (blank placeholder cards)",
+      "new_value": "Official Confirmed / Community Verified / In-Game Tested / Model Estimate / Pending",
+      "source_url": "https://www.rockstargames.com/VI"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "database/vehicles",
+      "field": "Verified vehicle rows",
+      "old_value": "12 official placeholder rows",
+      "new_value": "548 Community Verified vehicles with per-row source links",
+      "source_url": "https://gta6pocket.com/en/vehicles/"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "database/weapons",
+      "field": "Weapon prices & damage ratings",
+      "old_value": "0 verified rows",
+      "new_value": "197 In-Game Tested weapons with menu damage ratings and Ammu-Nation prices",
+      "source_url": "https://gta6pocket.com/en/weapons/"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/loadout-calculator",
+      "field": "Fire rate (RPM)",
+      "old_value": "Class-based RPM guess presented as a fixed default",
+      "new_value": "Editable user-supplied RPM, default 600, explicitly labeled Model Estimate",
+      "source_url": "https://gta6pocket.com/en/weapons/"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/heist-splitter",
+      "field": "Worked example #1 (payout 1,000,000 / setup 15,000 / host 25% / crew 2)",
+      "old_value": "$393,750 per player",
+      "new_value": "$369,375 per player"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/loadout-calculator",
+      "field": "Worked example #2 (Mason & Keen Longshot + Vom Feuer VF5 + Heavy Barrel + AP Ammo, 90 RPM)",
+      "old_value": "$31,925 · 79 DPS · 1.3 h",
+      "new_value": "$28,850 · 145 DPS · 1.2 h"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/tuning-cost-calculator",
+      "field": "Worked example #1 (Engine LV3 + Brakes LV2 + Suspension LV1)",
+      "old_value": "$65,000 · +19.3% gain · 2.6 h",
+      "new_value": "$62,000 · +18.8% gain · 2.5 h"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/cheat-pad",
+      "field": "Cheat sequences",
+      "old_value": "0 verified codes",
+      "new_value": "61 Community Verified D-pad sequences with per-card source links",
+      "source_url": "https://gta6pocket.com/en/cheats/"
+    }
+  ]
 }

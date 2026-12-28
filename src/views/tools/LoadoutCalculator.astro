@@ -1,57 +1,88 @@
 ---
 import ToolShell from '../../components/ToolShell.astro';
+import SourceLink from '../../components/SourceLink.astro';
 import { UI } from '../../i18n/ui';
 import { LOCALE_JSON } from '../../lib/locale-json';
-import { ATTACHMENTS } from '../../i18n/lexicon';
+import { ATTACHMENTS, WEAPON_CLASSES } from '../../i18n/lexicon';
 import { tr } from '../../i18n/table';
-import { sim } from '../../lib/data';
+import { weapons, sim } from '../../lib/data';
+import {
+  ATTACHMENTS as GEAR_ATTACHMENTS, DEFAULT_WEAPON_NAME, DEFAULT_SECONDARY_NAME,
+  DEFAULT_ATTACHMENTS, DEFAULT_RPM, loadoutResult,
+} from '../../lib/loadout';
+import { levelLabel } from '../../lib/verification';
+import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
+
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
-const attachments = [
-  { key: 'suppressor', price: sim('attachmentSuppressor') },
-  { key: 'extended_mag', price: sim('attachmentExtendedMag') },
-  { key: 'holo_sight', price: sim('attachmentHoloSight') },
-  { key: 'heavy_barrel', price: sim('attachmentHeavyBarrel') },
-  { key: 'ap_ammo', price: sim('attachmentApAmmo') },
-];
-const slots = [
-  { label: t.primaryWeapon, price: sim('demoWeaponPrimary'), dps: 100 },
-  { label: t.secondaryWeapon, price: sim('demoWeaponSecondary'), dps: 60 },
-  { label: t.meleeWeapon, price: sim('demoWeaponMelee'), dps: 20 },
-];
+const E = toolEditorial(page.locale, page.route);
+const rate = sim('defaultHourlyRate');
+const initial = loadoutResult(DEFAULT_WEAPON_NAME, DEFAULT_SECONDARY_NAME, DEFAULT_ATTACHMENTS, rate, DEFAULT_RPM);
+const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+const example2 = loadoutResult('Mason & Keen Longshot', 'Vom Feuer VF5', ['heavy_barrel', 'ap_ammo'], rate, 90);
+const example3 = loadoutResult('ADB FRA', 'Vom Feuer VF5', ['holo_sight'], rate, DEFAULT_RPM);
+const primaryOptions = weapons.filter((w) => !['Melee', 'Grenades and thrown weapons', 'Grenade launchers', 'Rocket launcher'].includes(w.class));
 ---
-<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
-  { label: t.rows, value: '0' },
-  { label: t.formula, value: 'Σ Slots + Attachments' },
-  { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },
-  { label: t.status, value: L.modelEstimate },
-]}>
-  <div class="vc-card p-4 space-y-4">
-    {slots.map((s, i) => (
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <div>
-          <label class="vc-label" for={`loadout-price-${i}`}>{s.label} · {t.price}</label>
-          <input id={`loadout-price-${i}`} class="vc-input num" type="number" min="0" step="1000" value={s.price} data-weapon-price />
-        </div>
-        <div>
-          <label class="vc-label" for={`loadout-dps-${i}`}>{s.label} · {t.dps}</label>
-          <input id={`loadout-dps-${i}`} class="vc-input num" type="number" min="0" step="5" value={s.dps} data-weapon-dps />
-        </div>
-      </div>
-    ))}
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} dataRate={rate}
+  editorial={E} showEditorialExamples={false}
+  facts={[
+    { label: t.rows, value: `${primaryOptions.length}` },
+    { label: t.formula, value: 'Damage × 10 × RPM/60 × Π(mods)' },
+    { label: t.hourlyRate, value: `$${fmt(rate)}` },
+    { label: t.status, value: L.modelEstimate },
+  ]}>
+  <div slot="controls" class="vc-card p-4 space-y-4">
     <div>
-      <div class="vc-label">{t.attachments}</div>
+      <label class="vc-label" for="lo-primary">{E.primaryLabel} · <span class="text-[#2ED573]">{levelLabel('In-Game Tested', page.locale)}</span></label>
+      <select id="lo-primary" class="vc-input" data-lo-primary>
+        {primaryOptions.map((w) => (
+          <option value={w.name} selected={w.name === DEFAULT_WEAPON_NAME} data-price={w.price} data-damage={w.damage}>
+            {w.name} · {tr(WEAPON_CLASSES, w.class, page.locale) || w.class} · ${fmt(w.price)}
+          </option>
+        ))}
+      </select>
+      <SourceLink url={initial.primary.source_url} />
+    </div>
+    <div>
+      <label class="vc-label" for="lo-secondary">{E.secondaryLabel}</label>
+      <select id="lo-secondary" class="vc-input" data-lo-secondary>
+        {primaryOptions.map((w) => (
+          <option value={w.name} selected={w.name === DEFAULT_SECONDARY_NAME} data-price={w.price}>
+            {w.name} · ${fmt(w.price)}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <div class="vc-label flex flex-wrap items-center gap-2">{t.attachments} · <span class="text-[#F5C518]">{levelLabel('Model Estimate', page.locale)}</span></div>
       <div class="space-y-2">
-        {attachments.map((a) => (
-          <label class="flex items-center justify-between gap-2 rounded border border-[#1F2937] bg-[#0B1220] px-3 py-2 text-xs cursor-pointer">
-            <span class="flex items-center gap-2"><input type="checkbox" data-attach data-price={a.price} class="accent-[#00F0FF]" />{tr(ATTACHMENTS, a.key, page.locale)}</span>
-            <span class="num text-[#94A3B8]">${a.price.toLocaleString('en-US')}</span>
+        {GEAR_ATTACHMENTS.map((a) => (
+          <label class="flex flex-wrap items-center justify-between gap-2 rounded border border-[#1F2937] bg-[#0B1220] px-3 py-2 text-xs cursor-pointer">
+            <span class="flex items-center gap-2">
+              <input type="checkbox" data-attach data-key={a.key} data-mod={a.dpsMod}
+                class="accent-[#00F0FF]" checked={DEFAULT_ATTACHMENTS.includes(a.key)} />
+              {tr(ATTACHMENTS, a.key, page.locale)}
+              <span class="num text-[10px] text-[#64748B]">×{a.dpsMod}</span>
+            </span>
+            <span class="flex items-center gap-1">
+              <span class="text-[#94A3B8]">$</span>
+              <input type="number" min="0" step="500" value={a.price} data-attach-price
+                class="vc-input num !w-24 !py-1 !text-xs" aria-label={tr(ATTACHMENTS, a.key, page.locale)} />
+            </span>
           </label>
         ))}
       </div>
+    </div>
+    <div>
+      <label class="vc-label" for="lo-rpm">{E.rpmAssumption} · <span class="text-[#F5C518]">{levelLabel('Model Estimate', page.locale)}</span></label>
+      <input id="lo-rpm" class="vc-input num" type="number" min="30" max="1200" step="10" value={DEFAULT_RPM} data-lo-rpm />
+    </div>
+    <div>
+      <label class="vc-label" for="lo-rate">{t.hourlyRate} ($ / {E.hourUnit}) · <span class="text-[#F5C518]">{levelLabel('Model Estimate', page.locale)}</span></label>
+      <input id="lo-rate" class="vc-input num" type="number" min="1" step="1000" value={rate} data-lo-rate />
     </div>
   </div>
 
@@ -59,18 +90,88 @@ const slots = [
     <div class="vc-card vc-glow p-5 space-y-4">
       <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
         <div class="text-xs text-[#94A3B8]">{t.loadoutTotal}</div>
-        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>$0</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-total>${fmt(initial.purchase)}</div>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.dps}</div>
-          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-dps>0</div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-dps>{fmt(initial.dps)}</div>
         </div>
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.hoursNeeded}</div>
-          <div class="mt-1 text-lg font-bold num" data-out-hours>0</div>
+          <div class="mt-1 text-lg font-bold num" data-out-hours>{initial.hours.toFixed(1)}</div>
         </div>
+      </div>
+      <div class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-3 text-[11px] leading-relaxed text-[#94A3B8]" data-out-formula>
+        E = {fmt(initial.rpm)} RPM · {E.formulaNote}
       </div>
     </div>
   </div>
+
+  <div slot="below">
+    <div class="vc-card p-4 space-y-3">
+      <h2 class="text-sm font-bold text-[#00F0FF]">{E.examplesTitle}</h2>
+      <div class="space-y-2 text-xs">
+        {[
+          { name: `${initial.primary.name} + ${initial.mods.map((m) => tr(ATTACHMENTS, m.key, page.locale)).join(' + ')}`, total: initial.purchase, dps: initial.dps },
+          { name: `${example2.primary.name} + ${example2.mods.map((m) => tr(ATTACHMENTS, m.key, page.locale)).join(' + ')}`, total: example2.purchase, dps: example2.dps },
+          { name: `${example3.primary.name} + ${example3.mods.map((m) => tr(ATTACHMENTS, m.key, page.locale)).join(' + ')}`, total: example3.purchase, dps: example3.dps },
+        ].map((ex) => (
+          <div class="rounded border border-[#1F2937] bg-[#0B1220] p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-[#E5EEF7]">{ex.name}</span>
+            <span class="num text-[#00F0FF]">${fmt(ex.total)} · {fmt(ex.dps)} DPS</span>
+          </div>
+        ))}
+      </div>
+      <p class="text-[11px] leading-relaxed text-[#64748B]">{E.assumptions}</p>
+    </div>
+  </div>
 </ToolShell>
+
+<script define:vars={{ defaultPrimary: DEFAULT_WEAPON_NAME, defaultSecondary: DEFAULT_SECONDARY_NAME, defaultAttachments: DEFAULT_ATTACHMENTS, defaultRate: rate, defaultRpm: DEFAULT_RPM }}>
+  const root = document.querySelector('[data-tool="tools/loadout-calculator"]');
+  if (root) {
+    const q = (sel) => root.querySelector(sel);
+    const primary = q('[data-lo-primary]');
+    const secondary = q('[data-lo-secondary]');
+    const rateEl = q('[data-lo-rate]');
+    const rpmEl = q('[data-lo-rpm]');
+    const attaches = [...root.querySelectorAll('[data-attach]')];
+    const fmt = (n) => Math.round(n).toLocaleString('en-US');
+    const calc = () => {
+      const p = primary.selectedOptions[0];
+      const s = secondary.selectedOptions[0];
+      const r = Number(rateEl.value) || 0;
+      const rpm = Number(rpmEl.value) || defaultRpm;
+      let modFactor = 1;
+      let attachPrice = 0;
+      attaches.forEach((a) => {
+        if (a.checked) {
+          modFactor *= Number(a.dataset.mod || 1);
+          const priceInput = a.parentElement.querySelector('[data-attach-price]');
+          attachPrice += Number(priceInput?.value) || 0;
+        }
+      });
+      const total = (Number(p?.dataset.price) || 0) + (Number(s?.dataset.price) || 0) + attachPrice;
+      const dps = (Number(p?.dataset.damage) || 0) * 10 * (rpm / 60) * modFactor;
+      const hours = r > 0 ? total / r : 0;
+      const set = (sel, val) => { const el = q(sel); if (el) el.textContent = val; };
+      set('[data-out-total]', `$${fmt(total)}`);
+      set('[data-out-dps]', fmt(dps));
+      set('[data-out-hours]', hours.toFixed(1));
+      set('[data-out-formula]', `E = ${fmt(rpm)} RPM · ${(Number(p?.dataset.damage) || 0).toFixed(1)} × 10 × ${(rpm / 60).toFixed(1)} × ${modFactor.toFixed(3)} = ${fmt(dps)} DPS`);
+    };
+    const applyExample = () => {
+      primary.value = defaultPrimary;
+      secondary.value = defaultSecondary;
+      rateEl.value = String(defaultRate);
+      rpmEl.value = String(defaultRpm);
+      attaches.forEach((a) => { a.checked = defaultAttachments.includes(a.dataset.key); });
+      calc();
+    };
+    root.addEventListener('tool-example', applyExample);
+    root.addEventListener('tool-reset', applyExample);
+    root.querySelectorAll('[data-lo-primary], [data-lo-secondary], [data-lo-rate], [data-lo-rpm], [data-attach], [data-attach-price]').forEach((el) => el.addEventListener('input', calc));
+    calc();
+  }
+</script>

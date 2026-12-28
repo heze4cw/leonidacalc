@@ -9,6 +9,7 @@ import TrackerView from '../views/TrackerView.astro';
 import DatabaseView from '../views/DatabaseView.astro';
 import GuideView from '../views/GuideView.astro';
 import TrustView from '../views/TrustView.astro';
+import MethodologyView from '../views/MethodologyView.astro';
 import DetailView from '../views/DetailView.astro';
 
 export function getStaticPaths() {
@@ -30,5 +31,6 @@ const r = page.route;
   r.startsWith('trackers/') ? <TrackerView page={page} /> :
   r.startsWith('database/') ? <DatabaseView page={page} /> :
   r.startsWith('guides/') ? <GuideView page={page} /> :
+  r === 'methodology' ? <MethodologyView page={page} /> :
   <TrustView page={page} />
 )}

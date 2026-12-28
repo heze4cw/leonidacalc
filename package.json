@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/gen-redirects.mjs && astro build",
+    "validate": "node scripts/verify-tool-examples.mjs && node scripts/check-seo.mjs && node scripts/validate-data.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

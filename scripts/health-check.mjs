@@ -38,16 +38,20 @@ const htmlSet = new Set(htmlFiles.map((f) => '/' + path.relative(DIST, f).replac
 const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(/\\/g, '/')));
 
 // 1. Static build integrity
+const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
+const expectedPages = (manifest.coreRoutes.length + manifest.hubRoutes.length + manifest.detailRoutes.length) * 8;
+const expectedPerLocale = expectedPages / 8;
+const expectedSitemap = (manifest.coreRoutes.length + manifest.hubRoutes.length) * 8;
 {
   const rows = [];
-  rows.push(note('HTML 页面数', htmlFiles.length, htmlFiles.length === 376, `expect 376`));
+  rows.push(note('HTML 页面数', htmlFiles.length, htmlFiles.length === expectedPages, `expect ${expectedPages}`));
   const locales = {};
   for (const f of htmlFiles) {
     const seg = path.relative(DIST, f).replace(/\\/g, '/').split('/')[0];
     const loc = ['de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'].includes(seg) ? seg : 'en';
     locales[loc] = (locales[loc] || 0) + 1;
   }
-  rows.push(note('8 语种各 47 页', Object.values(locales).every((n) => n === 47) && Object.keys(locales).length === 8, JSON.stringify(locales)));
+  rows.push(note(`8 语种各 ${expectedPerLocale} 页`, Object.values(locales).every((n) => n === expectedPerLocale) && Object.keys(locales).length === 8, JSON.stringify(locales)));
   const totalBytes = files.reduce((n, f) => n + fs.statSync(f).size, 0);
   rows.push(note('静态文件总数/体积', `${files.length} files / ${(totalBytes / 1048576).toFixed(2)} MB`, true));
 
@@ -91,7 +95,7 @@ const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(
   }
   const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  rows.push(note('Sitemap URL 数', locs.length, locs.length === 280, 'stage1 = 35 routes × 8 locales'));
+  rows.push(note('Sitemap URL 数', locs.length, locs.length === expectedSitemap, `stage1 = ${expectedSitemap / 8} routes × 8 locales`));
   rows.push(note('Sitemap 全部 https 主域名', locs.every((u) => u.startsWith(SITE + '/')), locs.every((u) => u.startsWith(SITE + '/'))));
   rows.push(note('单一 sitemap.xml（无 index/分片）', !fs.existsSync(path.join(DIST, 'sitemap-index.xml')) && !fs.existsSync(path.join(DIST, 'sitemap-0.xml'))));
   const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');

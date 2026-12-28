@@ -133,6 +133,18 @@ Boat | Boot | Bateau | Barco | Barca | Barco | ボート | 보트
 Industrial | Nutzfahrzeug | Utilitaire | Industrial | Industrial | Industrial | 産業車両 | 산업 차량
 `);
 
+export const WEAPON_CLASSES = parseTable(`
+Assault rifles | Sturmgewehre | Fusils d’assaut | Rifles de asalto | Fucili d’assalto | Fuzis de assalto | アサルトライフル | 돌격소총
+Submachine guns | Maschinenpistolen | Pistolets-mitrailleurs | Subfusiles | Pistole mitragliatrici | Submetralhadoras | サブマシンガン | 기관단총
+Pistols and revolvers | Pistolen und Revolver | Pistolets et revolvers | Pistolas y revólveres | Pistole e revolver | Pistolas e revólveres | ピストル・リボルバー | 권총 및 리볼버
+Shotguns | Schrotflinten | Fusils à pompe | Escopetas | Fucili a pompa | Escopetas | ショットガン | 산탄총
+Tactical and sniper rifles | Taktische und Scharfschützengewehre | Fusils tactiques et de précision | Rifles tácticos y de francotirador | Fucili tattici e di precisione | Fuzis táticos e de precisão | タクティカル・スナイパーライフル | 전술·저격소총
+Light machine guns | Leichte Maschinengewehre | Mitrailleuses légères | Ametralladoras ligeras | Mitragliatrici leggere | Metralhadoras leves | ライトマシンガン | 경기관총
+Melee | Nahkampf | Corps à corps | Cuerpo a cuerpo | Corpo a corpo | Corpo a corpo | 近接 | 근접
+Grenades and thrown weapons | Granaten und Wurfwaffen | Grenades et armes de lancer | Granadas y armas arrojadizas | Granate e armi da lancio | Granadas e armas arremessáveis | 手榴弾・投擲武器 | 수류탄·투척 무기
+Grenade launchers | Granatwerfer | Lance-grenades | Lanzagranadas | Lanciagranate | Lançadores de granadas | グレネードランチャー | 유탄발사기
+Rocket launcher | Raketenwerfer | Lance-roquettes | Lanzacohetes | Lanciarazzi | Lançador de foguetes | ロケットランチャー | 로켓발사기
+`);
 export const WEAPON_CATEGORIES = parseTable(`
 Melee | Nahkampf | Corps à corps | Cuerpo a cuerpo | Corpo a corpo | Corpo a corpo | 近接 | 근접
 Handgun | Pistole | Pistolet | Pistola | Pistola | Pistola | 拳銃 | 권총

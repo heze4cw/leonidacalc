@@ -81,16 +81,19 @@ export function initTools() {
       const apply = () => {
         const cat = root.querySelector<HTMLSelectElement>('[data-cheat-cat]')?.value || '';
         const q = (root.querySelector<HTMLInputElement>('[data-cheat-search]')?.value || '').trim().toLowerCase();
+        let shown = 0;
         cards.forEach((c) => {
           const okCat = !cat || c.dataset.category === cat;
           const okQ = !q || (c.dataset.search || '').toLowerCase().includes(q);
           c.classList.toggle('hidden', !(okCat && okQ));
+          if (okCat && okQ) shown++;
           const pin = c.querySelector<HTMLButtonElement>('[data-pin-cheat]');
           if (pin) pin.classList.toggle('is-active', favs.has(c.dataset.cheatId || ''));
         });
         cards.sort((a, b) => Number(favs.has(b.dataset.cheatId || '')) - Number(favs.has(a.dataset.cheatId || '')));
         const list = root.querySelector<HTMLElement>('[data-cheat-list]');
         cards.forEach((c) => list?.appendChild(c));
+        setText(root, '[data-table-count]', `${shown} / ${cards.length}`);
       };
       root.querySelector('[data-cheat-cat]')?.addEventListener('change', apply);
       root.querySelector('[data-cheat-search]')?.addEventListener('input', apply);
@@ -103,27 +106,6 @@ export function initTools() {
         });
       });
       apply();
-    }
-
-    if (tool === 'tools/loadout-calculator') {
-      const rate = num(root.dataset.rate, 25000);
-      const calc = () => {
-        let total = 0, dps = 0;
-        root.querySelectorAll<HTMLInputElement>('[data-weapon-price]').forEach((el) => {
-          total += num(el.value);
-        });
-        root.querySelectorAll<HTMLInputElement>('[data-weapon-dps]').forEach((el) => {
-          dps += num(el.value);
-        });
-        root.querySelectorAll<HTMLInputElement>('[data-attach]').forEach((c) => {
-          if (c.checked) total += num(c.dataset.price);
-        });
-        setText(root, '[data-out-total]', `$${fmt(total)}`);
-        setText(root, '[data-out-dps]', fmt(dps));
-        setText(root, '[data-out-hours]', `${(total / Math.max(1, rate)).toFixed(1)}`);
-      };
-      root.querySelectorAll('input').forEach((el) => el.addEventListener('input', calc));
-      calc();
     }
 
     if (tool === 'tools/tuning-cost-calculator') {
@@ -220,5 +202,41 @@ export function initTools() {
       });
       draw();
     }
+  });
+
+  // Generic Load Example / Reset: restore the documented initial preset for every tool.
+  document.querySelectorAll<HTMLElement>('[data-tool]').forEach((root) => {
+    const tool = root.dataset.tool || '';
+    const fields = Array.from(root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'))
+      .filter((el) => !el.matches('[data-atlas-file]'));
+    const snapshot = fields.map((el) => ({
+      el,
+      value: el.value,
+      checked: (el as HTMLInputElement).checked,
+    }));
+    const restore = (kind: 'tool-example' | 'tool-reset') => {
+      if (tool === 'tools/leonida-atlas') {
+        const pins = Array.from(root.querySelectorAll<SVGCircleElement>('[data-pin-id]'));
+        if (kind === 'tool-reset') {
+          root.querySelector('[data-atlas-clear]')?.dispatchEvent(new Event('click'));
+        } else {
+          pins.slice(0, Math.min(3, pins.length)).forEach((p) => {
+            if (p.getAttribute('fill') !== '#475569') p.dispatchEvent(new Event('click'));
+          });
+        }
+        return;
+      }
+      snapshot.forEach(({ el, value, checked }) => {
+        if (el.value !== value) el.value = value;
+        if ((el as HTMLInputElement).checked !== checked) (el as HTMLInputElement).checked = checked;
+      });
+      fields.forEach((el) => {
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      root.dispatchEvent(new CustomEvent(kind));
+    };
+    root.querySelector('[data-tool-example]')?.addEventListener('click', () => restore('tool-example'));
+    root.querySelector('[data-tool-reset]')?.addEventListener('click', () => restore('tool-reset'));
   });
 }

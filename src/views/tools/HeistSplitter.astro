@@ -3,19 +3,29 @@ import ToolShell from '../../components/ToolShell.astro';
 import { UI } from '../../i18n/ui';
 import { LOCALE_JSON } from '../../lib/locale-json';
 import { sim } from '../../lib/data';
+import { toolEditorial } from '../../lib/tool-editorial';
 import type { PageDef } from '../../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
+const E = toolEditorial(page.locale, page.route);
+const crew = sim('heistCrewDefault');
+const payout = sim('heistPayoutDefault');
+const hostPct = sim('heistHostCutDefault');
+const setup = sim('heistSetupCostDefault');
+const net = Math.max(0, payout - setup);
+const hostAmount = net * (hostPct / 100);
+const perPlayer = (net - hostAmount) / crew;
+const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 ---
-<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} facts={[
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} editorial={E} facts={[
   { label: t.crewSize, value: `1–4` },
   { label: t.hostCut, value: `${sim('heistHostCutDefault')}%` },
   { label: t.formula, value: '(Payout − Setup) × (1 − Host%) ÷ Crew' },
   { label: t.status, value: L.modelEstimate },
 ]}>
-  <div class="vc-card p-4 space-y-4">
+  <div slot="controls" class="vc-card p-4 space-y-4">
     <div>
       <label class="vc-label" for="hs-crew">{t.crewSize}: <span class="num text-[#00F0FF]" data-crew-val>{sim('heistCrewDefault')}</span></label>
       <input id="hs-crew" class="w-full accent-[#00F0FF]" type="range" min="1" max="4" step="1" value={sim('heistCrewDefault')} data-crew />
@@ -38,19 +48,19 @@ const L = LOCALE_JSON[page.locale];
     <div class="vc-card vc-glow p-5 space-y-4">
       <div class="rounded-lg border border-[#00F0FF]/30 bg-[#00F0FF]/5 p-4">
         <div class="text-xs text-[#94A3B8]">{t.playerShare}</div>
-        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-player>$0</div>
+        <div class="mt-1 text-3xl font-extrabold num text-[#00F0FF]" data-out-player>${fmt(perPlayer)}</div>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.hostCut}</div>
-          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-host>$0</div>
+          <div class="mt-1 text-lg font-bold num text-[#FF2A85]" data-out-host>${fmt(hostAmount)}</div>
         </div>
         <div class="rounded-lg bg-[#0B1220] border border-[#1F2937] p-3">
           <div class="text-xs text-[#94A3B8]">{t.netPayout}</div>
-          <div class="mt-1 text-lg font-bold num" data-out-net>$0</div>
+          <div class="mt-1 text-lg font-bold num" data-out-net>${fmt(net)}</div>
         </div>
       </div>
-      <div class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-3 text-xs num text-[#94A3B8]" data-report-card></div>
+      <div class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-3 text-xs num text-[#94A3B8]" data-report-card>{fmt(payout)} | {crew} | {fmt(hostAmount)} | {fmt(perPlayer)}</div>
       <button type="button" class="vc-btn-primary w-full min-h-[44px] text-sm" data-copy-report data-copied={t.reportCopied}>{t.generateReport}</button>
       <div class="text-xs text-[#00F0FF] num" data-report-status></div>
     </div>

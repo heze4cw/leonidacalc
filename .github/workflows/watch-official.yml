@@ -63,7 +63,9 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           npm run build
+          node scripts/verify-tool-examples.mjs
           node scripts/check-seo.mjs
+          node scripts/validate-data.mjs
 
       - name: 5/5 Auto commit & push to main (triggers Cloudflare Pages)
         if: steps.diff.outputs.changed == 'true'

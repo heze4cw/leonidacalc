@@ -112,8 +112,11 @@ function checkPage(abs) {
     const cleaned = ['fr', 'es', 'it', 'pt-br'].includes(locale)
       ? body.replace(ROMANCE_COGNATES, ' ')
       : body;
-    // Legitimate game proper nouns (trophy title) are not English UI leakage.
-    const noProperNouns = cleaned.replace(/Vice Got a Price!/g, ' ');
+    // Canonical verification enum names are quoted verbatim in the changelog on /methodology/.
+    const canonicalEnums = /Official Confirmed|Community Verified|In-Game Tested|Model Estimate|Pending Official/g;
+    const noProperNouns = cleaned
+      .replace(/Vice Got a Price!/g, ' ')
+      .replace(rel.includes('/methodology/') ? canonicalEnums : /$^/g, ' ');
     const hits = [...new Set(noProperNouns.match(EN_UI) || [])];
     if (hits.length) fail(`ENGLISH UI LEAK ${rel}: ${hits.join(', ')}`);
   }
@@ -151,7 +154,9 @@ function checkArtifacts() {
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const detailInSitemap = locs.some((u) => /\/database\/(vehicles|properties-businesses)\/[^/]+\//.test(u));
   if (STAGE === 'stage1' && detailInSitemap) fail('SITEMAP STAGE1 contains detail page');
-  if (STAGE === 'stage1' && locs.length !== 35 * 8) fail(`SITEMAP STAGE1 URL count ${locs.length} != 280`);
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
+const stage1Routes = manifest.coreRoutes.length + manifest.hubRoutes.length;
+if (STAGE === 'stage1' && locs.length !== stage1Routes * LOCALES.length) fail(`SITEMAP STAGE1 URL count ${locs.length} != ${stage1Routes * LOCALES.length}`);
   const full = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
   if (/289|145|742|202 Styles|109 Story|63 Strangers|61 Codes/.test(full)) fail('LLMS-FULL contains banned fabricated stats');
 }
