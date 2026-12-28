@@ -8,7 +8,7 @@ import { tr } from '../i18n/table';
 import { localizedPath, SITE_URL, LAST_VERIFIED } from '../i18n/index';
 import { VEHICLE_CLASSES, PROPERTY_TYPES } from '../i18n/lexicon';
 import { community, sim } from '../lib/data';
-import { communityDetailByRoute, communityDetailIndex } from '../lib/community-detail';
+import { communityDetailByRoute, communityDetailIndex, COMMUNITY_DETAIL_ENTRIES } from '../lib/community-detail';
 import { levelLabel } from '../lib/verification';
 import copy from '../data/community-detail-copy.json';
 import type { PageDef } from '../lib/routes';
@@ -83,13 +83,22 @@ const breadcrumbSchema = {
 };
 
 const peers = entry.type === 'vehicle' && vehicle
-  ? community.vehicles.filter((v) => v.class === vehicle.class && v.slug !== vehicle.slug).slice(0, 6)
-      .map((v) => ({ name: v.name, href: localizedPath(`database/vehicles/${v.slug}`, page.locale), meta: `${v.speed ?? '—'} / 10` }))
+  ? COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'vehicle' && e.slug !== vehicle.slug)
+      .slice(0, 6).map((e) => {
+        const v = community.vehicles.find((x) => x.slug === e.slug);
+        return { name: e.name, href: localizedPath(e.route, page.locale), meta: `${v?.speed ?? '—'} / 10` };
+      })
   : entry.type === 'cheat'
-    ? community.cheats.filter((c) => c.slug !== cheat?.slug).slice(0, 6)
-        .map((c, i) => ({ name: c.name, href: localizedPath(`tools/cheat-pad/cheat-${community.cheats.indexOf(c) + 1}`, page.locale), meta: c.effect }))
-    : community.properties.slice(0, 6)
-        .map((p, i) => ({ name: p.name, href: localizedPath(`database/properties-businesses/property-${i + 1}`, page.locale), meta: p.acquisition || '—' }));
+    ? COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'cheat' && e.slug !== entry.slug)
+        .slice(0, 6).map((e) => {
+          const n = Number(e.slug.replace('cheat-', '')) - 1;
+          return { name: e.name, href: localizedPath(e.route, page.locale), meta: community.cheats[n]?.effect || '' };
+        })
+    : COMMUNITY_DETAIL_ENTRIES.filter((e) => e.type === 'property' && e.slug !== entry.slug)
+        .slice(0, 5).map((e) => {
+          const n = Number(e.slug.replace('property-', '')) - 1;
+          return { name: e.name, href: localizedPath(e.route, page.locale), meta: community.properties[n]?.acquisition || '—' };
+        });
 ---
 <BaseLayout page={page} jsonLd={[faqSchema, breadcrumbSchema]}>
   <div class="space-y-5">
