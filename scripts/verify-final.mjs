@@ -103,14 +103,14 @@ for (const file of htmlFiles) {
   }
 }
 
-const req = ['_redirects', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'llms.txt', 'llms-full.txt', 'favicon.svg'];
+const req = ['_redirects', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'favicon.svg'];
 const missingFiles = req.filter((f) => !fs.existsSync(path.join(DIST, f)));
-const sitemap = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
 const llms = fs.readFileSync(path.join(DIST, 'llms.txt'), 'utf8');
 const llmsFull = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
 const redirects = fs.readFileSync(path.join(DIST, '_redirects'), 'utf8');
 
-for (const [label, content] of [['sitemap-0.xml', sitemap], ['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
+for (const [label, content] of [['sitemap.xml', sitemap], ['llms.txt', llms], ['llms-full.txt', llmsFull]]) {
   for (const re of banned) {
     const m = content.match(re);
     if (m) bannedHits.set(`${label}:${re}`, (bannedHits.get(`${label}:${re}`) || 0) + m.length);

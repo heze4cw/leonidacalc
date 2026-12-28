@@ -15,6 +15,9 @@ const lines = [
   '# Case normalization for Brazilian Portuguese',
   '/pt-BR  /pt-br/  301',
   '/pt-BR/*  /pt-br/:splat  301',
+  '# Legacy sitemap endpoints -> single canonical sitemap',
+  '/sitemap-index.xml  /sitemap.xml  301',
+  '/sitemap-0.xml  /sitemap.xml  301',
   '',
   '# Enforce trailingSlash: always on every canonical route',
 ];
@@ -30,4 +33,4 @@ for (const loc of locales) {
 
 fs.mkdirSync(path.join(ROOT, 'public'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'public', '_redirects'), lines.join('\n') + '\n', 'utf8');
-console.log(`Generated public/_redirects with ${lines.length - 7} rules.`);
+console.log(`Generated public/_redirects with ${lines.length - 9} rules.`);

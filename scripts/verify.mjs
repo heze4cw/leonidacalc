@@ -64,9 +64,9 @@ for (const file of htmlFiles) {
   for (const h of text.match(EN_UI) || []) leaks.set(h, (leaks.get(h) || 0) + 1);
 }
 
-const req = ['_redirects', 'robots.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'llms.txt', 'llms-full.txt', 'favicon.svg'];
+const req = ['_redirects', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'favicon.svg'];
 const missingFiles = req.filter((f) => !fs.existsSync(path.join(ROOT, f)));
-const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap-0.xml'), 'utf8');
+const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
 const redirects = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8');
 const adSlots = htmlFiles.reduce((a, f) => a + (fs.readFileSync(f, 'utf8').match(/AdSense Slot/g) || []).length, 0);

@@ -20,7 +20,7 @@ function pageLastmod(route: string, kind: string): string {
   return hits.length ? hits.sort().at(-1)! : LAST_VERIFIED;
 }
 
-/** Progressive sitemap: stage1 exposes home, 5 hubs, core tool/tracker/database/guide and trust pages only. */
+/** Single canonical sitemap: stage1 exposes home, 5 hubs, core tool/tracker/database/guide and trust pages only. */
 export const GET: APIRoute = () => {
   const pages = SITEMAP_STAGE === 'stage1'
     ? ALL_PAGE_DEFS.filter((p) => p.kind !== 'detail')

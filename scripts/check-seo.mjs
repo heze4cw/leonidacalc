@@ -9,7 +9,7 @@
  *  - ja/ko zero Simplified Chinese / Hanja contamination; non-English zero English UI placeholders
  *  - All Amazon links carry tag=safebowlpet-20 and affiliate cards contain no price digits
  *  - Exactly 6 affiliate cards per page
- *  - llms.txt / llms-full.txt / sitemap-index.xml present and consistent with SITEMAP_STAGE
+ *  - llms.txt / llms-full.txt / sitemap.xml present and consistent with SITEMAP_STAGE
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -136,11 +136,11 @@ function checkPage(abs) {
 }
 
 function checkArtifacts() {
-  for (const f of ['llms.txt', 'llms-full.txt', 'sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', '_redirects']) {
+  for (const f of ['llms.txt', 'llms-full.txt', 'sitemap.xml', 'robots.txt', '_redirects']) {
     const p = path.join(DIST, f);
     if (!fs.existsSync(p) || fs.statSync(p).size < 20) fail(`MISSING ARTIFACT dist/${f}`);
   }
-  const sitemap = fs.existsSync(path.join(DIST, 'sitemap-0.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8') : '';
+  const sitemap = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8') : '';
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const detailInSitemap = locs.some((u) => /\/database\/(vehicles|properties-businesses)\/[^/]+\//.test(u));
   if (STAGE === 'stage1' && detailInSitemap) fail('SITEMAP STAGE1 contains detail page');

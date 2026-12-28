@@ -84,18 +84,17 @@ const staticSet = new Set(files.map((f) => '/' + path.relative(DIST, f).replace(
 // 2. SEO / GEO artifacts
 {
   const rows = [];
-  for (const f of ['sitemap-index.xml', 'sitemap-0.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', '_redirects', 'favicon.svg']) {
+  for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', '_redirects', 'favicon.svg']) {
     const p = path.join(DIST, f);
     rows.push(note(f, fs.existsSync(p) ? `${fs.statSync(p).size} B` : 'MISSING', fs.existsSync(p)));
   }
-  const sm = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
+  const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   rows.push(note('Sitemap URL 数', locs.length, locs.length === 280, 'stage1 = 35 routes × 8 locales'));
   rows.push(note('Sitemap 全部 https 主域名', locs.every((u) => u.startsWith(SITE + '/')), locs.every((u) => u.startsWith(SITE + '/'))));
-  const idx = fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf8');
-  rows.push(note('Sitemap index 指向主域名', idx.includes(`${SITE}/sitemap-0.xml`), idx.includes(`${SITE}/sitemap-0.xml`)));
+  rows.push(note('单一 sitemap.xml（无 index/分片）', !fs.existsSync(path.join(DIST, 'sitemap-index.xml')) && !fs.existsSync(path.join(DIST, 'sitemap-0.xml'))));
   const robots = fs.readFileSync(path.join(DIST, 'robots.txt'), 'utf8');
-  rows.push(note('robots.txt 声明 sitemap', robots.includes(`${SITE}/sitemap-index.xml`), robots.includes(`${SITE}/sitemap-index.xml`)));
+  rows.push(note('robots.txt 声明 sitemap', robots.includes(`${SITE}/sitemap.xml`), robots.includes(`${SITE}/sitemap.xml`)));
   const redirects = fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
   rows.push(note('301 规范化规则数', redirects.length, redirects.length > 300));
   rows.push(note('无双斜杠自循环', !redirects.some((l) => /\s\/[^/]*\/\//.test(l)), !redirects.some((l) => /\s\/[^/]*\/\//.test(l))));
@@ -117,7 +116,7 @@ async function head(url) {
   rows.push(note('X-Content-Type-Options', home.headers.get('x-content-type-options') || 'none', home.headers.get('x-content-type-options') === 'nosniff'));
   rows.push(note('Referrer-Policy', home.headers.get('referrer-policy') || 'none', !!home.headers.get('referrer-policy')));
 
-  const paths = ['/de/', '/fr/', '/es/', '/it/', '/pt-br/', '/ja/', '/ko/', '/tools/', '/pc/', '/trackers/', '/database/', '/guides/', '/about/', '/disclaimer/', '/tools/money-per-hour/', '/sitemap-index.xml', '/sitemap-0.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/favicon.svg'];
+  const paths = ['/de/', '/fr/', '/es/', '/it/', '/pt-br/', '/ja/', '/ko/', '/tools/', '/pc/', '/trackers/', '/database/', '/guides/', '/about/', '/disclaimer/', '/tools/money-per-hour/', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/favicon.svg'];
   const bad = [];
   for (const p of paths) {
     const r = await head(SITE + p);
