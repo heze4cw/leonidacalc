@@ -1,0 +1,5 @@
+# Cloudflare Pages edge caching: keep TTFB well under the ~2s AI-crawler cutoff.
+# Every production deploy is followed by scripts/cf-purge-cache.mjs, so cached HTML
+# is always invalidated atomically with the new deployment.
+/*
+  Cache-Control: public, max-age=0, s-maxage=3600, must-revalidate

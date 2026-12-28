@@ -332,12 +332,12 @@ export const DESC_TEMPLATE: Record<Locale, string> = {
 export const DESC_SHORT_TAIL: Record<Locale, string> = {
   en: '— free calculators, clear formulas, Rockstar-sourced facts and 8 languages.',
   de: '— kostenlose Rechner, klare Formeln, Rockstar-Quellen und 8 Sprachen.',
-  fr: '— calculateurs gratuits, formules claires, sources Rockstar et 8 langues.',
+  fr: '— calculateurs gratuits, formules claires, sources Rockstar, 8 langues.',
   es: '— calculadoras gratis, fórmulas claras, fuentes Rockstar y 8 idiomas.',
   it: '— calcolatrici gratuite, formule chiare, fonti Rockstar e 8 lingue.',
-  'pt-br': '— calculadoras gratuitas, fórmulas claras, fontes Rockstar e 8 idiomas.',
+  'pt-br': '— calculadoras grátis, fórmulas claras, fontes Rockstar, 8 idiomas.',
   ja: '— 無料の計算ツール、透明な計算式、ロックスター公式情報、8言語対応。',
-  ko: '— 무료 계산기, 투명한 계산식, 락스타 공식 정보, 8개 언어 지원.',
+  ko: '— 무료 GTA 6 계산기, 투명한 계산식, 락스타 공식 정보, 8개 언어 지원 비공식 팬 사이트.',
 };
 
 export const DETAIL_PREFIX: Record<Locale, { vehicle: string; cheat: string; property: string }> = {

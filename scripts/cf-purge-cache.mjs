@@ -36,3 +36,27 @@ await req(`/zones/${zones[0].id}/purge_cache`, {
   body: JSON.stringify({ purge_everything: true }),
 });
 console.log(`CLOUDFLARE CACHE PURGE: OK (zone ${ZONE})`);
+
+// Warm up high-traffic and AI-crawler entry points so cold origin fetches do not
+// produce >2s TTFB on the first crawl after a purge.
+const WARM = [
+  'https://leonidacalc.com/',
+  'https://leonidacalc.com/sitemap.xml',
+  'https://leonidacalc.com/robots.txt',
+  'https://leonidacalc.com/llms.txt',
+  'https://leonidacalc.com/llms-full.txt',
+  'https://leonidacalc.com/tools/tuning-cost-calculator/',
+  'https://leonidacalc.com/pt-br/tools/cheat-pad/cheat-14/',
+  ...['de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'].map((l) => `https://leonidacalc.com/${l}/`),
+];
+const results = await Promise.all(WARM.map(async (u) => {
+  const t0 = Date.now();
+  try {
+    const r = await fetch(u, { method: 'GET' });
+    await r.arrayBuffer();
+    return { u, ms: Date.now() - t0, status: r.status };
+  } catch { return { u, ms: Date.now() - t0, status: 0 }; }
+}));
+const bad = results.filter((r) => r.status !== 200);
+console.log(`CACHE WARM-UP: ${results.length - bad.length}/${results.length} HTTP 200, max=${Math.max(...results.map((r) => r.ms))}ms`);
+if (bad.length) console.log('Warm-up non-200:', bad.map((r) => `${r.status} ${r.u}`).join(', '));

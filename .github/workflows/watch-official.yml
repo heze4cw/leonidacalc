@@ -163,39 +163,11 @@ jobs:
           git commit -m "chore(data): auto-sync verified official update" || echo "Nothing to commit"
           git push origin HEAD:main
 
-      - name: IndexNow push for verified changed URLs
+      - name: IndexNow push for verified deployed URLs
         if: steps.diff.outputs.changed == 'true' && steps.smoke.outcome == 'success'
-        run: |
-          node -e '
-            const fs = require("fs");
-            const r = JSON.parse(fs.readFileSync("scripts/.cache/sync-result.json", "utf8"));
-            if (!r.changed) { console.log("No substantive official change; skipping IndexNow"); process.exit(0); }
-            const urls = [...new Set([...(r.changedUrls || []), ...(r.todayUrls || [])])];
-            if (!urls.length) { console.log("No changed URLs to submit to IndexNow"); process.exit(0); }
-            const key = process.env.INDEXNOW_KEY || "leonidacalc-indexnow-2026";
-            (async () => {
-              const body = JSON.stringify({
-                host: "leonidacalc.com",
-                key,
-                keyLocation: `https://leonidacalc.com/${key}.txt`,
-                urlList: urls.slice(0, 10000),
-              });
-              const endpoints = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"];
-              for (const ep of endpoints) {
-                try {
-                  const res = await fetch(ep, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json; charset=utf-8" },
-                    body,
-                  });
-                  console.log("IndexNow", ep, res.status, await res.text());
-                  if (res.ok) return;
-                } catch (e) { console.log("IndexNow endpoint error", ep, e.message); }
-              }
-              console.error("All IndexNow endpoints failed");
-              process.exit(1);
-            })();
-          '
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow-push.mjs
 
       - name: Success notification
         if: success() && steps.diff.outputs.changed == 'true'

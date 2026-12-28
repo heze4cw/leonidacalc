@@ -295,7 +295,7 @@ for (const f of allHtml) {
   }
   const cjk = /[\u3040-\u30ff\uac00-\ud7af]/.test(desc);
   const minDesc = cjk ? 95 : 105;
-  if (desc.length < minDesc || desc.length > 180) fail(`DESCRIPTION LENGTH ${desc.length} (${minDesc}-180) ${r}`);
+  if (desc.length < minDesc || desc.length > 155) fail(`DESCRIPTION LENGTH ${desc.length} (${minDesc}-155) ${r}`);
   const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
   if (!ld) fail(`MISSING JSON-LD ${r}`);
   else {

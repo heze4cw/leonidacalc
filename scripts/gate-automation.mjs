@@ -65,7 +65,8 @@ ok('AUTO-04', idx('npm run build') < idx('node scripts/cf-direct-upload.mjs'), '
 ok('AUTO-04', idx('node scripts/cf-direct-upload.mjs') < idx('node scripts/cf-purge-cache.mjs'), 'cache purge must follow deploy');
 ok('AUTO-04', idx('node scripts/cf-purge-cache.mjs') < idx('node scripts/health-check.mjs'), 'cache purge must precede online health-check');
 ok('AUTO-04', idx('node scripts/health-check.mjs') < idx('git push origin HEAD:main'), 'online verification must gate git push');
-ok('AUTO-04', idx('git push origin HEAD:main') < idx('api.indexnow.org/indexnow'), 'IndexNow must follow successful deploy + verification');
+ok('AUTO-04', idx('git push origin HEAD:main') < idx('node scripts/indexnow-push.mjs'), 'IndexNow must follow successful deploy + verification');
+ok('AUTO-04', wf.includes('node scripts/cf-purge-cache.mjs') && wf.includes('node scripts/indexnow-push.mjs'), 'post-deploy purge and IndexNow must be wired');
 
 // 5. Watcher idempotency & evidence gates.
 ok('AUTO-05', pcWatcher.includes('src_data_written') && pcWatcher.includes('substantive('), 'PC status watcher must be idempotent (checked_at must not create daily diffs)');

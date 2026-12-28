@@ -89,7 +89,7 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
   let description = DESC_TEMPLATE[locale]
     .replace('{name}', h1)
     .replace('{tagline}', UI[locale].brandTagline);
-  if (description.length > 175) description = `${h1} ${DESC_SHORT_TAIL[locale]}`;
+  if (description.length > 155) description = `${h1} ${DESC_SHORT_TAIL[locale]}`;
 
   return {
     route,
