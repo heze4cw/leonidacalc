@@ -53,7 +53,7 @@
 /database/properties-businesses/brians-boat-yard  /database/properties-businesses/brians-boat-yard/  301
 /database/properties-businesses/jasons-safehouse  /database/properties-businesses/jasons-safehouse/  301
 /database/properties-businesses/ocean-beach-garage  /database/properties-businesses/ocean-beach-garage/  301
-/de/  /de//  301
+/de  /de/  301
 /de/tools/money-per-hour  /de/tools/money-per-hour/  301
 /de/tools/heist-splitter  /de/tools/heist-splitter/  301
 /de/tools/cheat-pad  /de/tools/cheat-pad/  301
@@ -100,7 +100,7 @@
 /de/database/properties-businesses/brians-boat-yard  /de/database/properties-businesses/brians-boat-yard/  301
 /de/database/properties-businesses/jasons-safehouse  /de/database/properties-businesses/jasons-safehouse/  301
 /de/database/properties-businesses/ocean-beach-garage  /de/database/properties-businesses/ocean-beach-garage/  301
-/fr/  /fr//  301
+/fr  /fr/  301
 /fr/tools/money-per-hour  /fr/tools/money-per-hour/  301
 /fr/tools/heist-splitter  /fr/tools/heist-splitter/  301
 /fr/tools/cheat-pad  /fr/tools/cheat-pad/  301
@@ -147,7 +147,7 @@
 /fr/database/properties-businesses/brians-boat-yard  /fr/database/properties-businesses/brians-boat-yard/  301
 /fr/database/properties-businesses/jasons-safehouse  /fr/database/properties-businesses/jasons-safehouse/  301
 /fr/database/properties-businesses/ocean-beach-garage  /fr/database/properties-businesses/ocean-beach-garage/  301
-/es/  /es//  301
+/es  /es/  301
 /es/tools/money-per-hour  /es/tools/money-per-hour/  301
 /es/tools/heist-splitter  /es/tools/heist-splitter/  301
 /es/tools/cheat-pad  /es/tools/cheat-pad/  301
@@ -194,7 +194,7 @@
 /es/database/properties-businesses/brians-boat-yard  /es/database/properties-businesses/brians-boat-yard/  301
 /es/database/properties-businesses/jasons-safehouse  /es/database/properties-businesses/jasons-safehouse/  301
 /es/database/properties-businesses/ocean-beach-garage  /es/database/properties-businesses/ocean-beach-garage/  301
-/it/  /it//  301
+/it  /it/  301
 /it/tools/money-per-hour  /it/tools/money-per-hour/  301
 /it/tools/heist-splitter  /it/tools/heist-splitter/  301
 /it/tools/cheat-pad  /it/tools/cheat-pad/  301
@@ -241,7 +241,7 @@
 /it/database/properties-businesses/brians-boat-yard  /it/database/properties-businesses/brians-boat-yard/  301
 /it/database/properties-businesses/jasons-safehouse  /it/database/properties-businesses/jasons-safehouse/  301
 /it/database/properties-businesses/ocean-beach-garage  /it/database/properties-businesses/ocean-beach-garage/  301
-/pt-br/  /pt-br//  301
+/pt-br  /pt-br/  301
 /pt-br/tools/money-per-hour  /pt-br/tools/money-per-hour/  301
 /pt-br/tools/heist-splitter  /pt-br/tools/heist-splitter/  301
 /pt-br/tools/cheat-pad  /pt-br/tools/cheat-pad/  301
@@ -288,7 +288,7 @@
 /pt-br/database/properties-businesses/brians-boat-yard  /pt-br/database/properties-businesses/brians-boat-yard/  301
 /pt-br/database/properties-businesses/jasons-safehouse  /pt-br/database/properties-businesses/jasons-safehouse/  301
 /pt-br/database/properties-businesses/ocean-beach-garage  /pt-br/database/properties-businesses/ocean-beach-garage/  301
-/ja/  /ja//  301
+/ja  /ja/  301
 /ja/tools/money-per-hour  /ja/tools/money-per-hour/  301
 /ja/tools/heist-splitter  /ja/tools/heist-splitter/  301
 /ja/tools/cheat-pad  /ja/tools/cheat-pad/  301
@@ -335,7 +335,7 @@
 /ja/database/properties-businesses/brians-boat-yard  /ja/database/properties-businesses/brians-boat-yard/  301
 /ja/database/properties-businesses/jasons-safehouse  /ja/database/properties-businesses/jasons-safehouse/  301
 /ja/database/properties-businesses/ocean-beach-garage  /ja/database/properties-businesses/ocean-beach-garage/  301
-/ko/  /ko//  301
+/ko  /ko/  301
 /ko/tools/money-per-hour  /ko/tools/money-per-hour/  301
 /ko/tools/heist-splitter  /ko/tools/heist-splitter/  301
 /ko/tools/cheat-pad  /ko/tools/cheat-pad/  301

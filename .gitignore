@@ -17,3 +17,6 @@ build.log
 !.env.example
 .DS_Store
 Thumbs.db
+
+# WorkBuddy app marker
+*.genie
