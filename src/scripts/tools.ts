@@ -109,7 +109,8 @@ export function initTools() {
     }
 
     if (tool === 'tools/tuning-cost-calculator') {
-      const rate = num(root.dataset.rate, 25000);
+      const rateEl = root.querySelector<HTMLInputElement>('[data-tuning-rate]');
+      const getRate = () => Math.max(1, num(rateEl?.value, num(root.dataset.rate, 25000)) || 1);
       const calc = () => {
         let total = 0, gain = 0;
         root.querySelectorAll<HTMLSelectElement>('[data-tune-sel]').forEach((s) => {
@@ -119,11 +120,14 @@ export function initTools() {
         });
         setText(root, '[data-out-total]', `$${fmt(total)}`);
         setText(root, '[data-out-gain]', `+${gain.toFixed(1)}%`);
-        setText(root, '[data-out-hours]', `${(total / Math.max(1, rate)).toFixed(1)}`);
+        setText(root, '[data-out-hours]', `${(total / getRate()).toFixed(1)}`);
         const bar = root.querySelector<HTMLElement>('[data-out-bar]');
         if (bar) bar.style.width = `${Math.min(100, gain)}%`;
       };
-      root.querySelectorAll('select').forEach((el) => el.addEventListener('change', calc));
+      root.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('input', calc);
+        el.addEventListener('change', calc);
+      });
       calc();
     }
 

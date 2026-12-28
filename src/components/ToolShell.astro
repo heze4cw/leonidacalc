@@ -28,6 +28,17 @@ const {
 const t = UI[page.locale];
 const canonical = `${SITE_URL}${localizedPath(page.route, page.locale)}`;
 const related = toolRelatedLinks(page.locale, page.route, PAGE_NAMES[page.locale]);
+const NEXT_STEP: Record<string, string> = {
+  'tools/loadout-calculator': 'database/vehicles',
+  'tools/money-per-hour': 'database/weapons',
+  'tools/heist-splitter': 'tools/loadout-calculator',
+  'tools/tuning-cost-calculator': 'tools/heist-splitter',
+  'tools/session-route-planner': 'database/weapons',
+  'tools/leonida-atlas': 'tools/cheat-pad',
+  'tools/cheat-pad': 'database/weapons',
+};
+const nextRoute = NEXT_STEP[page.route] || 'tools/money-per-hour';
+const nextLabel = PAGE_NAMES[page.locale][nextRoute as keyof typeof PAGE_NAMES] || nextRoute;
 const statusText = levelLabel(level, page.locale);
 const badge = LEVEL_BADGE[level];
 
@@ -123,7 +134,7 @@ const jsonLd = [softwareSchema, howToSchema, ...(faqSchema ? [faqSchema] : [])];
       <div slot="controls" class="space-y-4"><slot name="controls" /><slot /></div>
       <div slot="results" class="space-y-4"><slot name="results" /></div>
     </SplitDashboard>
-    <AdSlot size="250" label={t.adLabel} />
+    <AdSlot size="250" label={t.adLabel} mode="next" nextRoute={nextRoute} nextLabel={nextLabel} />
     <slot name="below" />
 
     {editorial && (

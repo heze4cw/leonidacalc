@@ -16,6 +16,8 @@ const L = LOCALE_JSON[page.locale];
 const S = STRINGS[page.locale];
 const E = toolEditorial(page.locale, page.route);
 const categories = ['All', 'Player', 'Combat', 'Vehicles', 'Environment', 'Visual'] as const;
+const ARROW_LABEL: Record<string, string> = { '↑': 'Up', '↓': 'Down', '←': 'Left', '→': 'Right' };
+const keyLabel = (sym: string) => ARROW_LABEL[sym] || sym;
 ---
 <ToolShell page={page} level="Community Verified" note={`${S.communityDataNote} ${S.dataAttribution} gta6pocket.com, games.gg.`} editorial={E} facts={[
   { label: t.cheatsCount, value: `${cheats.length}` },
@@ -77,7 +79,11 @@ const categories = ['All', 'Player', 'Combat', 'Vehicles', 'Environment', 'Visua
             </div>
             <button type="button" class="vc-btn-ghost px-2 py-1 text-[10px] shrink-0" data-pin-cheat data-cheat-id={`cheat-${i}`}>★</button>
           </div>
-          <div class="rounded border border-[#00F0FF]/30 bg-[#0B1220] px-2 py-1.5 text-base font-bold tracking-widest text-[#00F0FF] num">{c.code}</div>
+          <div class="rounded border border-[#00F0FF]/30 bg-[#0B1220] px-2 py-1.5 flex flex-wrap items-center gap-1.5" role="group" aria-label={`${S.code}: ${c.code}`}>
+            {c.code.split(/\s+/).filter(Boolean).map((sym) => (
+              <kbd class="vc-key num text-[#00F0FF]" aria-label={keyLabel(sym)}>{sym}</kbd>
+            ))}
+          </div>
           <div class="text-[11px] text-[#94A3B8]"><span class="font-semibold text-[#FF2A85]">{t.unlockChallenge}:</span> {c.unlock}</div>
           <SourceLink url={c.source_url} />
         </article>

@@ -45,6 +45,8 @@ export interface PlayerStrings {
   example: string;
   dataAttribution: string;
   allCodes: string;
+  codesSummary: string;
+  nextInWorkflow: string;
   noMatch: string;
   oldToNew: string;
   relatedContent: string;
@@ -104,6 +106,8 @@ const EN: PlayerStrings = {
   example: 'Example',
   dataAttribution: 'Community data sourced and cross-checked from',
   allCodes: 'All codes',
+  codesSummary: 'verified codes · view PS5/Xbox sequences',
+  nextInWorkflow: 'Next in workflow',
     relatedContent: 'Related tools & data',
   featuredData: 'Featured in-game data',
   viewSource: 'Source',
@@ -136,7 +140,7 @@ const DE: PlayerStrings = {
   storyChapters: 'Storykapitel & Missionen', moneyMethods: 'Geldverdienstmethoden', pcStatusTitle: 'PC-Veröffentlichungsstatus',
   pcConsoleBaseline: 'Konsolen-Basis (offiziell)', pcEstimateTitle: 'PC-Hardware- & Einstellungs-Schätzer', pcModTitle: 'PC-Mod-Planer',
   pcCommandsTitle: 'Konsolen-Leistung & Einstellungen', pcTrackerTitle: 'PC-Release-Tracker', example: 'Beispiel',
-  dataAttribution: 'Community-Datenquellen und Kreuzprüfung:', allCodes: 'Alle Codes',   relatedContent: 'Passende Rechner & Daten',
+  dataAttribution: 'Community-Datenquellen und Kreuzprüfung:', allCodes: 'Alle Codes', codesSummary: 'verifizierte Codes · PS5/Xbox-Sequenzen ansehen', nextInWorkflow: 'Nächster Schritt',   relatedContent: 'Passende Rechner & Daten',
   featuredData: 'Ausgewählte Spielwerte',
   viewSource: 'Quelle',
   reportError: 'Datenfehler melden',
@@ -168,7 +172,7 @@ const FR: PlayerStrings = {
   storyChapters: 'Chapitres et missions', moneyMethods: 'Moyens de gagner de l’argent', pcStatusTitle: 'Statut de la version PC',
   pcConsoleBaseline: 'Base console (officielle)', pcEstimateTitle: 'Estimateur PC matériel & réglages', pcModTitle: 'Planificateur de mods PC',
   pcCommandsTitle: 'Performances et réglages console', pcTrackerTitle: 'Suivi de sortie PC', example: 'Exemple',
-  dataAttribution: 'Données communautaires compilées et vérifiées depuis', allCodes: 'Tous les codes',   relatedContent: 'Outils et données associés',
+  dataAttribution: 'Données communautaires compilées et vérifiées depuis', allCodes: 'Tous les codes', codesSummary: 'codes vérifiés · voir les séquences PS5/Xbox', nextInWorkflow: 'Étape suivante',   relatedContent: 'Outils et données associés',
   featuredData: 'Valeurs en jeu à la une',
   viewSource: 'Source',
   reportError: 'Signaler une erreur de données',
@@ -200,7 +204,7 @@ const ES: PlayerStrings = {
   storyChapters: 'Capítulos y misiones', moneyMethods: 'Formas de ganar dinero', pcStatusTitle: 'Estado de la versión PC',
   pcConsoleBaseline: 'Base en consola (oficial)', pcEstimateTitle: 'Estimador de hardware y ajustes PC', pcModTitle: 'Planificador de mods PC',
   pcCommandsTitle: 'Rendimiento y ajustes en consola', pcTrackerTitle: 'Seguimiento de lanzamiento PC', example: 'Ejemplo',
-  dataAttribution: 'Datos comunitarios compilados y contrastados desde', allCodes: 'Todos los códigos',   relatedContent: 'Herramientas y datos relacionados',
+  dataAttribution: 'Datos comunitarios compilados y contrastados desde', allCodes: 'Todos los códigos', codesSummary: 'códigos verificados · ver secuencias PS5/Xbox', nextInWorkflow: 'Siguiente paso',   relatedContent: 'Herramientas y datos relacionados',
   featuredData: 'Datos destacados en juego',
   viewSource: 'Fuente',
   reportError: 'Informar de un error de datos',
@@ -232,7 +236,7 @@ const IT: PlayerStrings = {
   storyChapters: 'Capitoli e missioni', moneyMethods: 'Modi per guadagnare', pcStatusTitle: 'Stato della versione PC',
   pcConsoleBaseline: 'Base console (ufficiale)', pcEstimateTitle: 'Stimatore hardware e impostazioni PC', pcModTitle: 'Pianificatore mod PC',
   pcCommandsTitle: 'Prestazioni e impostazioni console', pcTrackerTitle: 'Tracker uscita PC', example: 'Esempio',
-  dataAttribution: 'Dati community compilati e verificati da', allCodes: 'Tutti i codici',   relatedContent: 'Strumenti e dati correlati',
+  dataAttribution: 'Dati community compilati e verificati da', allCodes: 'Tutti i codici', codesSummary: 'codici verificati · vedi sequenze PS5/Xbox', nextInWorkflow: 'Passo successivo',   relatedContent: 'Strumenti e dati correlati',
   featuredData: 'Dati in gioco in evidenza',
   viewSource: 'Fonte',
   reportError: 'Segnala un errore nei dati',
@@ -264,7 +268,7 @@ const PTBR: PlayerStrings = {
   storyChapters: 'Capítulos e missões', moneyMethods: 'Formas de ganhar dinheiro', pcStatusTitle: 'Status da versão PC',
   pcConsoleBaseline: 'Base de console (oficial)', pcEstimateTitle: 'Estimador de hardware e ajustes PC', pcModTitle: 'Planejador de mods PC',
   pcCommandsTitle: 'Desempenho e ajustes de console', pcTrackerTitle: 'Rastreador de lançamento PC', example: 'Exemplo',
-  dataAttribution: 'Dados comunitários compilados e conferidos em', allCodes: 'Todos os códigos',   relatedContent: 'Ferramentas e dados relacionados',
+  dataAttribution: 'Dados comunitários compilados e conferidos em', allCodes: 'Todos os códigos', codesSummary: 'códigos verificados · ver sequências PS5/Xbox', nextInWorkflow: 'Próxima etapa',   relatedContent: 'Ferramentas e dados relacionados',
   featuredData: 'Dados do jogo em destaque',
   viewSource: 'Fonte',
   reportError: 'Reportar erro de dados',
@@ -296,7 +300,7 @@ const JA: PlayerStrings = {
   storyChapters: 'ストーリー構成とミッション数', moneyMethods: '稼ぎ方一覧', pcStatusTitle: 'PC版の状況',
   pcConsoleBaseline: 'コンソールの基準値（公式）', pcEstimateTitle: 'PC ハードウェア・設定推定ツール', pcModTitle: 'PC Mod 準備プランナー',
   pcCommandsTitle: 'コンソールの性能・設定リファレンス', pcTrackerTitle: 'PC 発売トラッカー', example: '例',
-  dataAttribution: 'コミュニティデータの照合元:', allCodes: '全コード',   relatedContent: '関連ツールとデータ',
+  dataAttribution: 'コミュニティデータの照合元:', allCodes: '全コード', codesSummary: '検証済みコード · PS5/Xbox の入力手順を見る', nextInWorkflow: '次のステップ',   relatedContent: '関連ツールとデータ',
   featuredData: '注目のゲーム内データ',
   viewSource: '出典',
   reportError: 'データ誤記を報告',
@@ -328,7 +332,7 @@ const KO: PlayerStrings = {
   storyChapters: '스토리 챕터 및 미션 수', moneyMethods: '돈 버는 방법', pcStatusTitle: 'PC 버전 상태',
   pcConsoleBaseline: '콘솔 기준값 (공식)', pcEstimateTitle: 'PC 하드웨어·설정 추정기', pcModTitle: 'PC 모드 준비 플래너',
   pcCommandsTitle: '게임 콘솔 성능·설정 레퍼런스', pcTrackerTitle: 'PC 출시 트래커', example: '예시',
-  dataAttribution: '커뮤니티 데이터 출처 및 교차 검증:', allCodes: '전체 코드',   relatedContent: '관련 도구 및 데이터',
+  dataAttribution: '커뮤니티 데이터 출처 및 교차 검증:', allCodes: '전체 코드', codesSummary: '검증된 치트키 · PS5/Xbox 입력 순서 보기', nextInWorkflow: '다음 단계',   relatedContent: '관련 도구 및 데이터',
   featuredData: '주요 게임 내 데이터',
   viewSource: '출처',
   reportError: '데이터 오류 제보',

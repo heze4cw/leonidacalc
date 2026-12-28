@@ -77,6 +77,20 @@
       "field": "Canonical sitemap.xml coverage",
       "old_value": "stage1 — 288 URLs (36 routes × 8 locales), community detail pages excluded",
       "new_value": "full — 768 URLs (96 templates × 8 locales), 1:1 with every generated HTML page"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "database/vehicles",
+      "field": "Vehicle name provenance cleanup",
+      "old_value": "Truffade Andrew Node’s Thrax (author-username concatenation)",
+      "new_value": "Truffade Thrax; 548 vehicle names validated against gta6pocket.com with build-time possessive/author-name guard"
+    },
+    {
+      "date": "2026-12-28",
+      "route": "tools/tuning-cost-calculator",
+      "field": "Editable hourly earnings input",
+      "old_value": "Citable Tool Summary listed a default $25,000 rate but the form had no editable control",
+      "new_value": "Visible editable earnings-per-hour input (default $25,000) wired live to the required-hours result; default example $62,000 / +18.8% / 2.5 h"
     }
   ]
 }
