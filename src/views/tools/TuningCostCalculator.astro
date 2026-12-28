@@ -39,7 +39,7 @@ const tuneRows = [
   ] },
 ];
 ---
-<ToolShell page={page} level="estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} dataRate={sim('defaultHourlyRate')} facts={[
   { label: t.rows, value: `${vehicles.length}` },
   { label: t.formula, value: 'Σ Tuning Parts' },
   { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },

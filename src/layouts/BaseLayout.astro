@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import BottomNav from '../components/BottomNav.astro';
 import AffiliateGearGrid from '../components/AffiliateGearGrid.astro';
 import { LOCALE_JSON } from '../lib/locale-json';
+import { hubEditorial, verificationSummary } from '../lib/fresh-copy';
+import { STRINGS } from '../lib/strings';
 import { LOCALE_META, hreflangList, localizedPath, SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import type { PageDef } from '../lib/routes';
@@ -28,7 +30,7 @@ const searchIndex = manifest.coreRoutes.filter((r) => r !== '').map((r) => ({
 const schemas = jsonLd ? (Array.isArray(jsonLd) ? [...jsonLd] : [jsonLd]) : [];
 const CHANNELS = ['tools', 'pc', 'trackers', 'database', 'guides'] as const;
 const channel = page.kind === 'core' ? CHANNELS.find((c) => page.route.startsWith(`${c}/`)) : undefined;
-const channelHub = channel ? L.hub[channel] : null;
+const channelHub = channel ? hubEditorial(page.locale, channel) : null;
 if (channelHub) {
   schemas.push({
     '@context': 'https://schema.org',
@@ -110,9 +112,8 @@ const websiteSchema = {
       <AffiliateGearGrid locale={page.locale} route={page.route} />
       <section class="vc-card p-5 space-y-3 mt-6" aria-label={L.editorialDepth.title}>
         <h2 class="text-sm font-bold text-[#00F0FF]">{L.editorialDepth.title}</h2>
-        {L.editorialDepth.paragraphs.map((para: string) => (
-          <p class="text-xs leading-relaxed text-[#94A3B8]">{para.replace(/\{(official|pending|estimate)\}/g, (_, k) => k === 'official' ? L.officialConfirmed : k === 'pending' ? L.pendingOfficial : L.modelEstimate)}</p>
-        ))}
+        <p class="text-xs leading-relaxed text-[#94A3B8]">{verificationSummary(page.locale)}</p>
+        <p class="text-xs leading-relaxed text-[#94A3B8]">{STRINGS[page.locale].communityDataNote}</p>
       </section>
     </main>
     <!-- Ad container: static flow between main content and footer, no overlap, full-width prominent -->

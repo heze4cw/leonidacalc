@@ -9,7 +9,7 @@ const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
 ---
-<ToolShell page={page} level="estimate" note={L.simulatorNotice} facts={[
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} facts={[
   { label: t.crewSize, value: `1–4` },
   { label: t.hostCut, value: `${sim('heistHostCutDefault')}%` },
   { label: t.formula, value: '(Payout − Setup) × (1 − Host%) ÷ Crew' },

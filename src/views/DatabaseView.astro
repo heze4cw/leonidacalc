@@ -1,55 +1,79 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FactCapsule from '../components/FactCapsule.astro';
-import StatusNotice from '../components/StatusNotice.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { UI } from '../i18n/ui';
 import { VEHICLE_CLASSES, PROPERTY_TYPES, WILDLIFE_TYPES, REGIONS } from '../i18n/lexicon';
 import { tr } from '../i18n/table';
 import { localizedPath, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
-import { vehicles, weapons, properties, outfits, radio, officialReleases, wildlife } from '../lib/data';
+import { STRINGS } from '../lib/strings';
+import { levelLabel, LEVEL_BADGE, type VerificationLevel } from '../lib/verification';
+import {
+  vehicles, weapons, properties, outfits, radio, officialReleases, wildlife,
+  officialVehicles, officialProperties, vehicleStatsFor, propertyStatsFor,
+  topSpeedsTested, heists, chapters,
+} from '../lib/data';
 import type { PageDef } from '../lib/routes';
 interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
+const S = STRINGS[page.locale];
 const route = page.route;
+const fmt = (n: number | null | undefined) => (n === null || n === undefined ? '—' : n.toLocaleString('en-US'));
+const pct = (n: number | null | undefined) => (n === null || n === undefined ? '—' : n.toFixed(1));
 
 const regionKey = (name: string): string => {
   const map: Record<string, string> = {
-    'Vice City': 'Vice City',
-    'Leonida Keys': 'Leonida Keys',
-    Grassrivers: 'Grassrivers',
-    'Port Gellhorn': 'Port Gellhorn',
-    Ambrosia: 'Ambrosia',
-    'Mount Kalaga National Park': 'Mount Kalaga National Park',
+    'Vice City': 'Vice City', 'Leonida Keys': 'Leonida Keys', Grassrivers: 'Grassrivers',
+    'Port Gellhorn': 'Port Gellhorn', Ambrosia: 'Ambrosia', 'Mount Kalaga National Park': 'Mount Kalaga National Park',
   };
   return map[name] || 'Vice City';
 };
 
 const currentRows = route === 'database/vehicles' ? vehicles.length
   : route === 'database/weapons' ? weapons.length
-  : route === 'database/properties-businesses' ? properties.length
-  : route === 'database/outfits-apparel' ? outfits.length
+  : route === 'database/properties-businesses' ? properties.length + officialProperties.length
   : route === 'database/radio-stations' ? radio.length
+  : route === 'database/outfits-apparel' ? outfits.length
   : wildlife.length;
 
-const isPending = route === 'database/weapons' || route === 'database/outfits-apparel' || route === 'database/radio-stations';
-const capsuleLevel = isPending ? 'pending' : 'official';
-const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
+const capsuleLevel: VerificationLevel = route === 'database/vehicles' || route === 'database/weapons' || route === 'database/properties-businesses'
+  ? 'In-Game Tested' : 'Community Verified';
+const vehicleClasses = [...new Set(vehicles.map((v) => v.class).filter(Boolean))].sort();
+const weaponClasses = [...new Set(weapons.map((w) => w.class).filter(Boolean))].sort();
+const propertyKinds = [...new Set(properties.map((p) => p.kind).filter(Boolean))].sort();
+const totalMainMissions = chapters.reduce((a, c) => a + (c.mainMissions || 0), 0);
 ---
 <BaseLayout page={page}>
   <div class="space-y-5">
-    <FactCapsule locale={page.locale} title={page.h1} facts={[
-      { label: t.rows, value: `${currentRows}` },
-      { label: t.verifiedPatch, value: VERIFIED_PATCH },
-      { label: t.lastVerified, value: LAST_VERIFIED },
-      { label: t.status, value: capsuleStatus },
-    ]} note={isPending ? L.pendingNotice : L.sourceRockstarOfficial} level={capsuleLevel} />
-    <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
+    <div>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#CBD5E1]">{S.ingameRatings} {S.communityDataNote}</p>
+    </div>
 
-    {isPending && <StatusNotice locale={page.locale} kind="pending" />}
+    {route === 'database/vehicles' && (
+      <section class="vc-card p-4 space-y-3">
+        <h2 class="text-sm font-bold text-[#00F0FF]">{S.topSpeedLeaderboard}</h2>
+        <div class="vc-scroll-x">
+          <table class="vc-table">
+            <thead><tr><th>#</th><th>{t.name}</th><th>km/h</th><th>mph</th><th>{t.status}</th></tr></thead>
+            <tbody>
+              {topSpeedsTested.map((v, i) => (
+                <tr>
+                  <td class="num font-bold text-[#FF2A85]">{i + 1}</td>
+                  <td class="font-semibold text-[#E5EEF7]">{v.name}</td>
+                  <td class="num font-bold text-[#00F0FF]">{fmt(v.speedKmh)}</td>
+                  <td class="num">{fmt(v.speedMph)}</td>
+                  <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE[v.verification_level]]}>{levelLabel(v.verification_level, page.locale)}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
 
     <div class="vc-card p-4 space-y-3" data-table-root>
       <div class="flex flex-wrap gap-2">
@@ -57,13 +81,19 @@ const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
         {route === 'database/vehicles' && (
           <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-class>
             <option value="">{t.all}</option>
-            {[...new Set(vehicles.map((v) => v.class))].map((c) => <option value={c}>{tr(VEHICLE_CLASSES, c, page.locale)}</option>)}
+            {vehicleClasses.map((c) => <option value={c}>{tr(VEHICLE_CLASSES, c, page.locale) || c}</option>)}
+          </select>
+        )}
+        {route === 'database/weapons' && (
+          <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-class>
+            <option value="">{t.all}</option>
+            {weaponClasses.map((c) => <option value={c}>{c}</option>)}
           </select>
         )}
         {route === 'database/properties-businesses' && (
           <select class="vc-input !w-auto min-w-[140px] !text-xs" data-table-select data-type>
             <option value="">{t.all}</option>
-            {[...new Set(properties.map((p) => p.type))].map((k) => <option value={k}>{tr(PROPERTY_TYPES, k, page.locale)}</option>)}
+            {propertyKinds.map((k) => <option value={k}>{k}</option>)}
           </select>
         )}
         <span class="text-xs text-[#94A3B8] num self-center" data-table-count></span>
@@ -75,18 +105,66 @@ const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
             <thead><tr>
               <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
               <th>{t.class}</th>
-              <th>{t.region}</th>
+              <th><button data-sort-btn="speed" class="hover:text-[#00F0FF]">{t.topSpeed}</button></th>
+              <th><button data-sort-btn="acceleration" class="hover:text-[#00F0FF]">{S.acceleration}</button></th>
+              <th><button data-sort-btn="handling" class="hover:text-[#00F0FF]">{S.handling}</button></th>
+              <th><button data-sort-btn="sellprice" class="hover:text-[#00F0FF]">{S.sellPrice}</button></th>
+              <th><button data-sort-btn="registration" class="hover:text-[#00F0FF]">{S.registration}</button></th>
               <th>{t.status}</th>
               <th>{t.viewDetails}</th>
             </tr></thead>
             <tbody>
-              {vehicles.map((v) => (
-                <tr data-search={`${v.name} ${v.class} ${v.manufacturer} ${v.region}`} data-class={v.class} data-name={v.name}>
-                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{v.name}</td>
-                  <td class="text-[#94A3B8]">{tr(VEHICLE_CLASSES, v.class, page.locale)}</td>
-                  <td>{tr(REGIONS, regionKey(v.region), page.locale)}</td>
-                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
-                  <td><a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/vehicles/${v.slug}`, page.locale)}>{t.viewDetails}</a></td>
+              {vehicles.map((v) => {
+                const official = officialVehicles.find((o) => o.name.toLowerCase() === v.name.toLowerCase());
+                return (
+                  <tr data-search={`${v.name} ${v.class || ''}`} data-class={v.class || ''} data-name={v.name}
+                      data-speed={v.speed ?? -1} data-acceleration={v.acceleration ?? -1} data-handling={v.handling ?? -1}
+                      data-sellprice={v.sellPrice ?? -1} data-registration={v.registrationCost ?? -1}>
+                    <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{v.name}</td>
+                    <td class="text-[#94A3B8] text-xs">{tr(VEHICLE_CLASSES, v.class, page.locale) || v.class || '—'}</td>
+                    <td class="num font-bold text-[#00F0FF]">{pct(v.speed)}</td>
+                    <td class="num">{pct(v.acceleration)}</td>
+                    <td class="num">{pct(v.handling)}</td>
+                    <td class="num">${fmt(v.sellPrice)}</td>
+                    <td class="num">${fmt(v.registrationCost)}</td>
+                    <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>
+                    <td>{official
+                      ? <a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/vehicles/${official.slug}`, page.locale)}>{t.viewDetails}</a>
+                      : <span class="text-[#64748B] text-xs">—</span>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+
+        {route === 'database/weapons' && (
+          <table class="vc-table">
+            <thead><tr>
+              <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
+              <th>{t.category}</th>
+              <th><button data-sort-btn="damage" class="hover:text-[#00F0FF]">{t.damage}</button></th>
+              <th><button data-sort-btn="accuracy" class="hover:text-[#00F0FF]">{S.accuracy}</button></th>
+              <th><button data-sort-btn="handling" class="hover:text-[#00F0FF]">{S.handling}</button></th>
+              <th><button data-sort-btn="range" class="hover:text-[#00F0FF]">{t.range}</button></th>
+              <th>{S.magazine}</th>
+              <th><button data-sort-btn="price" class="hover:text-[#00F0FF]">{t.price}</button></th>
+              <th>{t.status}</th>
+            </tr></thead>
+            <tbody>
+              {weapons.map((w) => (
+                <tr data-search={`${w.name} ${w.class || ''}`} data-class={w.class || ''} data-name={w.name}
+                    data-damage={w.damage ?? -1} data-accuracy={w.accuracy ?? -1} data-handling={w.handling ?? -1}
+                    data-range={w.range ?? -1} data-price={w.price ?? -1}>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{w.name}</td>
+                  <td class="text-[#94A3B8] text-xs">{w.class || '—'}</td>
+                  <td class="num font-bold text-[#00F0FF]">{pct(w.damage)}</td>
+                  <td class="num">{pct(w.accuracy)}</td>
+                  <td class="num">{pct(w.handling)}</td>
+                  <td class="num">{pct(w.range)}</td>
+                  <td class="num">{fmt(w.magazine)}</td>
+                  <td class="num">${fmt(w.price)}</td>
+                  <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -99,17 +177,69 @@ const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
               <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
               <th>{t.type}</th>
               <th>{t.region}</th>
+              <th><button data-sort-btn="price" class="hover:text-[#00F0FF]">{t.price}</button></th>
               <th>{t.status}</th>
               <th>{t.viewDetails}</th>
             </tr></thead>
             <tbody>
               {properties.map((p) => (
-                <tr data-search={`${p.name} ${p.type} ${p.region}`} data-type={p.type} data-name={p.name}>
-                  <td class="font-semibold whitespace-nowrap">{p.name}</td>
-                  <td class="text-[#94A3B8]">{tr(PROPERTY_TYPES, p.type, page.locale)}</td>
-                  <td>{tr(REGIONS, regionKey(p.region), page.locale)}</td>
-                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
-                  <td><a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/properties-businesses/${p.slug}`, page.locale)}>{t.viewDetails}</a></td>
+                <tr data-search={`${p.name} ${p.kind} ${p.area}`} data-type={p.kind} data-name={p.name} data-price={p.price ?? -1}>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{p.name}</td>
+                  <td class="text-[#94A3B8] text-xs">{p.kind}</td>
+                  <td class="text-xs">{p.area}</td>
+                  <td class="num font-bold text-[#00F0FF]">${fmt(p.price)}</td>
+                  <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>
+                  <td class="text-xs text-[#64748B]">—</td>
+                </tr>
+              ))}
+              {officialProperties.map((p) => {
+                const cs = propertyStatsFor(p.name);
+                return (
+                  <tr data-search={`${p.name} ${p.type} ${p.region}`} data-type={p.type} data-name={p.name} data-price={cs?.price ?? -1}>
+                    <td class="font-semibold whitespace-nowrap">{p.name}</td>
+                    <td class="text-[#94A3B8] text-xs">{tr(PROPERTY_TYPES, p.type, page.locale)}</td>
+                    <td>{tr(REGIONS, regionKey(p.region), page.locale)}</td>
+                    <td class="num">${fmt(cs?.price)}</td>
+                    <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['Official Confirmed']]}>{levelLabel('Official Confirmed', page.locale)}</span></td>
+                    <td><a class="text-[#00F0FF] hover:underline text-xs" href={localizedPath(`database/properties-businesses/${p.slug}`, page.locale)}>{t.viewDetails}</a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        )}
+
+        {route === 'database/radio-stations' && (
+          <table class="vc-table">
+            <thead><tr>
+              <th><button data-sort-btn="name" class="hover:text-[#00F0FF]">{t.name}</button></th>
+              <th>{S.genre}</th>
+              <th><button data-sort-btn="songs" class="hover:text-[#00F0FF]">{S.songs}</button></th>
+              <th>{t.status}</th>
+            </tr></thead>
+            <tbody>
+              {radio.map((r) => (
+                <tr data-search={`${r.name} ${r.genre} ${r.hosts}`} data-name={r.name} data-songs={r.songs ?? -1}>
+                  <td class="font-semibold text-[#E5EEF7] whitespace-nowrap">{r.name}</td>
+                  <td class="text-[#94A3B8] text-xs">{r.genre}</td>
+                  <td class="num font-bold text-[#00F0FF]">{fmt(r.songs)}</td>
+                  <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['Community Verified']]}>{levelLabel('Community Verified', page.locale)}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {route === 'database/outfits-apparel' && (
+          <table class="vc-table">
+            <thead><tr><th>{t.name}</th><th>{t.type}</th><th>{t.region}</th><th>{t.status}</th></tr></thead>
+            <tbody>
+              {outfits.map((o) => (
+                <tr data-search={`${o.name} ${o.type}`}>
+                  <td class="font-semibold whitespace-nowrap">{o.name}</td>
+                  <td class="text-[#94A3B8]">{o.type}</td>
+                  <td>{tr(REGIONS, regionKey(o.region), page.locale)}</td>
+                  <td class="text-[#2ED573] text-xs">{levelLabel('Official Confirmed', page.locale)}</td>
                 </tr>
               ))}
             </tbody>
@@ -118,34 +248,51 @@ const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
 
         {route === 'database/wildlife-animals' && (
           <table class="vc-table">
-            <thead><tr>
-              <th>{t.name}</th><th>{t.type}</th><th>{t.region}</th><th>{t.status}</th>
-            </tr></thead>
+            <thead><tr><th>{t.name}</th><th>{t.type}</th><th>{t.region}</th><th>{t.status}</th></tr></thead>
             <tbody>
               {wildlife.map((a) => (
                 <tr data-search={`${a.name} ${a.type} ${a.region}`}>
                   <td class="font-semibold whitespace-nowrap">{a.name}</td>
                   <td class="text-[#94A3B8]">{tr(WILDLIFE_TYPES, a.type, page.locale)}</td>
                   <td>{tr(REGIONS, regionKey(a.region), page.locale)}</td>
-                  <td class="text-[#2ED573]">{L.officialConfirmed}</td>
+                  <td class="text-[#2ED573] text-xs">{levelLabel('Official Confirmed', page.locale)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-
-        {isPending && <p class="py-4 text-center text-xs text-[#94A3B8]">{L.noEntries}</p>}
       </div>
     </div>
 
-    {route === 'database/radio-stations' && (
+    {route === 'database/properties-businesses' && (
+      <section class="vc-card p-4 space-y-3">
+        <h2 class="text-sm font-bold text-[#00F0FF]">{S.bankPayouts}</h2>
+        <div class="vc-scroll-x">
+          <table class="vc-table">
+            <thead><tr><th>{t.name}</th><th>{t.type}</th><th>{S.payout}</th><th>{t.status}</th></tr></thead>
+            <tbody>
+              {heists.slice(0, 12).map((h) => (
+                <tr>
+                  <td class="font-semibold text-[#E5EEF7]">{h.name}</td>
+                  <td class="text-xs text-[#94A3B8]">{h.kind}</td>
+                  <td class="num font-bold text-[#00F0FF]">{h.payText}</td>
+                  <td><span class:list={['rounded-full border px-2 py-0.5 text-[10px] font-semibold', LEVEL_BADGE['In-Game Tested']]}>{levelLabel('In-Game Tested', page.locale)}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {route === 'database/radio-stations' && officialReleases.length > 0 && (
       <section class="vc-card p-4 space-y-3">
         <h2 class="text-sm font-bold text-[#00F0FF]">{L.officialReleasesTitle}</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           {officialReleases.map((r) => (
             <div class="rounded border border-[#1F2937] bg-[#0B1220] p-3 space-y-1">
               <div class="font-semibold text-sm text-[#E5EEF7]">{r.name}</div>
-              <div class="text-[11px] text-[#2ED573]">{L.officialConfirmed}</div>
+              <div class="text-[11px] text-[#2ED573]">{levelLabel('Official Confirmed', page.locale)}</div>
             </div>
           ))}
         </div>
@@ -153,5 +300,18 @@ const capsuleStatus = isPending ? L.pendingOfficial : L.sourceRockstarOfficial;
     )}
 
     <AdSlot size="90" label={t.adLabel} />
+
+    <details class="vc-card p-4">
+      <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-[#94A3B8] hover:text-[#00F0FF]">{S.sourceAndAudit}</summary>
+      <div class="mt-4">
+        <FactCapsule locale={page.locale} title={page.h1} facts={[
+          { label: t.rows, value: `${currentRows}` },
+          { label: t.verifiedPatch, value: VERIFIED_PATCH },
+          { label: t.lastVerified, value: LAST_VERIFIED },
+          { label: t.status, value: levelLabel(capsuleLevel, page.locale) },
+        ]} note={`${S.ingameRatings} ${S.dataAttribution} gta6pocket.com, gta6data.org, OP.GG. ${S.communityDataNote}`} level={capsuleLevel} />
+        <p class="mt-3 text-[11px] text-[#64748B]">{S.dataAttribution} gta6pocket.com · gta6data.org · OP.GG GTA6 ({LAST_VERIFIED})</p>
+      </div>
+    </details>
   </div>
 </BaseLayout>

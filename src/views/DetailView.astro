@@ -7,7 +7,9 @@ import { UI } from '../i18n/ui';
 import { tr } from '../i18n/table';
 import { localizedPath, SITE_URL, LAST_VERIFIED } from '../i18n/index';
 import { LOCALE_JSON } from '../lib/locale-json';
-import { vehicles, properties, sim } from '../lib/data';
+import { STRINGS } from '../lib/strings';
+import { verificationSummary, hubEditorial } from '../lib/fresh-copy';
+import { officialVehicles as vehicles, officialProperties as properties, vehicleStatsFor, propertyStatsFor, sim } from '../lib/data';
 import { VEHICLE_CLASSES, PROPERTY_TYPES } from '../i18n/lexicon';
 import type { PageDef } from '../lib/routes';
 interface Props { page: PageDef; }
@@ -18,6 +20,8 @@ const fmt = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 
 const vehicle = page.detailType === 'vehicle' ? vehicles.find((v) => v.id === page.detailId) ?? null : null;
 const property = page.detailType === 'property' ? properties.find((p) => p.id === page.detailId) ?? null : null;
+const vStats = vehicle ? vehicleStatsFor(vehicle.name) : null;
+const pStats = property ? propertyStatsFor(property.name) : null;
 const peers = vehicle ? vehicles.filter((v) => v.class === vehicle.class && v.id !== vehicle.id) : [];
 
 const record = vehicle ?? property;
@@ -37,16 +41,9 @@ const vars: Record<string, string> = {
         edition: '', owner: property!.owner, source: property!.source,
       }),
 };
-const analysis = record
-  ? (L.detail[record.detail_copy_key as 'vehicleAnalysis' | 'propertyAnalysis'] as string[])
-      .map((p) => fmt(p, vars))
-  : [];
+const analysis = record ? [verificationSummary(page.locale)] : [];
 
-const faqs = vehicle
-  ? L.detail.vehicleFaq.map((f) => ({ q: fmt(f.q, vars), a: fmt(f.a, vars) }))
-  : property
-    ? L.detail.propertyFaq.map((f) => ({ q: fmt(f.q, vars), a: fmt(f.a, vars) }))
-    : [];
+const faqs = hubEditorial(page.locale, 'database').faq;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -92,11 +89,29 @@ function REGION_KEY(name: string): string {
 ---
 <BaseLayout page={page} jsonLd={[faqSchema, breadcrumbSchema]}>
   <div class="space-y-5">
-    <FactCapsule locale={page.locale} title={page.h1} facts={capsuleFacts} note={L.sourceRockstarOfficial} level="official" />
+    <FactCapsule locale={page.locale} title={page.h1} facts={capsuleFacts} note={L.sourceRockstarOfficial} level="Official Confirmed" />
 
     <h1 class="text-2xl md:text-3xl font-extrabold text-[#E5EEF7]">{page.h1}</h1>
 
-    <StatusNotice locale={page.locale} kind="pending" title={L.notPublished} />
+    {vStats && (
+      <section class="vc-card p-4 space-y-3">
+        <h2 class="text-sm font-bold text-[#00F0FF]">{L.demoInputsTitle} · In-Game Tested</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="rounded bg-[#0B1220] border border-[#1F2937] p-2"><span class="text-[#94A3B8]">{t.topSpeed}</span><div class="font-bold num text-[#00F0FF]">{vStats.speed ?? '—'} / 10</div></div>
+          <div class="rounded bg-[#0B1220] border border-[#1F2937] p-2"><span class="text-[#94A3B8]">{t.acceleration ?? 'Acceleration'}</span><div class="font-bold num">{vStats.acceleration ?? '—'} / 10</div></div>
+          <div class="rounded bg-[#0B1220] border border-[#1F2937] p-2"><span class="text-[#94A3B8]">{t.handling ?? 'Handling'}</span><div class="font-bold num">{vStats.handling ?? '—'} / 10</div></div>
+          <div class="rounded bg-[#0B1220] border border-[#1F2937] p-2"><span class="text-[#94A3B8]">{t.price}</span><div class="font-bold num">${(vStats.registrationCost ?? 0).toLocaleString('en-US')}</div></div>
+        </div>
+        <p class="text-[11px] text-[#64748B]">gta6pocket.com · {LAST_VERIFIED}</p>
+      </section>
+    )}
+    {pStats && (
+      <section class="vc-card p-4 space-y-2">
+        <h2 class="text-sm font-bold text-[#00F0FF]">In-Game Tested</h2>
+        <p class="text-xs text-[#CBD5E1]">{t.price}: ${pStats.price.toLocaleString('en-US')} · {pStats.area}</p>
+        <p class="text-[11px] text-[#64748B]">gta6pocket.com · {LAST_VERIFIED}</p>
+      </section>
+    )}
 
     {vehicle && (
       <section class="vc-card p-4 space-y-3">

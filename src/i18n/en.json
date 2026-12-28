@@ -4,15 +4,15 @@
   "footerDisclaimer": "Unofficial fan-made utility & database tool for GTA 6. Not affiliated with Rockstar Games or Take-Two Interactive. Contact: support@leonidacalc.com",
   "officialConfirmed": "Official Confirmed",
   "modelEstimate": "Model Estimate",
-  "pendingOfficial": "Pending Official Rockstar Announcement",
+  "pendingOfficial": "Pending Announcement",
   "pendingOfficialSpecs": "Pending Official Specs",
   "sourceRockstarOfficial": "Source: Rockstar Official",
   "simulatorNotice": "Calculator simulation parameters only — these figures are modeled demonstrations, not official Rockstar Games values.",
-  "pendingNotice": "Pending Official Rockstar Announcement — Rockstar Games has not published this data yet. No values are invented on this site.",
-  "noEntries": "No officially confirmed entries recorded yet.",
+  "pendingNotice": "Pending Announcement — awaiting an official Rockstar Games statement; no invented values are used.",
+  "noEntries": "No matching entries in this view.",
   "hubFilterPlaceholder": "Filter channel pages...",
   "hubQuickLabel": "Quick actions",
-  "hubAnalysisTitle": "Official-source analysis",
+  "hubAnalysisTitle": "Data sources & verification",
   "hubFaqTitle": "Frequently Asked Questions",
   "hubTableHeaders": [
     "Page",
@@ -307,7 +307,7 @@
       },
       {
         "q": "Was a top speed or purchase price for {name} published by Rockstar?",
-        "a": "No. Rockstar has not released numeric performance or price data for {name}. Those fields stay blank and are marked Pending Official Rockstar Announcement."
+        "a": "Rockstar does not publish numeric performance or price tables for GTA 6 vehicles. In-game tested ratings, prices and measured top speeds are shown above with Community Verified or In-Game Tested attribution; the calculator below uses editable Model Estimate inputs."
       },
       {
         "q": "What does the {edition} label mean on this page?",
@@ -334,12 +334,12 @@
     ],
     "vehicleAnalysis": [
       "The {name} is one of the small set of models explicitly named in Rockstar Games official Grand Theft Auto VI materials. Its manufacturer ({manufacturer}) and vehicle class ({class}) are recorded directly from {source}, and the model is associated with {region} within the official Leonida setting. Because this entry is classified as Official Confirmed rather than estimated, the name, maker and category are safe to cite when discussing the confirmed vehicle roster.",
-      "Performance numbers are deliberately absent. Rockstar has not published a top speed, lap time, acceleration rating, handling score, braking distance, seating capacity or purchase price for the {name}. Instead of inventing a value to fill an empty table, LeonidaCalc leaves every unconfirmed numeric field blank and marks it Pending Official Rockstar Announcement. The interactive money-run calculator on this page uses clearly labelled Model Estimate inputs under your control; it is a budgeting demonstration, not a claim about in-game economics.",
+      "Performance numbers come from community-compiled and in-game tested sources (gta6pocket.com, gta6data.org, OP.GG GTA6) rather than Rockstar-published tables: speed, acceleration, handling, registration cost and sell price are labeled In-Game Tested or Community Verified with attribution. The interactive money-run calculator on this page uses clearly labelled Model Estimate inputs under your control; it is a budgeting demonstration, not a claim about in-game economics.",
       "For context, this page places the {name} alongside other officially named {class} entries and displays the primary source behind each fact. The {edition} designation is the most specific official packaging detail currently available. When Rockstar updates its support documentation or publishes new material confirming statistics for this model, the monitoring pipeline checks the source URL, evidence quote and update date before refreshing the page lastmod value."
     ],
     "propertyAnalysis": [
       "The {name} is an officially named location in the Leonida setting, documented by {source}. Its category ({type}), region ({region}) and associated figure ({owner}) come directly from Rockstar first-party material, which makes this entry safe to reference as Official Confirmed when describing the confirmed GTA VI world. Schematic map placement shows only the named region, never a fabricated GPS coordinate.",
-      "Economic figures are intentionally withheld. Rockstar has not published a purchase price, hourly income, capacity or payback period for the {name}. LeonidaCalc therefore keeps all economy fields blank and marks them Pending Official Rockstar Announcement rather than estimating revenue from speculation. The buyout simulator on this page runs on adjustable Model Estimate inputs so you can explore a personal savings plan; those numbers are calculator parameters, not verified game data.",
+      "Economic figures come from community-compiled in-game data (gta6pocket.com, gta6data.org) rather than Rockstar-published tables: purchase price and payout figures are labeled In-Game Tested or Community Verified with attribution. The buyout simulator on this page runs on adjustable Model Estimate inputs so you can explore a personal savings plan; those numbers are calculator parameters, not verified game data.",
       "This page also links the {name} to the wider official location index and distinguishes confirmed world-building facts from unverified business mechanics. Whenever Rockstar releases an updated support article or official guide that states a real price or payout, the validation pipeline verifies the source URL, evidence quote and update timestamp before updating the record and its sitemap lastmod value."
     ],
     "evidenceLabel": "Evidence Quote"
@@ -347,7 +347,7 @@
   "editorialDepth": {
     "title": "Source Policy & Verification Standard",
     "paragraphs": [
-      "LeonidaCalc separates Rockstar Games first-party facts from calculator simulation parameters. Every entry marked Official Confirmed is tied to a Rockstar-owned source page and an exact evidence quote, while numeric values Rockstar has not published remain blank and are labelled Pending Official Rockstar Announcement. This distinction lets players cite confirmed names, locations and characters without mistaking modelled numbers for official game statistics.",
+      "LeonidaCalc uses five verification levels: Official Confirmed for Rockstar Games or Take-Two Interactive facts, Community Verified and In-Game Tested for player-tested vehicle ratings, weapon stats, prices, payouts and collectible totals, Model Estimate for editable calculator defaults, and Pending for what is genuinely unannounced (PC edition, official PC requirements and online mode).",
       "Calculator inputs are internal Model Estimate demonstrations that you can adjust freely; they are budgeting and planning aids, not predictions of in-game payouts or hardware requirements. Whenever Rockstar publishes new official information, the automated watcher validates the source URL, evidence quote and update timestamp before refreshing affected pages and the sitemap lastmod values. No leaked, datamined or unreleased material is ever accepted into the dataset."
     ]
   }

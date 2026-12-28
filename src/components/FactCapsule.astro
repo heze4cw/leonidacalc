@@ -2,25 +2,26 @@
 import { LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import { LOCALE_JSON } from '../lib/locale-json';
+import { LEVEL_BADGE, levelLabel, type VerificationLevel } from '../lib/verification';
 import type { Locale } from '../i18n/index';
 interface Props {
   locale: Locale;
   title: string;
   facts: { label: string; value: string }[];
   note?: string;
-  level?: 'official' | 'estimate' | 'pending';
+  level?: VerificationLevel;
 }
-const { locale, title, facts, note, level = 'official' } = Astro.props;
+const { locale, title, facts, note, level = 'Official Confirmed' } = Astro.props;
 const t = UI[locale];
 const L = LOCALE_JSON[locale];
-const levelLabel = level === 'estimate' ? L.modelEstimate : level === 'pending' ? L.pendingOfficial : L.officialConfirmed;
-const levelColor = level === 'estimate' ? 'border-[#FF2A85]/40 bg-[#FF2A85]/10 text-[#FF2A85]' : level === 'pending' ? 'border-[#F5C518]/40 bg-[#F5C518]/10 text-[#F5C518]' : 'border-[#2ED573]/40 bg-[#2ED573]/10 text-[#2ED573]';
+const levelLabelText = levelLabel(level, locale, L);
+const levelColor = LEVEL_BADGE[level];
 ---
 <aside class="vc-card vc-glow p-4 md:p-5" data-capsule="Verified Patch | Last Verified" data-verification-level={level} data-verified-patch={VERIFIED_PATCH} data-last-verified={LAST_VERIFIED}>
   <div class="flex flex-wrap items-center justify-between gap-2">
     <h2 class="text-sm font-bold uppercase tracking-wider text-[#00F0FF]">{t.factCapsule} · {title}</h2>
     <div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
-      <span class:list={['rounded-full border px-2 py-0.5', levelColor]}>{levelLabel}</span>
+      <span class:list={['rounded-full border px-2 py-0.5', levelColor]}>{levelLabelText}</span>
       <span class="rounded-full border border-[#00F0FF]/40 bg-[#00F0FF]/10 px-2 py-0.5 text-[#00F0FF]">{t.verifiedPatch}</span>
       <span class="rounded-full border border-[#FF2A85]/40 bg-[#FF2A85]/10 px-2 py-0.5 text-[#FF2A85] num">{t.lastVerified}: {LAST_VERIFIED}</span>
     </div>

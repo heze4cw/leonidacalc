@@ -2,7 +2,8 @@ import type { APIRoute } from 'astro';
 import { SITE_URL, LAST_VERIFIED, VERIFIED_PATCH } from '../i18n/index';
 import changelog from '../data/changelog.json';
 import {
-  officialFacts, vehicles, cheats, weapons, properties, outfits,
+  officialFacts, officialVehicles as vehicles, officialProperties as properties, community,
+  outfits,
   radio, officialReleases, wildlife, missions, collectibles,
   mapPins, pcHardware, pcMods, simulatorParams, sim,
 } from '../lib/data';
@@ -12,7 +13,7 @@ export const GET: APIRoute = () => {
     '# LeonidaCalc — GTA 6 Core Formulas & Official Source Summary (llms-full.txt)',
     `Site: ${SITE_URL} | ${VERIFIED_PATCH} | Last Verified: ${LAST_VERIFIED}`,
     'Unofficial fan-made utility, not affiliated with Rockstar Games or Take-Two Interactive.',
-    'All figures below are either Rockstar-officially confirmed facts or calculator-only Model Estimate demonstration parameters. Unpublished categories are Pending Official Rockstar Announcement.',
+    'Five mutually exclusive verification levels: Official Confirmed (Rockstar/Take-Two), Community Verified (cross-checked community databases), In-Game Tested (in-game menu ratings and observed economy values), Model Estimate (editable calculator defaults), Pending (awaiting official announcement).',
     '',
     '## Rockstar Official Facts (Official Confirmed)',
     `- Release date: ${officialFacts.release.date}; launch platforms: ${officialFacts.release.platforms.join(', ')}; launch mode: ${officialFacts.release.modeAtLaunch}.`,
@@ -23,11 +24,10 @@ export const GET: APIRoute = () => {
     `- Official soundtrack releases: ${officialReleases.map((r) => r.name).join('; ')}.`,
     '',
     '## Dataset Counts (derived directly from src/data/*.json)',
-    `- Vehicles: ${vehicles.length} Rockstar-named models (performance figures and prices not published).`,
-    `- Properties / businesses: ${properties.length} Rockstar-named locations (prices, income and payback not published).`,
-    `- Wildlife: ${wildlife.length} species visible in official imagery.`,
-    `- Official map regions and landmarks: ${mapPins.length} schematic pins.`,
-    `- Cheat codes: ${cheats.length} (${cheatsRawStatus()}); weapons: ${weapons.length}; outfits: ${outfits.length}; radio stations: ${radio.length}; story missions: ${missions.length}; collectibles: ${collectibles.length}; PC mods: ${pcMods.length}.`,
+    `- Official Rockstar-named vehicle models: ${vehicles.length} (names and edition attribution Official Confirmed).`,
+    `- Official Rockstar-named properties / businesses: ${properties.length} (Official Confirmed).`,
+    `- Community / in-game tested datasets: ${community.vehicles.length} vehicle stat rows, ${community.weapons.length} weapon stat rows, ${community.cheats.length} verified cheat sequences, ${community.heists.length} bank/shop payout rows, ${community.properties.length} garage/safehouse prices, ${community.radio.length} radio stations, ${community.trophies.length} documented trophy entries, ${community.collectibles.length} collectible categories, ${community.topSpeedsTested.length} measured top-speed records.`,
+    `- Wildlife: ${wildlife.length} species visible in official imagery; schematic map pins: ${mapPins.length}.`,
     `- PC hardware model: ${pcHardware.cpus.length} generic CPU tiers, ${pcHardware.gpus.length} generic GPU tiers, ${pcHardware.resolutions.length} resolutions; official system requirements pending.`,
     `- Calculator-only demonstration parameters: ${simulatorParams.length} entries (Model Estimate).`,
     '',
@@ -57,11 +57,7 @@ export const GET: APIRoute = () => {
     ...((changelog.entries || []) as any[]).slice(0, 20).map((e) =>
       `- ${e.date}: ${e.field} -> ${e.new} (source: ${e.source_url}; evidence: ${e.evidence_quote})`
     ),
-    ...(((changelog.entries || []).length === 0) ? ['- No official numeric updates since baseline; all unpublished values remain Pending Official Rockstar Announcement.'] : []),
+    ...(((changelog.entries || []).length === 0) ? ['- No official numeric updates since baseline; community datasets are reviewed separately and PC system requirements remain Pending.'] : []),
   ];
   return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
-
-function cheatsRawStatus() {
-  return 'Pending Official Rockstar Announcement';
-}

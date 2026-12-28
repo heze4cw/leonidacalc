@@ -1,5 +1,6 @@
 ---
 import { LOCALE_JSON, amazonSearchUrl } from '../lib/locale-json';
+import { GEAR, gearSpec, scenarioForRoute } from '../lib/affiliate';
 import type { Locale } from '../i18n/index';
 
 interface Props {
@@ -8,11 +9,11 @@ interface Props {
 }
 const { locale, route } = Astro.props;
 const L = LOCALE_JSON[locale];
-const isPc = route === 'pc' || route.startsWith('pc/');
-const items = isPc ? L.affiliate.pc : L.affiliate.general;
+const scenario = scenarioForRoute(route);
+const items = GEAR[scenario];
 ---
 <!-- AdSense Slot: affiliate module placed below results, never overlapping interactive controls -->
-<section class="vc-card p-4 md:p-5 mt-6" data-affiliate-grid data-scenario={isPc ? 'pc' : 'general'} aria-labelledby="affiliate-heading">
+<section class="vc-card p-4 md:p-5 mt-6" data-affiliate-grid data-scenario={scenario} aria-labelledby="affiliate-heading">
   <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
     <div>
       <h2 id="affiliate-heading" class="text-sm md:text-base font-extrabold text-[#00F0FF]">{L.affiliate.title}</h2>
@@ -32,7 +33,7 @@ const items = isPc ? L.affiliate.pc : L.affiliate.general;
             </svg>
           </div>
           <h3 class="text-[12px] font-bold leading-snug text-[#E5EEF7]">{item.title}</h3>
-          <p class="mt-1.5 text-[10px] leading-relaxed text-[#94A3B8]">{item.spec}</p>
+          <p class="mt-1.5 text-[10px] leading-relaxed text-[#94A3B8]">{gearSpec(locale, item.specKey)}</p>
         </div>
         <a
           href={amazonSearchUrl(item.query)}

@@ -9,10 +9,10 @@
   "sourceRockstarOfficial": "出典：ロックスター公式",
   "simulatorNotice": "計算ツール用のシミュレーション用パラメータのみです。これらの数値はモデルによるデモンストレーションであり、ロックスター・ゲームスの公式数値ではありません。",
   "pendingNotice": "ロックスター公式発表待ち — ロックスター・ゲームスはまだこのデータを公表していません。当サイトで数値を捏造することはありません。",
-  "noEntries": "公式確認済みの項目はまだありません。",
+  "noEntries": "該当する項目はありません",
   "hubFilterPlaceholder": "チャンネル内ページを絞り込む…",
   "hubQuickLabel": "クイック操作",
-  "hubAnalysisTitle": "公式情報に基づく解説",
+  "hubAnalysisTitle": "データ出典と検証",
   "hubFaqTitle": "よくある質問",
   "hubTableHeaders": [
     "ページ",

@@ -14,7 +14,7 @@
  */
 import { LOCALES, type Locale } from '../i18n/index';
 import { LOCALE_JSON } from './locale-json';
-import { vehicles, properties } from './data';
+import { officialVehicles as vehicles, officialProperties as properties } from './data';
 
 export interface DetailCandidate {
   slug: string;

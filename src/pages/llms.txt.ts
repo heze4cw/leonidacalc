@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     '# LeonidaCalc — GTA 6 Calculators, PC Simulator, Trackers & Leonida Database',
     `> ${SITE_URL} · ${VERIFIED_PATCH} · Last Verified: ${LAST_VERIFIED}`,
     '> Unofficial fan-made utility & database tool for GTA 6. Not affiliated with Rockstar Games or Take-Two Interactive.',
-    '> Verification policy: Rockstar-officially confirmed facts are labeled Official Confirmed; calculator defaults are Model Estimate demonstrations; unpublished PC specs, cheat codes and mission rosters are Pending Official Rockstar Announcement.',
+    '> Verification policy: five mutually exclusive levels — Official Confirmed, Community Verified, In-Game Tested, Model Estimate (editable calculator defaults), Pending (PC edition specs and online mode only). Community and in-game tested values are sourced from public databases and attributed on every page.',
     '',
     '## Default English entry points',
   ];

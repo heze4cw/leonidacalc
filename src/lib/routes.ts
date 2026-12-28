@@ -2,7 +2,7 @@ import manifest from '../data/route-manifest.json';
 import { LOCALES, type Locale, localizedPath } from '../i18n/index';
 import { HOME_TITLE, PAGE_NAMES, DESC_TEMPLATE, DETAIL_PREFIX, type PageKey } from '../i18n/pages';
 import { UI } from '../i18n/ui';
-import { vehicles, cheats, properties } from './data';
+import { officialVehicles as vehicles, officialProperties as properties, officialCheats as cheats } from './data';
 import { eligibleDetailRoute } from './detail-gate';
 
 export type PageKind = 'home' | 'hub' | 'core' | 'detail';

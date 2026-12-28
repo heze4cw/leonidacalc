@@ -3,6 +3,7 @@ import ToolShell from '../../components/ToolShell.astro';
 import ShareExport from '../../components/ShareExport.astro';
 import { UI } from '../../i18n/ui';
 import { LOCALE_JSON } from '../../lib/locale-json';
+import { STRINGS } from '../../lib/strings';
 import { LAST_VERIFIED } from '../../i18n/index';
 import { cheats } from '../../lib/data';
 import type { PageDef } from '../../lib/routes';
@@ -10,19 +11,34 @@ interface Props { page: PageDef; }
 const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
+const S = STRINGS[page.locale];
+const categories = ['All', 'Player', 'Combat', 'Vehicles', 'Environment', 'Visual'] as const;
 ---
-<ToolShell page={page} level="pending" note={L.pendingNotice} facts={[
+<ToolShell page={page} level="Community Verified" note={`${S.communityDataNote} ${S.dataAttribution} gta6pocket.com, games.gg.`} facts={[
   { label: t.cheatsCount, value: `${cheats.length}` },
-  { label: t.status, value: L.pendingOfficial },
-  { label: t.lastVerified, value: LAST_VERIFIED },
-  { label: t.warning, value: t.trophyRisk },
+  { label: t.status, value: 'Community Verified' },
+  { label: t.ps5, value: 'L1 + R1' },
+  { label: t.xbox, value: 'LB + RB' },
 ]}>
-  <div class="vc-card p-4 space-y-3">
+  <div class="vc-card p-4 space-y-3" slot="controls">
     <div class="rounded-lg border border-[#FF2A85]/40 bg-[#FF2A85]/5 p-3 text-xs leading-relaxed">
       <div class="font-bold text-[#FF2A85]">{t.warning}</div>
-      <div class="mt-1 text-[#CBD5E1]">{t.trophyRisk} · {t.saveWarning}</div>
+      <div class="mt-1 text-[#CBD5E1]">{S.trophyWarning}</div>
     </div>
-    <p class="text-xs text-[#94A3B8]">{L.noEntries}</p>
+    <div>
+      <div class="vc-label">{S.howToEnter}</div>
+      <p class="text-xs leading-relaxed text-[#94A3B8]">{t.mainStoryClear} · {t.ps5}: D-pad ↑ → L1 + R1 · {t.xbox}: D-pad ↑ → LB + RB</p>
+    </div>
+    <div>
+      <label class="vc-label" for="cheat-search">{t.searchTable}</label>
+      <input id="cheat-search" class="vc-input !text-xs" type="search" data-cheat-search placeholder={t.searchPlaceholder} />
+    </div>
+    <div>
+      <label class="vc-label" for="cheat-cat">{t.cheatCategories}</label>
+      <select id="cheat-cat" class="vc-input !text-xs" data-cheat-cat>
+        {categories.map((c) => <option value={c === 'All' ? '' : c.toLowerCase()}>{c === 'All' ? t.all : c}</option>)}
+      </select>
+    </div>
   </div>
 
   <div slot="results">
@@ -32,14 +48,58 @@ const L = LOCALE_JSON[page.locale];
         <span>{t.mainStoryClear}</span>
         <input type="checkbox" data-track-id="main-story-clear" class="accent-[#FF2A85]" />
       </div>
+      <div class="rounded-lg border border-[#1F2937] bg-[#0B1220] p-3 text-xs">
+        <div class="text-[#94A3B8]">{S.example} · $250,000</div>
+        <div class="mt-1 text-lg font-bold tracking-wider text-[#00F0FF] num">↑ → ↓ ← ↑ ← ↓ →</div>
+        <div class="mt-1 text-[11px] text-[#94A3B8]">{t.unlockChallenge}: {cheats[0].unlock}</div>
+      </div>
       <ShareExport locale={page.locale} storageKey="leonida-cheat-prereqs" />
     </div>
   </div>
 
   <div slot="below">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="text-sm font-bold uppercase tracking-wider text-[#94A3B8]">{t.cheatPad} · <span class="num" data-table-count>0 / 0</span></h2>
+    <div class="flex flex-wrap items-center justify-between mb-3 gap-2">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-[#94A3B8]">{S.allCodes} · <span class="num" data-table-count>{cheats.length} / {cheats.length}</span></h2>
+      <span class="text-[10px] text-[#64748B] num">{LAST_VERIFIED}</span>
     </div>
-    <div class="vc-card p-4 text-xs text-[#94A3B8]" data-cheat-list>{L.noEntries}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2" data-cheat-list>
+      {cheats.map((c, i) => (
+        <article class="vc-card p-3 space-y-2" data-cheat-card data-cheat-id={`cheat-${i}`}
+          data-search={`${c.name} ${c.effect} ${c.unlock} ${c.code}`}
+          data-category={i < 10 ? 'player' : i < 21 ? 'combat' : i < 42 ? 'vehicles' : i < 45 ? 'environment' : 'visual'}>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm text-[#E5EEF7]">{c.name}</div>
+              <div class="text-[11px] text-[#94A3B8]">{c.effect}</div>
+            </div>
+            <button type="button" class="vc-btn-ghost px-2 py-1 text-[10px] shrink-0" data-pin-cheat data-cheat-id={`cheat-${i}`}>★</button>
+          </div>
+          <div class="rounded border border-[#00F0FF]/30 bg-[#0B1220] px-2 py-1.5 text-base font-bold tracking-widest text-[#00F0FF] num">{c.code}</div>
+          <div class="text-[11px] text-[#94A3B8]"><span class="font-semibold text-[#FF2A85]">{t.unlockChallenge}:</span> {c.unlock}</div>
+        </article>
+      ))}
+    </div>
   </div>
 </ToolShell>
+
+<script>
+  const root = document.querySelector('[data-tool="tools/cheat-pad"]');
+  const filter = root?.querySelector('[data-cheat-search]') as HTMLInputElement | null;
+  const cat = root?.querySelector('[data-cheat-cat]') as HTMLSelectElement | null;
+  const count = root?.querySelector('[data-table-count]');
+  const cards = [...document.querySelectorAll('[data-cheat-card]')] as HTMLElement[];
+  const apply = () => {
+    const q = (filter?.value || '').trim().toLowerCase();
+    const c = cat?.value || '';
+    let shown = 0;
+    cards.forEach((el) => {
+      const ok = (!q || (el.dataset.search || '').toLowerCase().includes(q)) && (!c || el.dataset.category === c);
+      el.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    if (count) count.textContent = `${shown} / ${cards.length}`;
+  };
+  filter?.addEventListener('input', apply);
+  cat?.addEventListener('change', apply);
+  apply();
+</script>

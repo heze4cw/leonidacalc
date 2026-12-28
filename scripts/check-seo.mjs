@@ -112,7 +112,9 @@ function checkPage(abs) {
     const cleaned = ['fr', 'es', 'it', 'pt-br'].includes(locale)
       ? body.replace(ROMANCE_COGNATES, ' ')
       : body;
-    const hits = [...new Set(cleaned.match(EN_UI) || [])];
+    // Legitimate game proper nouns (trophy title) are not English UI leakage.
+    const noProperNouns = cleaned.replace(/Vice Got a Price!/g, ' ');
+    const hits = [...new Set(noProperNouns.match(EN_UI) || [])];
     if (hits.length) fail(`ENGLISH UI LEAK ${rel}: ${hits.join(', ')}`);
   }
 

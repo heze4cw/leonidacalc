@@ -9,7 +9,7 @@ const { page } = Astro.props;
 const t = UI[page.locale];
 const L = LOCALE_JSON[page.locale];
 ---
-<ToolShell page={page} level="estimate" note={L.simulatorNotice} facts={[
+<ToolShell page={page} level="Model Estimate" note={L.simulatorNotice} facts={[
   { label: t.hourlyRate, value: `$${sim('defaultHourlyRate').toLocaleString('en-US')}` },
   { label: t.targetAmount, value: `$${sim('defaultTargetAmount').toLocaleString('en-US')}` },
   { label: t.formula, value: '(Target − Cash) ÷ Rate' },

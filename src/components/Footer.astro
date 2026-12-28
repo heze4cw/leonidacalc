@@ -1,14 +1,17 @@
 ---
-import { LOCALES, LOCALE_META, localizedPath, type Locale } from '../i18n/index';
+import { LOCALES, LOCALE_META, localizedPath, LAST_VERIFIED, type Locale } from '../i18n/index';
 import { UI } from '../i18n/ui';
 import { PAGE_NAMES } from '../i18n/pages';
 import { LOCALE_JSON } from '../lib/locale-json';
+import { levelLabel } from '../lib/verification';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = UI[locale];
 const L = LOCALE_JSON[locale];
 const trust = ['about', 'privacy-policy', 'terms', 'disclaimer'] as const;
 const [disclaimerBefore, disclaimerAfter] = L.footerDisclaimer.split('support@leonidacalc.com');
+const levels = ['Official Confirmed', 'Community Verified', 'In-Game Tested', 'Model Estimate', 'Pending'] as const;
+const levelLine = levels.map((lv) => levelLabel(lv, locale)).join(' · ');
 ---
 <footer class="mt-12 border-t border-[#1F2937] bg-[#070B13] pb-24 md:pb-8">
   <div class="mx-auto max-w-[1380px] px-4 md:px-6 py-8">
@@ -19,7 +22,7 @@ const [disclaimerBefore, disclaimerAfter] = L.footerDisclaimer.split('support@le
           {disclaimerBefore}<a class="text-[#00F0FF] underline" href="mailto:support@leonidacalc.com">support@leonidacalc.com</a>{disclaimerAfter}
         </p>
         <p class="mt-2 text-xs leading-relaxed text-[#94A3B8]">{L.affiliate.disclosure}</p>
-        <p class="mt-2 text-xs text-[#64748B]">{t.verifiedPatch}: {t.lastVerified} · {L.sourceRockstarOfficial} · {L.pendingOfficial}</p>
+        <p class="mt-2 text-xs text-[#64748B]">{t.lastVerified}: {LAST_VERIFIED} · {levelLine}</p>
       </div>
       <div class="flex flex-wrap gap-4 text-xs">
         {trust.map((r) => <a href={localizedPath(r, locale)} class="text-[#94A3B8] hover:text-[#00F0FF]">{PAGE_NAMES[locale][r]}</a>)}

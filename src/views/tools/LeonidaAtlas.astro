@@ -13,7 +13,7 @@ const L = LOCALE_JSON[page.locale];
 const layers = ['region', 'landmark'] as const;
 const layerLabel = (l: string) => l === 'region' ? t.region : t.foundPins;
 ---
-<ToolShell page={page} level="official" note={L.sourceRockstarOfficial} facts={[
+<ToolShell page={page} level="Community Verified" note={L.communityDataNote} facts={[
   { label: t.foundPins, value: `${mapPins.length}` },
   { label: t.region, value: `${officialFacts.regions.length}` },
   { label: t.formula, value: 'SVG 1000×800 · localStorage' },

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ALL_PAGE_DEFS } from '../lib/routes';
 import { hreflangList, LAST_VERIFIED, SITEMAP_STAGE } from '../i18n/index';
-import { vehicles, properties } from '../lib/data';
+import { officialVehicles as vehicles, officialProperties as properties } from '../lib/data';
 import changelog from '../data/changelog.json';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
