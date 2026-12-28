@@ -22,7 +22,7 @@ const lines = [
 for (const loc of locales) {
   const prefix = loc === 'en' ? '' : `/${loc}`;
   for (const route of routes) {
-    const pathNoSlash = `${prefix}/${route}`;
+    const pathNoSlash = `${prefix}/${route}`.replace(/\/$/, '') || '/';
     if (pathNoSlash === '/') continue;
     lines.push(`${pathNoSlash}  ${pathNoSlash}/  301`);
   }
