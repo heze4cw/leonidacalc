@@ -100,6 +100,9 @@ function checkPage(abs) {
   if (need.some((h) => !hreflangs.includes(h))) {
     fail(`HREFLANG ${rel}: missing ${need.filter((h) => !hreflangs.includes(h)).join(',')}`);
   }
+  const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1];
+  const wantRobots = locale === 'ja' || locale === 'ko' ? 'noindex, follow' : 'index, follow';
+  if (robotsMeta !== wantRobots) fail(`ROBOTS ${rel}: got "${robotsMeta}", expected "${wantRobots}"`);
 
   // 4. Localization contamination
   if (locale === 'ja' && SIMPLIFIED.test(body)) {
@@ -156,7 +159,9 @@ function checkArtifacts() {
   if (STAGE === 'stage1' && detailInSitemap) fail('SITEMAP STAGE1 contains detail page');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'route-manifest.json'), 'utf8'));
 const stage1Routes = manifest.coreRoutes.length + manifest.hubRoutes.length;
-if (STAGE === 'stage1' && locs.length !== stage1Routes * LOCALES.length) fail(`SITEMAP STAGE1 URL count ${locs.length} != ${stage1Routes * LOCALES.length}`);
+const INDEXED_LOCALES = LOCALES.filter((l) => l !== 'ja' && l !== 'ko');
+if (STAGE === 'stage1' && locs.length !== stage1Routes * INDEXED_LOCALES.length) fail(`SITEMAP STAGE1 URL count ${locs.length} != ${stage1Routes * INDEXED_LOCALES.length}`);
+  if (locs.some((u) => /\/(ja|ko)\//.test(u))) fail('SITEMAP contains noindex staged ja/ko URL');
   const full = fs.readFileSync(path.join(DIST, 'llms-full.txt'), 'utf8');
   if (/289|145|742|202 Styles|109 Story|63 Strangers|61 Codes/.test(full)) fail('LLMS-FULL contains banned fabricated stats');
 }

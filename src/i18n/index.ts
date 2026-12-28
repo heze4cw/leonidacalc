@@ -6,6 +6,13 @@ export const SITEMAP_STAGE = 'stage1' as const;
 export const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'pt-br', 'ja', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];
 
+/** Staged indexing: ja/ko await native-speaker proofreading and are noindex,follow for now. */
+export const INDEXED_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'pt-br'] as const;
+export const REVIEW_LOCALES = ['ja', 'ko'] as const;
+export function isIndexable(locale: Locale): boolean {
+  return (INDEXED_LOCALES as readonly string[]).includes(locale);
+}
+
 export const LOCALE_META: Record<Locale, { label: string; htmlLang: string; hreflang: string; dir: 'ltr' | 'rtl' }> = {
   en: { label: 'English', htmlLang: 'en', hreflang: 'en', dir: 'ltr' },
   de: { label: 'Deutsch', htmlLang: 'de', hreflang: 'de', dir: 'ltr' },
@@ -31,9 +38,10 @@ export function canonicalUrl(route: string, locale: Locale): string {
   return `${SITE_URL}${localizedPath(route, locale)}`;
 }
 
-export function hreflangList(route: string): { hreflang: string; href: string }[] {
+export function hreflangList(route: string, onlyIndexed = false): { hreflang: string; href: string }[] {
+  const locs: readonly Locale[] = onlyIndexed ? INDEXED_LOCALES : LOCALES;
   return [
-    ...LOCALES.map((loc) => ({ hreflang: LOCALE_META[loc].hreflang, href: canonicalUrl(route, loc) })),
+    ...locs.map((loc) => ({ hreflang: LOCALE_META[loc].hreflang, href: canonicalUrl(route, loc) })),
     { hreflang: 'x-default', href: canonicalUrl(route, 'en') },
   ];
 }

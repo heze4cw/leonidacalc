@@ -24,19 +24,35 @@ export function initPc() {
       const bottleneck = Math.min(c.score, g.score);
       const gpuBound = g.score < c.score;
       const resFactor = Math.sqrt((r.width * r.height) / (1920 * 1080));
-      const baseFps = (bottleneck * 1.55) / (resFactor * (gpuBound ? 1 : 1.05));
+      const baseFps = (bottleneck * 0.95) / (resFactor * (gpuBound ? 1 : 1.05));
       const wanted = Number(target.value) || 60;
+      const margin = 1.05;
 
-      let preset = hardware.presets[0];
-      let upscale = hardware.upscaleLevels[0];
-      for (const p of hardware.presets) {
-        preset = p;
-        if (baseFps / p.factor >= wanted) break;
-      }
-      for (const u of hardware.upscaleLevels) {
-        upscale = u;
-        if ((baseFps / preset.factor) * u.factor >= wanted) break;
-      }
+      // Preset ceiling by GPU tier and resolution: avoids recommending Ultra on a
+      // mid-tier card or Low on a high-tier card at 1080p/60.
+      const CEILING: Record<string, Record<string, number>> = {
+        '1080p': { Entry: 0, Mid: 1, High: 2, Enthusiast: 3 },
+        '1440p': { Entry: 0, Mid: 1, High: 2, Enthusiast: 3 },
+        '4K': { Entry: 0, Mid: 0, High: 1, Enthusiast: 2 },
+      };
+      const ceiling = CEILING[r.id]?.[g.tier] ?? 1;
+      const presets = hardware.presets;
+      const upscales = hardware.upscaleLevels;
+
+      // Prefer the highest visual tier that can meet the target with minimal upscaling.
+      const pick = (maxUpscale: number): [number, number] | null => {
+        for (let pi = ceiling; pi >= 0; pi--) {
+          for (let ui = 0; ui <= maxUpscale; ui++) {
+            const fps = (baseFps / presets[pi].factor) * upscales[ui].factor;
+            if (fps >= wanted * margin) return [pi, ui];
+          }
+        }
+        return null;
+      };
+      const found = pick(2) || pick(3);
+      const [pIdx, uIdx] = found || [0, 3];
+      const preset = presets[pIdx];
+      const upscale = upscales[uIdx];
       const estimated = Math.round((baseFps / preset.factor) * upscale.factor);
       const vramBase = 4 * resFactor;
       const vram = vramBase * preset.vramFactor * (upscale.labelKey === 'upscale_off' ? 1 : 0.88);
@@ -52,10 +68,15 @@ export function initPc() {
       setText(root, '[data-out-ram]', `${ramGb} GB`);
       const warn = root.querySelector<HTMLElement>('[data-vram-warn]');
       if (warn) warn.classList.toggle('hidden', safeVram);
+      const targetWarn = root.querySelector<HTMLElement>('[data-target-warn]');
+      if (targetWarn) targetWarn.classList.toggle('hidden', Boolean(found));
       const bar = root.querySelector<HTMLElement>('[data-out-bar]');
       if (bar) bar.style.width = `${Math.min(100, Math.round((estimated / Math.max(1, wanted)) * 100))}%`;
     };
-    [cpu, gpu, ram, res, target].forEach((el) => el?.addEventListener('change', calc));
+    [cpu, gpu, ram, res, target].forEach((el) => {
+      el?.addEventListener('change', calc);
+      el?.addEventListener('input', calc);
+    });
     calc();
   });
 

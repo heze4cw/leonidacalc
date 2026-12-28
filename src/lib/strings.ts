@@ -54,6 +54,7 @@ export interface PlayerStrings {
   methodologyLink: string;
   pcBoundary: string;
   pcCommandsFramework: string;
+  pcSimulatorNote: string;
   howToStep1: string;
   howToStep2: string;
   howToStep3: string;
@@ -110,6 +111,8 @@ const EN: PlayerStrings = {
   methodologyLink: 'Methodology & changelog',
   pcBoundary: 'Official console baseline: PlayStation 5 / Xbox Series X|S, 30 FPS target, 212 GB max install. The PC edition is unannounced (Pending) — this page is a planning framework and hardware estimate, not official PC requirements.',
   pcCommandsFramework: 'No PC console commands are published or implemented. This section is a console settings reference and a placeholder framework for future PC command documentation.',
+
+  pcSimulatorNote: "Conservative preset for your target FPS: the highest visual tier expected to stay near that frame rate, with minimal upscaling. Editable Model Estimate, not an official PC requirement.",
   howToStep1: 'Open the tool and review the clearly labeled inputs.',
   howToStep2: 'Enter your own values or start from editable Model Estimate defaults.',
   howToStep3: 'Read the live result and cross-check source-attributed data below.',
@@ -140,6 +143,8 @@ const DE: PlayerStrings = {
   methodologyLink: 'Methodik & Änderungsverlauf',
   pcBoundary: 'Offizielle Konsolen-Basis: PlayStation 5 / Xbox Series X|S, 30 FPS Ziel, maximal 212 GB Installationsgröße. Die PC-Edition ist nicht angekündigt (Ausstehend) — diese Seite ist ein Planungsrahmen und eine Hardware-Schätzung, keine offiziellen PC-Anforderungen.',
   pcCommandsFramework: 'Für PC wurden keine Konsolenbefehle veröffentlicht oder umgesetzt. Dieser Abschnitt ist eine Konsolen-Einstellungsreferenz und ein Platzhalter-Rahmen für künftige PC-Befehlsdokumentation.',
+
+  pcSimulatorNote: "Konservatives Preset für Ihre Ziel-FPS: die höchste Qualitätsstufe, die voraussichtlich nahe an dieser Bildrate bleibt, mit minimalem Upscaling. Editierbare Modellschätzung, keine offizielle PC-Anforderung.",
   howToStep1: 'Öffne das Werkzeug und prüfe die klar gekennzeichneten Eingaben.',
   howToStep2: 'Gib eigene Werte ein oder nutze editierbare Modellschätzungen als Startpunkt.',
   howToStep3: 'Lies das Live-Ergebnis und gleiche die unten quellenbasierte Daten ab.',
@@ -170,6 +175,8 @@ const FR: PlayerStrings = {
   methodologyLink: 'Méthodologie et journal des modifications',
   pcBoundary: 'Base console officielle : PlayStation 5 / Xbox Series X|S, objectif 30 FPS, 212 Go maximum. L’édition PC n’est pas annoncée (En attente) — cette page est un cadre de planification et une estimation matérielle, pas des configurations PC officielles.',
   pcCommandsFramework: 'Aucune commande console PC n’est publiée ni implémentée. Cette section est une référence des réglages console et un cadre provisoire pour une future documentation des commandes PC.',
+
+  pcSimulatorNote: "Préréglage conservateur pour votre FPS cible : le niveau visuel le plus élevé censé rester proche de cette cadence, avec un upscaling minimal. Estimation de modèle modifiable, pas une configuration PC officielle.",
   howToStep1: 'Ouvrez l’outil et vérifiez les champs clairement étiquetés.',
   howToStep2: 'Saisissez vos propres valeurs ou partez d’estimations de modèle modifiables.',
   howToStep3: 'Lisez le résultat en direct et recoupez les données sourcées ci-dessous.',
@@ -200,6 +207,8 @@ const ES: PlayerStrings = {
   methodologyLink: 'Metodología y registro de cambios',
   pcBoundary: 'Base oficial de consola: PlayStation 5 / Xbox Series X|S, objetivo de 30 FPS y 212 GB máximos. La edición PC no está anunciada (Pendiente): esta página es un marco de planificación y una estimación de hardware, no requisitos oficiales de PC.',
   pcCommandsFramework: 'No se han publicado ni implementado comandos de consola para PC. Esta sección es una referencia de ajustes de consola y un marco provisional para futura documentación de comandos PC.',
+
+  pcSimulatorNote: "Ajuste conservador para tus FPS objetivo: el nivel visual más alto que debería mantenerse cerca de esa tasa, con el mínimo upscaling. Estimación de modelo editable, no un requisito oficial de PC.",
   howToStep1: 'Abre la herramienta y revisa los campos claramente etiquetados.',
   howToStep2: 'Introduce tus propios valores o parte de estimaciones de modelo editables.',
   howToStep3: 'Lee el resultado en directo y contrasta los datos con fuente más abajo.',
@@ -230,6 +239,8 @@ const IT: PlayerStrings = {
   methodologyLink: 'Metodologia e registro modifiche',
   pcBoundary: 'Base ufficiale console: PlayStation 5 / Xbox Series X|S, obiettivo 30 FPS, massimo 212 GB. L’edizione PC non è annunciata (In attesa): questa pagina è un quadro di pianificazione e una stima hardware, non requisiti PC ufficiali.',
   pcCommandsFramework: 'Nessun comando console PC è stato pubblicato o implementato. Questa sezione è un riferimento alle impostazioni console e un quadro provvisorio per la futura documentazione dei comandi PC.',
+
+  pcSimulatorNote: "Preset conservativo per gli FPS target: il livello visivo più alto che dovrebbe restare vicino a quella frequenza, con il minimo upscaling. Stima di modello modificabile, non un requisito PC ufficiale.",
   howToStep1: 'Apri lo strumento e controlla i campi chiaramente etichettati.',
   howToStep2: 'Inserisci i tuoi valori o parti da stime di modello modificabili.',
   howToStep3: 'Leggi il risultato in tempo reale e confronta i dati con fonte qui sotto.',
@@ -260,6 +271,8 @@ const PTBR: PlayerStrings = {
   methodologyLink: 'Metodologia e registro de alterações',
   pcBoundary: 'Base oficial de console: PlayStation 5 / Xbox Series X|S, meta de 30 FPS e 212 GB máximos. A edição PC não foi anunciada (Pendente) — esta página é um quadro de planejamento e uma estimativa de hardware, não requisitos oficiais de PC.',
   pcCommandsFramework: 'Nenhum comando de console para PC foi publicado ou implementado. Esta seção é uma referência de ajustes de console e um quadro provisório para futura documentação de comandos de PC.',
+
+  pcSimulatorNote: "Predefinição conservadora para seus FPS alvo: o nível visual mais alto que deve ficar próximo dessa taxa, com o mínimo de upscaling. Estimativa de modelo editável, não um requisito oficial de PC.",
   howToStep1: 'Abra a ferramenta e confira os campos claramente identificados.',
   howToStep2: 'Insira seus próprios valores ou comece com estimativas de modelo editáveis.',
   howToStep3: 'Leia o resultado ao vivo e confira os dados com fonte abaixo.',
@@ -290,6 +303,8 @@ const JA: PlayerStrings = {
   methodologyLink: '検証方法と更新履歴',
   pcBoundary: '公式据置機基準：PlayStation 5 / Xbox Series X|S、30FPS目標、最大212GB。PC版は未発表（発表待ち）で、このページは計画用の枠組みとハードウェア推定であり、公式PC要件ではありません。',
   pcCommandsFramework: 'PC向けコンソールコマンドは発表も実装もされていません。この節は据置機の設定リファレンスであり、将来のPCコマンド文書のための仮枠組みです。',
+
+  pcSimulatorNote: "目標FPS向けの保守的なプリセット：最小限のアップスケーリングでそのフレームレート付近を維持できる見込みの最高画質です。編集可能なモデル推定値であり、公式PC要件ではありません。",
   howToStep1: 'ツールを開き、明示された入力項目を確認します。',
   howToStep2: '自分の数値を入力するか、編集可能なモデル推定値から始めます。',
   howToStep3: 'リアルタイム結果を読み、下の出典付きデータと照合します。',
@@ -320,6 +335,8 @@ const KO: PlayerStrings = {
   methodologyLink: '검증 방법 및 변경 이력',
   pcBoundary: '공식 콘솔 기준: PlayStation 5 / Xbox Series X|S, 30FPS 목표, 최대 212GB. PC 판은 공식 발표 대기이며, 이 페이지는 계획 프레임워크와 하드웨어 추정치로 공식 PC 사양이 아닙니다.',
   pcCommandsFramework: 'PC용 콘솔 명령은 공개되거나 구현된 것이 없습니다. 이 섹션은 콘솔 설정 레퍼런스이며 향후 PC 명령 문서를 위한 임시 틀입니다.',
+
+  pcSimulatorNote: "목표 FPS에 대한 보수적 프리셋: 최소 업스케일로 해당 프레임레이트 부근을 유지할 것으로 예상되는 최고 화질입니다. 편집 가능한 모델 추정치이며 공식 PC 요구 사항이 아닙니다.",
   howToStep1: '도구를 열고 명확히 표시된 입력 항목을 확인합니다.',
   howToStep2: '직접 입력하거나 편집 가능한 모델 추정치에서 시작합니다.',
   howToStep3: '실시간 결과를 읽고 아래 출처 표시 데이터와 교차 확인합니다.',

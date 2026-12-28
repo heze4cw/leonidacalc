@@ -117,7 +117,9 @@ const pcEstimateRows = [
               <div class="text-xs text-[#94A3B8]">{t.results}: <span class="num text-[#E5EEF7]" data-out-bottleneck>—</span> · {t.ram}: <span class="num" data-out-ram>—</span></div>
               <div class="vc-bar-track"><div class="vc-bar-fill" data-out-bar style="width:0%"></div></div>
               <div class="hidden rounded border border-[#FF2A85]/40 bg-[#FF2A85]/10 p-2 text-xs text-[#FF2A85]" data-vram-warn>{t.warning} · {t.texturePool}</div>
+              <div class="hidden rounded border border-[#FF2A85]/40 bg-[#FF2A85]/10 p-2 text-xs text-[#FF2A85]" data-target-warn>{t.warning} · {t.targetFps}</div>
               <p class="text-[11px] text-[#64748B]">{S.editableModel}</p>
+              <p class="text-[11px] text-[#64748B]">{S.pcSimulatorNote}</p>
             </div>
           </div>
         </SplitDashboard>

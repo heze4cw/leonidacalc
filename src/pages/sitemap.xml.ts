@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ALL_PAGE_DEFS } from '../lib/routes';
-import { hreflangList, LAST_VERIFIED, SITEMAP_STAGE } from '../i18n/index';
+import { hreflangList, isIndexable, LAST_VERIFIED, SITEMAP_STAGE } from '../i18n/index';
 import { officialVehicles as vehicles, officialProperties as properties } from '../lib/data';
 import changelog from '../data/changelog.json';
 
@@ -22,12 +22,12 @@ function pageLastmod(route: string, kind: string): string {
 
 /** Single canonical sitemap: stage1 exposes home, 5 hubs, core tool/tracker/database/guide and trust pages only. */
 export const GET: APIRoute = () => {
-  const pages = SITEMAP_STAGE === 'stage1'
+  const pages = (SITEMAP_STAGE === 'stage1'
     ? ALL_PAGE_DEFS.filter((p) => p.kind !== 'detail')
-    : ALL_PAGE_DEFS;
+    : ALL_PAGE_DEFS).filter((p) => isIndexable(p.locale));
   const urls = pages.map((p) => {
     const lastmod = pageLastmod(p.route, p.kind);
-    const alternates = hreflangList(p.route).map((l) =>
+    const alternates = hreflangList(p.route, true).map((l) =>
       `    <xhtml:link rel="alternate" hreflang="${esc(l.hreflang)}" href="${esc(l.href)}"/>`
     ).join('\n');
     return `  <url>\n    <loc>${esc(p.canonical)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${p.kind === 'home' ? '1.0' : p.kind === 'hub' ? '0.9' : '0.8'}</priority>\n${alternates}\n  </url>`;
