@@ -132,17 +132,17 @@ jobs:
           if grep -iE 'adsterra|atOptions|Andrew Node|why and intended' /tmp/lc-home.html; then
             echo "::error::Forbidden ad/dirty text detected on production homepage"; exit 1
           fi
-          HOME_TITLE_RAW="$(sed -n 's/.*<title>\([^<]*\)<\/title>.*/\1/p' /tmp/lc-home.html | head -1)"
-          echo "HOME TITLE: $HOME_TITLE_RAW"
-          [ "$(grep -o 'LeonidaCalc' <<< "$HOME_TITLE_RAW" | wc -l)" = "1" ] || { echo "::error::Production homepage title must contain the brand exactly once"; exit 1; }
-          [ "${#HOME_TITLE_RAW}" -le 65 ] || { echo "::error::Production homepage title too long (${#HOME_TITLE_RAW})"; exit 1; }
           fetch_page https://leonidacalc.com/tools/tuning-cost-calculator/ /tmp/lc-tuning.html
           grep -E 'Earnings per hour|\$62,000' /tmp/lc-tuning.html > /dev/null || { echo "::error::Tuning calculator default example missing"; exit 1; }
           SCHEMA_READY=0
           for i in $(seq 1 6); do
             fetch_page https://leonidacalc.com/ /tmp/lc-home.html
             fetch_page https://leonidacalc.com/tools/tuning-cost-calculator/ /tmp/lc-tuning.html
-            if for f in /tmp/lc-home.html /tmp/lc-tuning.html; do
+            HOME_TITLE_RAW="$(sed -n 's/.*<title>\([^<]*\)<\/title>.*/\1/p' /tmp/lc-home.html | head -1)"
+            echo "attempt $i HOME TITLE: $HOME_TITLE_RAW"
+            TITLE_OK=0
+            if [ "$(grep -o 'LeonidaCalc' <<< "$HOME_TITLE_RAW" | wc -l)" = "1" ] && [ "${#HOME_TITLE_RAW}" -le 65 ]; then TITLE_OK=1; fi
+            if [ "$TITLE_OK" = "1" ] && for f in /tmp/lc-home.html /tmp/lc-tuning.html; do
                  for token in '"@type":"Organization"' '"@type":"ItemList"' '"dateModified":"' '<time datetime="'; do
                    grep -Fq "$token" "$f" || exit 1
                  done
@@ -150,7 +150,7 @@ jobs:
             echo "attempt $i: edge cache still serving stale schema, retrying..."
             sleep 15
           done
-          [ "$SCHEMA_READY" = "1" ] || { echo "::error::Machine-readability schema/freshness missing on production after cache purge"; exit 1; }
+          [ "$SCHEMA_READY" = "1" ] || { echo "::error::Production title/schema/freshness verification failed after cache purge and propagation retries"; exit 1; }
           for p in sitemap.xml robots.txt llms.txt llms-full.txt; do
             code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://leonidacalc.com/$p")" || { echo "::error::curl failed for $p"; exit 1; }
             echo "$p -> $code"

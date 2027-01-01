@@ -59,6 +59,7 @@ for (const gate of [
 ok('AUTO-03', /"build":\s*"[^"]*validate-data\.mjs/.test(JSON.stringify(pkg)), 'npm run build must enforce validate-data.mjs');
 ok('AUTO-03', /"build":\s*"[^"]*augment-machine-readability\.mjs/.test(JSON.stringify(pkg)), 'npm run build must enforce machine-readability augmentation');
 ok('AUTO-03', /DUPLICATE BRAND IN TITLE/.test(read('scripts/validate-data.mjs')) && /DANGLING TITLE/.test(read('scripts/validate-data.mjs')), 'build gate must block duplicate-brand and truncated titles');
+ok('AUTO-03', wf.includes('TITLE_OK=1') && wf.includes('SCHEMA_READY=1'), 'post-deploy title check must retry with propagation loop');
 
 // 4. Deployment order: gates -> build -> deploy -> online health check -> commit/push -> IndexNow.
 const idx = (needle) => wf.indexOf(needle);
