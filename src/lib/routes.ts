@@ -46,18 +46,44 @@ function detailFor(route: string): { type: DetailType; id: number; community?: C
   return null;
 }
 
-function compactTitle(h1: string, locale: Locale): string {
-  const suffix = ' | LeonidaCalc';
+const BRAND = 'LeonidaCalc';
+const TITLE_SUFFIX = ` | ${BRAND}`;
+
+function isWideChar(ch: string): boolean {
+  return /[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(ch);
+}
+
+function visualWidth(s: string): number {
+  let w = 0;
+  for (const ch of s) w += isWideChar(ch) ? 2 : 1;
+  return w;
+}
+
+// Never leave a dangling connector or punctuation after truncation (e.g. "Dinero, Equipo y | LeonidaCalc").
+const DANGLING_TAIL = /(?:\s+(?:and|or|und|oder|et|ou|y|o|e|de|do|da|of|for|mit|avec|con|per|para))+$/i;
+
+function compactTitle(h1: string): string {
   let base = h1.trim();
-  // Keep the explicit disclaimer in the visible H1; use a concise title for SERP display.
-  if (base.length > 50) base = base.replace(/\s*\([^)]*\)\s*$/, '').trim();
-  const maxBase = 66 - suffix.length;
-  if (base.length > maxBase) {
-    base = base.slice(0, maxBase).replace(/\s+\S*$/, '').trim();
+  // The brand already appears in H1 (home / about): never duplicate it in the <title>.
+  if (base.includes(BRAND)) {
+    if (visualWidth(base) > 66) base = base.replace(/\s*\([^)]*\)\s*$/, '').trim();
+    return base;
   }
-  // Never leave a dangling ampersand or connector after truncation (e.g. "Équipement & | LeonidaCalc").
-  base = base.replace(/[\s&]+$/g, '').replace(/[·:：\-–—,，]+$/g, '').trim();
-  return `${base}${suffix}`;
+  const maxBase = 66 - visualWidth(TITLE_SUFFIX);
+  if (visualWidth(base) > maxBase) {
+    let cut = 0;
+    let w = 0;
+    for (const ch of base) {
+      const cw = isWideChar(ch) ? 2 : 1;
+      if (w + cw > maxBase) break;
+      w += cw;
+      cut++;
+    }
+    let trimmed = base.slice(0, cut);
+    if (/[A-Za-z\u00C0-\u024F]$/.test(trimmed)) trimmed = trimmed.replace(/\s+\S*$/, '');
+    base = trimmed.replace(DANGLING_TAIL, '').replace(/[\s&+·:：\-–—,，/()（）]+$/g, '').trim();
+  }
+  return `${base}${TITLE_SUFFIX}`;
 }
 
 function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
@@ -84,7 +110,7 @@ function buildPage(route: string, locale: Locale, kind: PageKind): PageDef {
     h1 = PAGE_NAMES[locale][route as PageKey];
   }
 
-  const title = compactTitle(kind === 'home' ? HOME_TITLE[locale] : h1, locale);
+  const title = compactTitle(kind === 'home' ? HOME_TITLE[locale] : h1);
 
   let description = DESC_TEMPLATE[locale]
     .replace('{name}', h1)

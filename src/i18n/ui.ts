@@ -3,7 +3,7 @@ import type { Locale } from './index';
 const EN = {
   // Brand & trust
   brandTagline: 'Calculators, PC Optimizer & Leonida Database',
-  homeSeoTitle: "LeonidaCalc — GTA VI Money, Loadout & Map Tools (Unofficial Fan Hub)",
+  homeSeoTitle: "GTA 6 Money & Loadout Calculators — Formulas | LeonidaCalc",
   siteDesc: 'Unofficial GTA 6 utility hub: money calculators, Leonida official map, PC settings simulator and Rockstar-sourced databases in 8 languages.',
   verifiedPatch: 'Verified Patch',
   lastVerified: 'Last Verified',
@@ -261,7 +261,7 @@ export const UI: Record<Locale, UIStrings> = {
   en: EN,
   de: {
     brandTagline: 'Rechner, PC-Optimierer & Datenbank',
-    homeSeoTitle: "LeonidaCalc — GTA VI Geld-, Loadout- & Kartentools (Inoffizieller Fan-Hub)",
+    homeSeoTitle: "GTA 6 Geld & Loadout Rechner — Formeln | LeonidaCalc",
     siteDesc: 'Inoffizielles GTA 6 Werkzeug-Portal: Geldrechner, offizielle Leonida-Karte, PC-Einstellungssimulator und Rockstar-Datenbanken in 8 Sprachen.',
     verifiedPatch: 'Verifizierter Patch',
     lastVerified: 'Zuletzt geprüft',
@@ -496,7 +496,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   fr: {
     brandTagline: 'Calculateurs, Optimiseur PC & Base de données',
-    homeSeoTitle: "LeonidaCalc — Outils GTA VI : Argent, Équipement & Carte (Hub de fans non officiel)",
+    homeSeoTitle: "Calculs GTA 6 : Argent, Équipement & Sources | LeonidaCalc",
     siteDesc: 'Hub utilitaire GTA 6 non officiel : calculateurs d’argent, carte officielle de Leonida, simulateur PC et bases de données Rockstar en 8 langues.',
     verifiedPatch: 'Version vérifiée',
     lastVerified: 'Dernière vérification',
@@ -731,7 +731,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   es: {
     brandTagline: 'Trucos, Mapa Interactivo y Calculadoras',
-    homeSeoTitle: "LeonidaCalc — Herramientas GTA VI: Dinero, Equipo y Mapa (Hub de fans no oficial)",
+    homeSeoTitle: "Calculadoras GTA 6: Dinero, Equipo y Fuentes | LeonidaCalc",
     siteDesc: 'Centro de utilidades no oficial de GTA 6: calculadoras, mapa oficial de Leonida, simulador de PC y bases de datos de Rockstar en 8 idiomas.',
     verifiedPatch: 'Parche verificado',
     lastVerified: 'Última verificación',
@@ -966,7 +966,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   it: {
     brandTagline: 'Calcolatrici, Optimizzatore PC & Database',
-    homeSeoTitle: "LeonidaCalc — Strumenti GTA VI: Denaro, Equipaggiamento e Mappa (Hub fan non ufficiale)",
+    homeSeoTitle: "Calcoli GTA 6: Denaro, Equipaggiamento e Fonti | LeonidaCalc",
     siteDesc: 'Hub non ufficiale di utilità per GTA 6: calcolatrici, mappa ufficiale di Leonida, simulatore PC e database Rockstar in 8 lingue.',
     verifiedPatch: 'Patch verificata',
     lastVerified: 'Ultima verifica',
@@ -1201,7 +1201,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   'pt-br': {
     brandTagline: 'Códigos, Calculadoras e Otimizador PC',
-    homeSeoTitle: "LeonidaCalc — Ferramentas GTA VI: Dinheiro, Equipamento e Mapa (Hub de fãs não oficial)",
+    homeSeoTitle: "Calculadoras GTA 6: Dinheiro, Mapa e Fontes | LeonidaCalc",
     siteDesc: 'Central não oficial de GTA 6: calculadoras, mapa oficial de Leonida, simulador de PC e bancos de dados da Rockstar em 8 idiomas.',
     verifiedPatch: 'Patch Verificada',
     lastVerified: 'Última Verificação',
@@ -1436,7 +1436,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   ja: {
     brandTagline: 'チート・金策計算・PC最適化ツール',
-    homeSeoTitle: "LeonidaCalc — GTA VI 金策・装備・地図ツール（非公式ファンハブ）",
+    homeSeoTitle: "GTA 6 金策・装備・地図｜計算式と出典 | LeonidaCalc",
     siteDesc: '非公式GTA 6ユーティリティハブ：金策計算、レオニダ公式マップ、PC設定シミュレーター、ロックスター公式出典データベースを8言語で提供。',
     verifiedPatch: '検証パッチ',
     lastVerified: '最終検証日',
@@ -1671,7 +1671,7 @@ export const UI: Record<Locale, UIStrings> = {
   },
   ko: {
     brandTagline: '치트키, PC 최적화 및 계산기',
-    homeSeoTitle: "LeonidaCalc — GTA VI 자금·장비·지도 도구 (비공식 팬 허브)",
+    homeSeoTitle: "GTA 6 자금·장비·지도｜계산식·출처 | LeonidaCalc",
     siteDesc: '비공식 GTA 6 유틸리티 허브: 자금 계산, 레오니다 공식 지도, PC 설정 시뮬레이터, 락스타 공식 출처 데이터베이스를 8개 언어로 제공.',
     verifiedPatch: '검증 패치',
     lastVerified: '최종 검증일',

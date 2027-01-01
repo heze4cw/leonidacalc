@@ -283,6 +283,13 @@ for (const f of allHtml) {
   const desc = decodeAttr(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || '');
   if (!title || !desc) fail(`MISSING TITLE/DESCRIPTION ${r}`);
   if (title.length > 65) fail(`TITLE TOO LONG (${title.length}) ${r}: ${title}`);
+  // Gate 15: SERP title hygiene — single brand, no dangling connector, CJK-safe visual width.
+  if ((title.match(/LeonidaCalc/g) || []).length > 1) fail(`DUPLICATE BRAND IN TITLE ${r}: ${title}`);
+  if (/(?:\s+(?:and|or|und|oder|et|ou|y|o|e|de|do|da|of|for|mit|avec|con|per|para))+$/i.test(title)
+      || /[\s&+·:：\-–—,，/()（）]$/.test(title)) fail(`DANGLING TITLE ${r}: ${title}`);
+  const titleVis = [...title].reduce((w, ch) =>
+    w + (/[\u2E80-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(ch) ? 2 : 1), 0);
+  if (titleVis > 65) fail(`TITLE VISUAL WIDTH ${titleVis} (<=65) ${r}: ${title}`);
   if (seenTitles.has(title)) fail(`DUPLICATE TITLE ${r} == ${seenTitles.get(title)}: ${title}`);
   seenTitles.set(title, r);
   if (seenDescriptions.has(desc)) fail(`DUPLICATE DESCRIPTION ${r} == ${seenDescriptions.get(desc)}`);

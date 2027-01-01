@@ -132,6 +132,10 @@ jobs:
           if grep -iE 'adsterra|atOptions|Andrew Node|why and intended' /tmp/lc-home.html; then
             echo "::error::Forbidden ad/dirty text detected on production homepage"; exit 1
           fi
+          HOME_TITLE_RAW="$(sed -n 's/.*<title>\([^<]*\)<\/title>.*/\1/p' /tmp/lc-home.html | head -1)"
+          echo "HOME TITLE: $HOME_TITLE_RAW"
+          [ "$(grep -o 'LeonidaCalc' <<< "$HOME_TITLE_RAW" | wc -l)" = "1" ] || { echo "::error::Production homepage title must contain the brand exactly once"; exit 1; }
+          [ "${#HOME_TITLE_RAW}" -le 65 ] || { echo "::error::Production homepage title too long (${#HOME_TITLE_RAW})"; exit 1; }
           fetch_page https://leonidacalc.com/tools/tuning-cost-calculator/ /tmp/lc-tuning.html
           grep -E 'Earnings per hour|\$62,000' /tmp/lc-tuning.html > /dev/null || { echo "::error::Tuning calculator default example missing"; exit 1; }
           SCHEMA_READY=0
